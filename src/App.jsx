@@ -26,6 +26,7 @@ import {
 } from 'lucide-react'
 import Landscape from './Landscape'
 import { Logo, useUser, Account, Tutor } from './Account'
+import { signInReturn, base } from './client'
 import { useRecords } from './records'
 import courses from '../supabase/functions/learn/catalog.json'
 import { pathFor, finished, context } from '../supabase/functions/learn/learning.mjs'
@@ -395,6 +396,24 @@ export default function App() {
   const challenges = Object.entries(course.lessons).filter(([, l]) => l.level === 'challenge')
   const percent = Math.round((state.completed * 100) / state.total)
   const work = useRef()
+  const [loginFailed, setLoginFailed] = useState(false)
+  const returned = useRef(false)
+  useEffect(() => {
+    if (!signInReturn || user === undefined || returned.current) return
+    returned.current = true
+    const { destination, authorizationId } = signInReturn
+    if (destination === 'consent' && /^[a-zA-Z0-9_-]{8,128}$/.test(authorizationId || '')) {
+      location.replace(
+        base + 'oauth/consent/?authorization_id=' + encodeURIComponent(authorizationId),
+      )
+      return
+    }
+    if (!user) {
+      history.replaceState(null, '', base)
+      setLoginFailed(true)
+      show(destination === 'tutor' ? 'tutor-login' : 'account')
+    } else if (destination === 'tutor') show('tutor')
+  }, [user])
   useEffect(() => {
     try {
       const o = JSON.parse(localStorage.getItem('chalkmile:settings') || '{}')
@@ -429,7 +448,10 @@ export default function App() {
         work.current.scrollIntoView({ block: 'start' })
     })
   }
-  const close = () => show('')
+  const close = () => {
+    setLoginFailed(false)
+    show('')
+  }
   return (
     <>
       <header inert={user === undefined}>
@@ -565,10 +587,15 @@ export default function App() {
               lesson={id}
               target={target}
               extended={extended}
-              onLogin={() => show('account')}
+              onLogin={() => show('tutor-login')}
             />
-          ) : modal === 'account' ? (
-            <Account user={user} close={close} />
+          ) : modal === 'account' || modal === 'tutor-login' ? (
+            <Account
+              user={user}
+              failed={loginFailed}
+              tutor={modal === 'tutor-login'}
+              close={modal === 'tutor-login' ? () => show('tutor') : close}
+            />
           ) : (
             <>
               <div className="eyebrow">

@@ -16,7 +16,9 @@ Start at **Full course** or choose a specific note to see only that path. Mathem
 
 ## Connect an AI tutor
 
-Choose **Connect tutor** on the website to copy the URL and commands for the current deployment. Use the same account in the browser and in the consent screen. Review the client name and callback before approving.
+Choose **Connect tutor** → **Copy setup prompt**. Paste it into your AI app. It asks the agent to set up Chalkmile, verify access and teach the selected lesson. If the agent cannot change its own settings, it will guide you through setup. Sign in to the same Chalkmile account when prompted. Only approve a connection you recognize. You can review the prompt before copying and revoke access under **Account**.
+
+### Manual setup for developers
 
 For Claude Code, run the following and then use `/mcp` to authenticate.
 

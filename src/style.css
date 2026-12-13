@@ -585,23 +585,50 @@ form {
 .consent section {
   margin-top: 24px;
 }
-.snippet {
-  border-radius: 10px;
-  background: #eff4ef;
-  padding: 13px;
-  display: grid;
-  gap: 10px;
-  justify-items: start;
+.tutor-card {
+  padding: 20px;
+  background: #eff5f0;
+  border: 1px solid #deebe2;
+  border-radius: 14px;
+}
+.tutor-card .row {
+  flex-wrap: nowrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.tutor-card .row svg {
+  color: var(--green);
+  width: 24px;
+  height: 24px;
+}
+.tutor-card h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+.prompt button {
+  width: 100%;
+  min-height: 46px;
+}
+.prompt summary {
+  width: fit-content;
+  margin: 12px auto 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+}
+.prompt textarea {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  display: block;
+  width: 100%;
+  word-break: break-word;
 }
 code {
   font:
     13px/1.6 ui-monospace,
     monospace;
   overflow-wrap: anywhere;
-}
-.snippet button {
-  font-size: 12px;
-  padding: 6px;
 }
 .paths button {
   padding: 11px 13px;
@@ -810,4 +837,20 @@ code {
   .lesson {
     padding: 20px 14px;
   }
+}
+.social {
+  display: grid;
+  gap: 10px;
+}
+.social small {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.social small::before,
+.social small::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--rule);
 }

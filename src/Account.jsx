@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react'
-import { db, base, endpoint } from './client'
+import React, { useState, useEffect, useRef } from 'react'
+import { db, base, endpoint, providers, socialSignIn } from './client'
 import { Copy, Check, ArrowRight, BookOpen, Plug, ShieldCheck } from 'lucide-react'
 
 export function Logo() {
@@ -22,12 +22,26 @@ export function useUser() {
   }, [])
   return user
 }
-export function Account({ user, close = () => {}, consent = false }) {
+export function Account({
+  user,
+  close = () => {},
+  consent = false,
+  tutor = false,
+  failed = false,
+}) {
   const [signup, set] = useState(false),
-    [message, tell] = useState(''),
+    [message, tell] = useState(failed ? 'Sign-in didn’t finish. Try again or use email.' : ''),
+    [available, setAvailable] = useState([]),
     [busy, toggle] = useState(false),
     [grants, update] = useState([])
   useEffect(() => {
+    if (db && user === null) {
+      const controller = new AbortController()
+      providers(controller.signal)
+        .then(setAvailable)
+        .catch(() => {})
+      return () => controller.abort()
+    }
     if (user) db.auth.oauth.listGrants().then(({ data }) => update(data || []))
   }, [user])
   if (!db)
@@ -114,6 +128,29 @@ export function Account({ user, close = () => {}, consent = false }) {
           ? 'Sign in to review the tutor connection request.'
           : 'Keep your learning history in sync across browsers and AI tutors. Guest work stays separate on this device.'}
       </p>
+      {available.length > 0 && (
+        <div className="social">
+          {available.map((provider) => (
+            <button
+              key={provider}
+              disabled={busy}
+              onClick={async () => {
+                toggle(true)
+                tell('')
+                try {
+                  await socialSignIn(provider, consent ? 'consent' : tutor ? 'tutor' : 'account')
+                } catch {
+                  tell('Could not start sign-in. Please try again or use email.')
+                  toggle(false)
+                }
+              }}
+            >
+              Continue with {provider === 'github' ? 'GitHub' : 'Google'}
+            </button>
+          ))}
+          <small>or use email</small>
+        </div>
+      )}
       <form onSubmit={submit}>
         <label>
           Email
@@ -152,84 +189,104 @@ export function Account({ user, close = () => {}, consent = false }) {
     </>
   )
 }
-export function Snippet({ text }) {
+function Prompt({ text, setup }) {
   const [state, set] = useState('')
+  const preview = useRef(null)
+  useEffect(() => {
+    if (state !== 'copied') return
+    const timer = setTimeout(() => set(''), 3200)
+    return () => clearTimeout(timer)
+  }, [state])
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text)
+      set('copied')
+    } catch {
+      preview.current.open = true
+      const field = preview.current.querySelector('textarea')
+      field.focus()
+      field.select()
+      set('manual')
+    }
+  }
   return (
-    <div className="snippet">
-      <code>{text}</code>
-      <button
-        aria-label="Copy text"
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(text)
-            set('Copied')
-            setTimeout(() => set(''), 2100)
-          } catch {
-            set('Select text to copy')
-          }
-        }}
-      >
-        {state === 'Copied' ? <Check /> : <Copy />}
-        {state}
+    <div className="prompt">
+      <button className="primary" onClick={copy}>
+        {state === 'copied' ? <Check /> : <Copy />}
+        <span aria-live="polite">
+          {state === 'copied'
+            ? 'Copied! Paste into your AI chat'
+            : setup
+              ? 'Copy setup prompt'
+              : 'Copy study prompt'}
+        </span>
       </button>
+      <details ref={preview}>
+        <summary>View prompt</summary>
+        {state === 'manual' && (
+          <p role="status">Copy the selected text, then paste it into your AI chat.</p>
+        )}
+        <textarea readOnly aria-label="Tutor prompt" rows={7} value={text} />
+      </details>
     </div>
   )
 }
 export function Tutor({ user, onLogin, course, lesson, target, extended }) {
+  const title = course.lessons[lesson].title
+  const scope = JSON.stringify({ course_id: course.id, target: target || undefined, extended })
+  const prompt = endpoint
+    ? [
+        'Connect this app to Chalkmile so you can tutor me. Reuse the connection if it already points to the server below. Otherwise, add a remote MCP server named chalkmile for my account using Streamable HTTP and OAuth. Keep my other settings unchanged.',
+        endpoint,
+        'Guide me through sign-in and let me approve access in the browser. Never ask for passwords or tokens in chat. If you cannot set this up directly, walk me through the app settings one click at a time. Tell me if I need to reopen the chat.',
+        'Verify the connection by calling get_learning_context with ' +
+          scope +
+          '. Only report success if it works. If it fails, explain what I should do next and stop.',
+        'Then use get_lesson for lesson_id ' +
+          lesson +
+          ' in that course. Check prerequisites and teach me from first principles, one question at a time. Wait for my answer. Record only my actual attempts using submit_attempt. Save a short end_session summary when I stop.',
+      ].join('\n\n')
+    : 'Teach me ' +
+      title +
+      ' from ' +
+      course.title +
+      '. Start with a worked example, then ask me one question at a time and wait for my answer.'
   return (
     <>
       <div className="eyebrow">
-        <Plug /> Remote MCP
+        <Plug /> AI tutor
       </div>
-      <h2>Connect your tutor</h2>
+      <h2>{endpoint ? 'Connect your tutor' : 'Study with a tutor'}</h2>
       <p>
-        Give your preferred AI tutor access to your course, attempts and progress. Your AI
-        subscription handles the teaching.
+        {endpoint
+          ? 'Copy the prompt and paste it into Claude Code, Codex, or another AI app that supports MCP.'
+          : 'This site runs locally. You can study with your AI app, but progress won’t sync.'}
       </p>
-      {!endpoint ? (
-        <p>Enable Supabase to connect an MCP client.</p>
-      ) : (
+      <div className="tutor-card">
+        <div className="row">
+          <BookOpen />
+          <div>
+            <small>{course.title}</small>
+            <h3>{title}</h3>
+          </div>
+        </div>
+        <Prompt setup={!!endpoint} text={prompt} />
+      </div>
+      {endpoint && (
         <>
+          <h3>When your browser opens</h3>
+          <p>
+            Sign in with your Chalkmile account. Check the app name and select{' '}
+            <strong>Allow access</strong> to let your tutor read and update your progress.
+          </p>
           {!user && (
-            <button className="primary" onClick={onLogin}>
-              Sign in for sync <ArrowRight />
+            <button onClick={onLogin}>
+              Sign in to Chalkmile <ArrowRight />
             </button>
           )}
-          <h3>1. Add Chalkmile</h3>
-          <p>
-            Run this command in your terminal for Claude Code, then enter <code>/mcp</code> to
-            authenticate.
-          </p>
-          <Snippet text={'claude mcp add --transport http --scope user chalkmile ' + endpoint} />
-          <p>
-            In Codex, use this command, then run <code>codex mcp login chalkmile</code>.
-          </p>
-          <Snippet text={'codex mcp add chalkmile --url ' + endpoint} />
-          <p>Other clients with HTTP and OAuth can use the endpoint directly.</p>
-          <Snippet text={endpoint} />
-          <h3>2. Approve the connection</h3>
-          <p>
-            Sign in with the same account, check the client and approve access. Only connect a tutor
-            you trust. You can revoke it in your account.
-          </p>
+          <small>You can disconnect a tutor anytime from your account.</small>
         </>
       )}
-      <h3>{endpoint ? '3. ' : ''}Start studying</h3>
-      <Snippet
-        text={
-          'Use Chalkmile get_learning_context for course_id ' +
-          course.id +
-          (target ? ', target ' + target : '') +
-          (extended ? ', extended true' : '') +
-          '. Teach me lesson ' +
-          lesson +
-          ' from first principles, one question at a time. Record my actual attempts using submit_attempt and save a short end_session summary when I stop.'
-        }
-      />
-      <small>
-        Two consecutive correct attempts without help earn tutor completion. Website self-checks are
-        labeled separately.
-      </small>
     </>
   )
 }
