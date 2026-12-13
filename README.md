@@ -1,6 +1,6 @@
 # Chalkmile
 
-[Open Chalkmile](https://aboudzein.github.io/chalkmile/) · [Course files](courses) · [Add a course](CONTRIBUTING.md)
+[Open Chalkmile](https://chalkmile.wiki/) · [Course files](courses) · [Add a course](CONTRIBUTING.md)
 
 Bring your own tutor. Practice in the browser or in an MCP client and keep a shared record of what you learned. Chalkmile runs a static Astro site, a Supabase Postgres database and a remote MCP Edge Function. There are no model API keys to configure.
 
