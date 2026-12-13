@@ -91,3 +91,44 @@ test('approval page keeps its request ID in the browser and hides disabled provi
   await page.goto('/?error=access_denied')
   await expect(page).toHaveURL(/consent\/?\?authorization_id=test-request-123/)
 })
+test('successful social sign-in resumes tutor setup with an authenticated session', async ({
+  page,
+}) => {
+  await page.route('**/auth/v1/settings', (r) =>
+    r.fulfill({ json: { external: { github: true } } }),
+  )
+  await page.route('**/auth/v1/authorize?**', (r) =>
+    r.fulfill({ contentType: 'text/html', body: 'Provider' }),
+  )
+  await page.route('**/rest/v1/**', (r) => r.fulfill({ json: [] }))
+  let exchanged = false
+  await page.route('**/auth/v1/token?grant_type=pkce', (r) => {
+    const body = r.request().postDataJSON()
+    exchanged = body.auth_code === 'sample-code' && !!body.code_verifier
+    return r.fulfill({
+      json: {
+        access_token: 'mock-session',
+        refresh_token: 'mock-refresh',
+        token_type: 'bearer',
+        expires_in: 3600,
+        user: {
+          id: 'demo',
+          email: 'learner@example.org',
+          role: 'authenticated',
+          app_metadata: { provider: 'github' },
+          user_metadata: {},
+        },
+      },
+    })
+  })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Connect tutor' }).click()
+  await page.getByRole('button', { name: 'Sign in to Chalkmile' }).click()
+  await page.getByRole('button', { name: 'Continue with GitHub' }).click()
+  await page.waitForURL('**/auth/v1/authorize?**')
+  await page.goto('/?code=sample-code')
+  await expect(page.getByRole('button', { name: 'Copy setup prompt' })).toBeVisible()
+  expect(exchanged).toBe(true)
+  await expect(page.getByRole('button', { name: 'Sign in to Chalkmile' })).toHaveCount(0)
+  await expect(page).toHaveURL('http://127.0.0.1:4348/')
+})
