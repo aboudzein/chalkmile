@@ -1,0 +1,3074 @@
+{
+  "id": "mathematics",
+  "title": "Mathematics from zero",
+  "description": "From counting and fractions to the math behind Bunyan, Bayt and Jisr.",
+  "version": "2026-12-13",
+  "chapters": {
+    "N": {
+      "title": "Numbers and measurement",
+      "goal": "Start with a quantity and its unit. Estimate a plausible result before reaching for a calculator.",
+      "level": "required"
+    },
+    "A": {
+      "title": "Algebra and functions",
+      "goal": "Read a formula in both directions. Compute its output, then solve for the input that would produce a target.",
+      "level": "required"
+    },
+    "D": {
+      "title": "Logic, sets and proof",
+      "goal": "Translate a program rule into a mathematical statement. Check its boundaries and explain why it holds.",
+      "level": "required"
+    },
+    "G": {
+      "title": "Graphs and recursive structures",
+      "goal": "Draw a small example, follow one path and test what changes when you introduce a cycle.",
+      "level": "required"
+    },
+    "P": {
+      "title": "Probability and decisions",
+      "goal": "Name the uncertain event, the information you have and the cost of being wrong before using a formula.",
+      "level": "required"
+    },
+    "T": {
+      "title": "Statistics and model evaluation",
+      "goal": "Distinguish an observation, a model score, an estimated probability and a decision based on that estimate.",
+      "level": "required"
+    },
+    "O": {
+      "title": "Optimization and information",
+      "goal": "State the objective, the constraints and whether the algorithm returns an exact answer or an approximation.",
+      "level": "required"
+    },
+    "C": {
+      "title": "Bits, number theory and cryptography",
+      "goal": "Separate exact arithmetic and encoding claims from probabilistic bounds and computational assumptions.",
+      "level": "required"
+    },
+    "X": {
+      "title": "Calculus, vectors and fitting",
+      "goal": "Follow these branches to derive a curve or learn parameters from data. Start only with the ancestors of your target.",
+      "level": "extended"
+    },
+    "Y": {
+      "title": "Statistical inference and optimization",
+      "goal": "Explore the assumptions and proofs behind the probability estimates, budget rules and guarantees.",
+      "level": "extended"
+    },
+    "Z": {
+      "title": "Formal systems and cryptography",
+      "goal": "Go beyond tracing a rule to proving properties of whole protocols, languages and algebraic structures.",
+      "level": "extended"
+    }
+  },
+  "lessons": {
+    "N01": {
+      "title": "Counting and zero",
+      "level": "required",
+      "prerequisites": [],
+      "goal": "Count objects, distinguish a position from a quantity and read place value in base ten.",
+      "question": "How many slots are numbered 0 through 9 inclusive?",
+      "answer": "10. Zero labels the first slot.",
+      "chapter": "N"
+    },
+    "N02": {
+      "title": "Ordering and differences",
+      "level": "required",
+      "prerequisites": [
+        "N01"
+      ],
+      "goal": "Use =, ≠, <, >, ≤ and ≥ on a number line. Add, subtract and find what remains.",
+      "question": "A limit is 10 and you have used 7. Can you add exactly 3 under a ≤ rule?",
+      "answer": "Yes. The new total equals the limit.",
+      "chapter": "N"
+    },
+    "N03": {
+      "title": "Multiplication and division",
+      "level": "required",
+      "prerequisites": [
+        "N02"
+      ],
+      "goal": "Model equal groups, undo multiplication and split a total into complete groups and a remainder. Division by zero is undefined.",
+      "question": "Split 23 tokens into groups of 5.",
+      "answer": "4 full groups with 3 left over.",
+      "chapter": "N"
+    },
+    "N04": {
+      "title": "Signs and distance",
+      "level": "required",
+      "prerequisites": [
+        "N03"
+      ],
+      "goal": "Place negative numbers on the line. Use sign rules in all four operations and read absolute value as distance from zero.",
+      "question": "A score moves from −3 to 2. What is its change?",
+      "answer": "+5. The distance is 5.",
+      "chapter": "N"
+    },
+    "N05": {
+      "title": "Fractions",
+      "level": "required",
+      "prerequisites": [
+        "N03"
+      ],
+      "goal": "Read numerator and denominator, reduce by common factors, compare fractions and add, multiply or divide them.",
+      "question": "Use half a budget, then one third of the original. What fraction remains?",
+      "answer": "1 − 1/2 − 1/3 = 1/6.",
+      "chapter": "N"
+    },
+    "N06": {
+      "title": "Decimals and percentages",
+      "level": "required",
+      "prerequisites": [
+        "N05"
+      ],
+      "goal": "Move between ratios, decimals, percentages and percentage points. Place decimals on a number line, compare them and round only at the end.",
+      "question": "A rate falls from 80% to 60%. Give both measures of decline.",
+      "answer": "20 percentage points, or 25% of the original rate.",
+      "chapter": "N"
+    },
+    "N07": {
+      "title": "Rates, scales and units",
+      "level": "required",
+      "prerequisites": [
+        "N06"
+      ],
+      "goal": "Use proportional reasoning and cancel units. Convert seconds, milliseconds and days. Distinguish cost per token from total cost.",
+      "question": "A service costs 3 units per million tokens. What do 40,000 cost?",
+      "answer": "0.12 units. Multiply 3 by 40,000/1,000,000.",
+      "chapter": "N"
+    },
+    "N08": {
+      "title": "Expressions and precedence",
+      "level": "required",
+      "prerequisites": [
+        "N04",
+        "N05"
+      ],
+      "goal": "Evaluate parentheses, products, quotients and sums in order. Treat a fraction bar as grouping.",
+      "question": "Compare (6 + 2)/2 and 6 + 2/2.",
+      "answer": "4 and 7. Only the first expression halves the entire sum.",
+      "chapter": "N"
+    },
+    "A01": {
+      "title": "Variables and substitution",
+      "level": "required",
+      "prerequisites": [
+        "N08"
+      ],
+      "goal": "Read symbols such as α and τ as named quantities. Distinguish variables from fixed parameters. Substitute values, expand brackets and factor common terms.",
+      "question": "Simplify 3(x + 2) − x and evaluate at x = 4.",
+      "answer": "2x + 6, giving 14.",
+      "chapter": "A"
+    },
+    "A02": {
+      "title": "Equations and rearrangement",
+      "level": "required",
+      "prerequisites": [
+        "A01"
+      ],
+      "goal": "Preserve equality by doing the same operation to both sides. Isolate a variable and verify it by substitution.",
+      "question": "If 2 + 3t = 17, find t.",
+      "answer": "5. Substitution gives 2 + 15 = 17.",
+      "chapter": "A"
+    },
+    "A03": {
+      "title": "Inequalities and boundaries",
+      "level": "required",
+      "prerequisites": [
+        "A02"
+      ],
+      "goal": "Solve a bound, reverse the comparison under multiplication by a negative and test equality separately.",
+      "question": "Which x satisfy 8 − 2x ≥ 4?",
+      "answer": "x ≤ 2, including 2.",
+      "chapter": "A"
+    },
+    "A04": {
+      "title": "Functions and composition",
+      "level": "required",
+      "prerequisites": [
+        "A01"
+      ],
+      "goal": "Read f(x), its allowed inputs and outputs, tables and coordinate plots. Compose functions and distinguish increasing from decreasing behavior.",
+      "question": "With f(x) = 2x and g(x) = x + 3, compare f(g(2)) and g(f(2)).",
+      "answer": "10 versus 7. Composition order matters.",
+      "chapter": "A"
+    },
+    "A05": {
+      "title": "Cases, caps and rounding",
+      "level": "required",
+      "prerequisites": [
+        "A03",
+        "A04",
+        "N06"
+      ],
+      "goal": "Read piecewise rules and distinguish a closed bound from a strict one. Use min, max, clamp, floor and ceiling. Test values just below, at and above a cutoff.",
+      "question": "Evaluate min(10, ceil(9.2)) and floor(9.2).",
+      "answer": "10 and 9.",
+      "chapter": "A"
+    },
+    "A06": {
+      "title": "Powers and scientific notation",
+      "level": "required",
+      "prerequisites": [
+        "A01",
+        "N06"
+      ],
+      "goal": "Use repeated multiplication, exponent laws, zero and negative powers, powers of ten and approximate equality. Work with positive bases first.",
+      "question": "Evaluate 2⁻³ and 10³ × 10⁻⁵.",
+      "answer": "1/8 and 10⁻² = 0.01.",
+      "chapter": "A"
+    },
+    "A07": {
+      "title": "Roots and fractional powers",
+      "level": "required",
+      "prerequisites": [
+        "A06"
+      ],
+      "goal": "Relate x², √x, x^(1/2) and x^(−1/2) for positive inputs. Recognize the principal square root.",
+      "question": "Evaluate 16^(−1/2).",
+      "answer": "1/√16 = 1/4.",
+      "chapter": "A"
+    },
+    "A08": {
+      "title": "Inverses and power curves",
+      "level": "required",
+      "prerequisites": [
+        "A02",
+        "A04",
+        "A07"
+      ],
+      "goal": "Reverse a one-to-one function on its valid domain. Distinguish an inverse from a reciprocal. Solve a power curve for time.",
+      "question": "If r = (1 + t/4)^(−1/2), when is r = 1/2?",
+      "answer": "t = 12. Raise both sides to −2, then solve 4 = 1 + t/4.",
+      "chapter": "A"
+    },
+    "A09": {
+      "title": "Exponential growth and decay",
+      "level": "required",
+      "prerequisites": [
+        "A04",
+        "A07",
+        "N07"
+      ],
+      "goal": "Distinguish a fixed amount from a fixed factor. Use b^t, exp(x) = e^x, a half-life and a time constant. Contrast power-law and exponential decay.",
+      "question": "A weight halves every 12 turns. What remains after 36?",
+      "answer": "1/8. Three half-lives multiply, so 0.5³ = 0.125.",
+      "chapter": "A"
+    },
+    "A10": {
+      "title": "Logarithms and log scales",
+      "level": "required",
+      "prerequisites": [
+        "A09",
+        "A02"
+      ],
+      "goal": "Undo exponentiation with log base 2, base 10 and ln. Turn products into sums, use change of base and require positive inputs.",
+      "question": "What is −log₁₀(0.0001)? How many halvings reach 1/8?",
+      "answer": "4 and 3. The bases differ.",
+      "chapter": "A"
+    },
+    "A11": {
+      "title": "Indices, sums and products",
+      "level": "required",
+      "prerequisites": [
+        "A01",
+        "N01"
+      ],
+      "goal": "Read xᵢ, sequences, ∑, ∏ and Δ for change. Expand a finite range, count terms and evaluate a weighted sum.",
+      "question": "For x = [2,3,5], expand ∑ᵢ xᵢ and ∏ᵢ xᵢ.",
+      "answer": "2 + 3 + 5 = 10 and 2 × 3 × 5 = 30.",
+      "chapter": "A"
+    },
+    "A12": {
+      "title": "Means and weighted scores",
+      "level": "required",
+      "prerequisites": [
+        "A11",
+        "N06",
+        "A07"
+      ],
+      "goal": "Normalize weights, compute a mean and distinguish a score from an average. Use a geometric mean for multiplicative factors.",
+      "question": "Average 10 and 20 with weights 1 and 3. What if both weights double?",
+      "answer": "17.5 both times. Divide the weighted sum by the sum of the weights.",
+      "chapter": "A"
+    },
+    "A13": {
+      "title": "Sequences and update rules",
+      "level": "required",
+      "prerequisites": [
+        "A04",
+        "A11"
+      ],
+      "goal": "Trace a recurrence from an initial value, distinguish before and after, and unroll a few steps. Sum the integers 1 through n using n(n+1)/2.",
+      "question": "Start at 2, double and add 1 at every step. Find the next three terms.",
+      "answer": "5, 11, 23. Each step consumes the previous result.",
+      "chapter": "A"
+    },
+    "A14": {
+      "title": "Decay with new inputs",
+      "level": "required",
+      "prerequisites": [
+        "A09",
+        "A12",
+        "A13"
+      ],
+      "goal": "Expand an exponentially weighted moving average and a leaky accumulator. Track the influence of the initial state and of one new event.",
+      "question": "A smoothed value starts at 0.2. Give a new reading of 1 weight 0.3. What is the result?",
+      "answer": "0.3 × 1 + 0.7 × 0.2 = 0.44. The previous value retains weight 0.7.",
+      "chapter": "A"
+    },
+    "D01": {
+      "title": "Truth and conditions",
+      "level": "required",
+      "prerequisites": [
+        "N02"
+      ],
+      "goal": "Evaluate AND, OR, NOT and exclusive OR. Use parentheses, truth tables and De Morgan’s laws.",
+      "question": "When is NOT (A AND B) true?",
+      "answer": "When at least one of A and B is false.",
+      "chapter": "D"
+    },
+    "D02": {
+      "title": "Implication and quantifiers",
+      "level": "required",
+      "prerequisites": [
+        "D01"
+      ],
+      "goal": "Read if, only if, iff, ∀ and ∃. Separate a claim from its converse and negate a universal claim.",
+      "question": "Negate “every accepted item has a source.”",
+      "answer": "At least one accepted item lacks a source.",
+      "chapter": "D"
+    },
+    "D03": {
+      "title": "Sets and membership",
+      "level": "required",
+      "prerequisites": [
+        "D01"
+      ],
+      "goal": "Read ∈, ∅, subset, cardinality, union, intersection and set difference. Build sets with a condition and ignore duplicates.",
+      "question": "If A = {1,2,3} and B = {2,4}, find A ∩ B and A ∖ B.",
+      "answer": "{2} and {1,3}.",
+      "chapter": "D"
+    },
+    "D04": {
+      "title": "Tuples, relations and keys",
+      "level": "required",
+      "prerequisites": [
+        "D03"
+      ],
+      "goal": "Form ordered pairs and Cartesian products. Treat a relation as a set of tuples. Distinguish single-valued from many-valued mappings and identify equivalence classes.",
+      "question": "Two tenants each have an event called 7. Does event ID alone identify a row?",
+      "answer": "No. Include the tenant in the key, assuming IDs are unique within a tenant.",
+      "chapter": "D"
+    },
+    "D05": {
+      "title": "Orders and monotonicity",
+      "level": "required",
+      "prerequisites": [
+        "D04",
+        "D02"
+      ],
+      "goal": "Check reflexivity, transitivity and antisymmetry. Distinguish preorders, partial and total orders. Compare tuples lexicographically and componentwise.",
+      "question": "Under subset order, which is greater, {read} or {write}?",
+      "answer": "They are incomparable. Neither contains the other.",
+      "chapter": "D"
+    },
+    "D06": {
+      "title": "Intervals and two clocks",
+      "level": "required",
+      "prerequisites": [
+        "D03",
+        "N07"
+      ],
+      "goal": "Read open, closed and half-open intervals. Test overlap, meeting and containment. Separate when something happened from when it was recorded.",
+      "question": "Do [2,5) and [5,8) overlap? Where does 5 belong?",
+      "answer": "They meet with no overlap. Only the second contains 5.",
+      "chapter": "D"
+    },
+    "D07": {
+      "title": "Counting choices and pairs",
+      "level": "required",
+      "prerequisites": [
+        "D03",
+        "A06"
+      ],
+      "goal": "Use sum and product rules, count subsets and distinguish ordered choices from unordered pairs. Derive n(n−1)/2.",
+      "question": "How many unordered pairs can be formed from 10 IDs?",
+      "answer": "45. Counting 10 × 9 orders counts each pair twice.",
+      "chapter": "D"
+    },
+    "D08": {
+      "title": "Direct proofs and counterexamples",
+      "level": "required",
+      "prerequisites": [
+        "D02",
+        "D03"
+      ],
+      "goal": "List assumptions and conclusion. Prove by construction, cases, contrapositive or contradiction. Recognize what a test cannot prove.",
+      "question": "Does A ∪ B = A imply B ⊆ A? Explain.",
+      "answer": "Yes. Any element of B outside A would add a new member to the union.",
+      "chapter": "D"
+    },
+    "D09": {
+      "title": "Induction and invariants",
+      "level": "required",
+      "prerequisites": [
+        "D08"
+      ],
+      "goal": "Prove a base case and show each allowed step preserves the property. Find a counterexample by removing one guard.",
+      "question": "A counter starts at 0 and only increases or stays fixed. Prove it cannot become negative.",
+      "answer": "Zero satisfies the claim. Each step preserves a nonnegative value, so every finite run does too.",
+      "chapter": "D"
+    },
+    "D10": {
+      "title": "Composition and idempotence",
+      "level": "required",
+      "prerequisites": [
+        "A04",
+        "D08"
+      ],
+      "goal": "Check whether applying an operation twice has the same effect as applying it once. Separate this from commutativity and from a fixed point.",
+      "question": "Compare setting a flag to true with toggling it. Which is idempotent?",
+      "answer": "Setting it is idempotent. Two toggles return the original state.",
+      "chapter": "D"
+    },
+    "D11": {
+      "title": "State machines and safety",
+      "level": "required",
+      "prerequisites": [
+        "D09",
+        "D04"
+      ],
+      "goal": "List states, events, transition guards and terminal states. Distinguish safety from eventual progress and identify what must be atomic.",
+      "question": "What proves that a completed job cannot reopen?",
+      "answer": "Every allowed transition from a completed job must leave it completed, including retries and recovery paths.",
+      "chapter": "D"
+    },
+    "D12": {
+      "title": "Time, versions and retries",
+      "level": "required",
+      "prerequisites": [
+        "D05",
+        "D06",
+        "D10",
+        "D11"
+      ],
+      "goal": "Trace leases, increasing fencing tokens and replay. Check deduplication keys, ordering of writes and repeatability after a crash.",
+      "question": "Worker 1 pauses. Worker 2 takes token 2. What must the store do with a later write bearing token 1?",
+      "answer": "Reject the old token at the write boundary. A lease check made before the pause is insufficient.",
+      "chapter": "D"
+    },
+    "G01": {
+      "title": "Graphs and paths",
+      "level": "required",
+      "prerequisites": [
+        "D04"
+      ],
+      "goal": "Draw directed and undirected edges, labeled relations, paths, neighbors, degrees, roots and cycles. Separate a tree from a general graph.",
+      "question": "For A → B → C, is A a direct neighbor of C? Can A reach C?",
+      "answer": "No direct edge connects them. A reaches C through B.",
+      "chapter": "G"
+    },
+    "G02": {
+      "title": "Traversal and reachability",
+      "level": "required",
+      "prerequisites": [
+        "G01",
+        "D09"
+      ],
+      "goal": "Trace breadth-first and depth-first search. Use a stack or queue, visited sets and transitive closure. Distinguish active paths from completed results.",
+      "question": "If A → B → A, how many distinct nodes are reachable from A including itself?",
+      "answer": "Two. Marking visited nodes prevents endless repetition.",
+      "chapter": "G"
+    },
+    "G03": {
+      "title": "Dependencies and recursion",
+      "level": "required",
+      "prerequisites": [
+        "G02"
+      ],
+      "goal": "Build a directed acyclic graph, identify blockers and topologically order steps. Evaluate a recurrence over children with base cases.",
+      "question": "A and B must both finish before C. Give all valid orders.",
+      "answer": "A,B,C or B,A,C. An edge from C back to A would form a cycle.",
+      "chapter": "G"
+    },
+    "G04": {
+      "title": "Recursive rules and witnesses",
+      "level": "required",
+      "prerequisites": [
+        "G02",
+        "D08"
+      ],
+      "goal": "Expand nested group membership. Combine results by union, intersection and exclusion. Bound visits and depth, and explain when a cached proof depends on the path.",
+      "question": "Why can a depth limit alone miss costly work?",
+      "answer": "A shallow node can have thousands of children. Width can exhaust a node budget.",
+      "chapter": "G"
+    },
+    "G05": {
+      "title": "Graph similarity and clustering",
+      "level": "required",
+      "prerequisites": [
+        "G01",
+        "A10",
+        "A11"
+      ],
+      "goal": "Compute intersection over union and inverse-log neighbor weights. Read signed edge disagreement costs and respect must-link and cannot-link constraints.",
+      "question": "For {a,b,c} and {b,c,d}, what is Jaccard similarity? Which common neighbor matters more under inverse-log weighting, degree 2 or 20?",
+      "answer": "2/4 = 0.5. Degree 2 has the larger reciprocal log.",
+      "chapter": "G"
+    },
+    "G06": {
+      "title": "Belief revision and support",
+      "level": "required",
+      "prerequisites": [
+        "G02",
+        "D05",
+        "D06"
+      ],
+      "goal": "Trace expansion, withdrawal, replacement and conflicting evidence in a claim slot. Follow a retraction through its dependent claims.",
+      "question": "A supports B, and B supports C. If A is withdrawn, which derived claims need review?",
+      "answer": "B and C. Alternative independent support may change the final disposition.",
+      "chapter": "G"
+    },
+    "P01": {
+      "title": "Outcomes and probabilities",
+      "level": "required",
+      "prerequisites": [
+        "D03",
+        "N06"
+      ],
+      "goal": "List possible outcomes and events. Use the range [0,1], complements, disjoint sums and inclusion–exclusion. Count outcomes only when equally likely.",
+      "question": "If recall has probability 0.85, what is the probability of forgetting?",
+      "answer": "1 − 0.85 = 0.15.",
+      "chapter": "P"
+    },
+    "P02": {
+      "title": "Conditioning and independence",
+      "level": "required",
+      "prerequisites": [
+        "P01",
+        "N08"
+      ],
+      "goal": "Read P(A given B), compute joint probabilities by the chain rule and identify when multiplication of marginal probabilities is valid.",
+      "question": "Of 100 messages, 20 are urgent and 15 of those trigger an alert. Find P(alert given urgent).",
+      "answer": "15/20 = 0.75. The denominator is the urgent group.",
+      "chapter": "P"
+    },
+    "P03": {
+      "title": "Evidence and Noisy-OR",
+      "level": "required",
+      "prerequisites": [
+        "P02"
+      ],
+      "goal": "Use complements to find the chance of at least one independent success. Separate repeated copies from independent corroboration.",
+      "question": "Combine independent evidence strengths 0.7 and 0.6 under Noisy-OR. Why could this exaggerate confidence?",
+      "answer": "1 − 0.3 × 0.4 = 0.88. Copied sources violate independence.",
+      "chapter": "P"
+    },
+    "P04": {
+      "title": "Random variables and expectation",
+      "level": "required",
+      "prerequisites": [
+        "P01",
+        "A12"
+      ],
+      "goal": "Assign a value to each outcome. Form a discrete distribution and average the values with probability weights. Use linearity of expectation.",
+      "question": "An event costs 10 with probability 0.2 and zero otherwise. What is its expected cost?",
+      "answer": "2 per trial on average, even though no single trial costs 2.",
+      "chapter": "P"
+    },
+    "P05": {
+      "title": "Bayes and normalization",
+      "level": "required",
+      "prerequisites": [
+        "P02",
+        "A11"
+      ],
+      "goal": "Combine prior probabilities with likelihoods and normalize by total evidence. Distinguish P(A given B) from P(B given A).",
+      "question": "Two candidates have priors 0.6 and 0.4 and likelihoods 0.5 and 0.25. Find the first posterior.",
+      "answer": "0.3/(0.3 + 0.1) = 0.75.",
+      "chapter": "P"
+    },
+    "P06": {
+      "title": "Risk and deferral",
+      "level": "required",
+      "prerequisites": [
+        "P04",
+        "P02",
+        "A03",
+        "A05"
+      ],
+      "goal": "Write a loss for every action and outcome. Compare conditional expected losses. Solve the crossing points and test whether waiting is ever cheapest.",
+      "question": "For match probability 0.8, merging costs 20 if wrong, splitting costs 6 if wrong and deferring costs 2. Choose.",
+      "answer": "Merge costs 4 in expectation, split 4.8, defer 2. Defer.",
+      "chapter": "P"
+    },
+    "P07": {
+      "title": "Odds, logits and normalized scores",
+      "level": "required",
+      "prerequisites": [
+        "P05",
+        "A10"
+      ],
+      "goal": "Convert p to p/(1−p), then to log odds. Invert with a sigmoid. Normalize exponentiated scores with softmax and include prior weights.",
+      "question": "Two equally likely topics receive log scores 0 and ln 3. What are their normalized weights?",
+      "answer": "1/4 and 3/4. Exponentiation gives 1 and 3.",
+      "chapter": "P"
+    },
+    "P08": {
+      "title": "Updating a rate with feedback",
+      "level": "required",
+      "prerequisites": [
+        "P05",
+        "P04"
+      ],
+      "goal": "Model yes or no outcomes as Bernoulli trials. Read a Beta prior as positive starting counts and update its posterior mean after successes and failures.",
+      "question": "With Beta(2,2), two positive replies and four silences, what is the estimated action rate?",
+      "answer": "Beta(4,6) has mean 4/10 = 0.4. This assumes comparable observations.",
+      "chapter": "P"
+    },
+    "P09": {
+      "title": "Uniform delays and retry spread",
+      "level": "required",
+      "prerequisites": [
+        "P04",
+        "P02",
+        "N07",
+        "A09",
+        "A05"
+      ],
+      "goal": "Read a uniform distribution by interval lengths. Distinguish this from equal probability on integer points. Cap exponential waits and compute expected counts in a time window. Separate randomized from hash-derived delays.",
+      "question": "Spread 1,000 independent retries uniformly over 16 seconds. How many land in the first second on average?",
+      "answer": "62.5. The actual count varies.",
+      "chapter": "P"
+    },
+    "P10": {
+      "title": "Collision bounds",
+      "level": "required",
+      "prerequisites": [
+        "P01",
+        "P02",
+        "D07"
+      ],
+      "goal": "Count pairs of independent uniform b-bit draws. Apply the union bound to pairwise matches and cap it at 1. Distinguish a bound from an exact probability.",
+      "question": "Four uniform independent draws from 256 values give what upper bound on any collision?",
+      "answer": "6/256 ≈ 2.34%. The pair events can overlap.",
+      "chapter": "P"
+    },
+    "T01": {
+      "title": "Samples, ranks and percentiles",
+      "level": "required",
+      "prerequisites": [
+        "A05",
+        "N06"
+      ],
+      "goal": "Sort observations, form a histogram, distinguish sample from population and locate a median or a percentile under a stated rank convention.",
+      "question": "With nearest-rank percentiles on [1,2,3,4,10], what is p80?",
+      "answer": "Rank ceil(5 × 0.8) = 4, giving 4.",
+      "chapter": "T"
+    },
+    "T02": {
+      "title": "Spread and standardization",
+      "level": "required",
+      "prerequisites": [
+        "A12",
+        "A07"
+      ],
+      "goal": "Compute population variance and standard deviation, distinguish division by n from n−1, and turn a value into a z-score. Handle zero spread.",
+      "question": "Treat 17 and 23 as the whole population. Find their mean and standard deviation.",
+      "answer": "Mean 20. Squared deviations are 9 and 9, so variance 9 and standard deviation 3.",
+      "chapter": "T"
+    },
+    "T03": {
+      "title": "Normal tails and suspicion",
+      "level": "required",
+      "prerequisites": [
+        "T02",
+        "P01",
+        "A10",
+        "A05"
+      ],
+      "goal": "Read density as probability per unit and a CDF as cumulative area. Evaluate a normal upper tail with a table or erfc. Apply a pause, spread floor and negative base-10 log.",
+      "question": "The fitted model assigns a late heartbeat probability of 0.001. What is phi? Is it a failure probability?",
+      "answer": "Phi is 3. It measures surprise under the timing model. It gives no posterior probability of failure by itself.",
+      "chapter": "T"
+    },
+    "T04": {
+      "title": "Classification and ranking",
+      "level": "required",
+      "prerequisites": [
+        "P02",
+        "T01",
+        "A12"
+      ],
+      "goal": "Build a confusion table of true and false positives and negatives. Compute precision, recall and false-positive rate. Interpret ROC area as correct pair ranking with half credit for ties.",
+      "question": "A positive scores 0.7 and two negatives score 0.2 and 0.8. What is AUROC?",
+      "answer": "0.5. The positive outranks one of the two negatives.",
+      "chapter": "T"
+    },
+    "T05": {
+      "title": "Calibration and log loss",
+      "level": "required",
+      "prerequisites": [
+        "T04",
+        "P07"
+      ],
+      "goal": "Compare confidence bins with observed accuracy. Weight their absolute gaps for ECE. Read Platt scaling and binary log loss. Separate ranking quality from calibration.",
+      "question": "One bin has 80% confidence and 60% accuracy, another 50% and 50%. Equal bin sizes. Find ECE.",
+      "answer": "(0.20 + 0)/2 = 0.10. Ranking can still be good.",
+      "chapter": "T"
+    },
+    "T06": {
+      "title": "Token scores and margins",
+      "level": "required",
+      "prerequisites": [
+        "P07",
+        "A11"
+      ],
+      "goal": "Use sums of conditional log probabilities for a sequence. Compare a chosen token with its strongest distinct rival. Identify dilution from forced syntax.",
+      "question": "A chosen log probability is −0.2 and its strongest rival is −2.2. What is the margin?",
+      "answer": "2.0 log units. Forced tokens elsewhere do not enter this difference.",
+      "chapter": "T"
+    },
+    "T07": {
+      "title": "Selective prediction and ranks",
+      "level": "required",
+      "prerequisites": [
+        "T04",
+        "P06"
+      ],
+      "goal": "Separate calibration and test samples. Compute coverage and error among accepted predictions. Read the split-conformal rank ceil((m+1)(1−α)) and check for an out-of-range rank.",
+      "question": "With m = 19 and α = 0.1, which sorted nonconformity score sets the cutoff? What if distribution shift occurs?",
+      "answer": "Rank 18, counting from 1. Exchangeability can fail after a shift, so a usual coverage guarantee need not hold. Marginal coverage alone does not bound error among accepted cases.",
+      "chapter": "T"
+    },
+    "T08": {
+      "title": "Numerical range and approximation",
+      "level": "required",
+      "prerequisites": [
+        "A10",
+        "A05"
+      ],
+      "goal": "Distinguish rounding, cancellation and underflow. Read a piecewise approximation and a scaled tail function. Relate exp(x²) × erfc(x) to erfcx(x). Compare absolute and relative error.",
+      "question": "A positive tail rounds to zero before taking a log. Is infinite suspicion justified?",
+      "answer": "No. Compute in log space or use a scaled tail. A floating-point zero may hide a finite result.",
+      "chapter": "T"
+    },
+    "O01": {
+      "title": "Objectives and constraints",
+      "level": "required",
+      "prerequisites": [
+        "D03",
+        "A05",
+        "A11"
+      ],
+      "goal": "Read max, min, argmax, feasible set, indicator and tie-break. Translate a true or false condition to 1 or 0. Separate hard eligibility rules from a weighted ranking.",
+      "question": "A score-9 machine is ineligible and an eligible one scores 7. Which wins?",
+      "answer": "The eligible score-7 machine. Filter before ranking.",
+      "chapter": "O"
+    },
+    "O02": {
+      "title": "Growth of work",
+      "level": "required",
+      "prerequisites": [
+        "A10",
+        "D07"
+      ],
+      "goal": "Read big-O upper bounds. Compare linear, n log n, quadratic and exponential growth. Explain why dependence on a numerical budget matters.",
+      "question": "For nB table cells, what happens when n doubles and B triples?",
+      "answer": "Six times as many cells. The budget value can dwarf its digit count.",
+      "chapter": "O"
+    },
+    "O03": {
+      "title": "Dynamic programming",
+      "level": "required",
+      "prerequisites": [
+        "O01",
+        "A13",
+        "D02"
+      ],
+      "goal": "Choose a state, base cases and a recurrence. Reuse smaller answers, including true or false states. Order the table so dependencies are already solved.",
+      "question": "An item has cost 3 and value 5. Write the best value at budget 4 using the previous row V.",
+      "answer": "max(V[4], 5 + V[1]). Using the previous row prevents taking it twice.",
+      "chapter": "O"
+    },
+    "O04": {
+      "title": "Knapsack and greedy failure",
+      "level": "required",
+      "prerequisites": [
+        "O01",
+        "O02",
+        "N07"
+      ],
+      "goal": "Choose whole items by utility per token. Compare with the best feasible single item. Interpret a worst-case 1/2 bound for nonnegative 0/1 knapsack with positive costs.",
+      "question": "Budget 10. Items cost 1 and 10 and are worth 2 and 15. What do density order and the best single item give?",
+      "answer": "Density picks the small item for 2 and blocks the large one. Comparing singles recovers 15.",
+      "chapter": "O"
+    },
+    "O05": {
+      "title": "One tier per frame",
+      "level": "required",
+      "prerequisites": [
+        "O03",
+        "O02"
+      ],
+      "goal": "Reserve required minimum tiers, then maximize utility by selecting one option per group. Distinguish a replacement from stacking several versions.",
+      "question": "One frame has mutually exclusive tiers (2 tokens,3 points) and (4,5). With six tokens can it score 8?",
+      "answer": "No. One tier contributes at most 5 points. Extra tokens may go to other frames.",
+      "chapter": "O"
+    },
+    "O06": {
+      "title": "Break-even points",
+      "level": "required",
+      "prerequisites": [
+        "A03",
+        "A13",
+        "N07"
+      ],
+      "goal": "Sum fixed and per-turn costs, cancel shared terms and solve a strict inequality. Check whether the rate advantage is positive and round to a whole turn.",
+      "question": "A reset costs 6 up front then 2 per turn. Continuing costs 4 per turn. When is reset strictly cheaper?",
+      "answer": "6 + 2k < 4k gives k > 3. The first winning turn is 4.",
+      "chapter": "O"
+    },
+    "O07": {
+      "title": "Information preserved by compression",
+      "level": "required",
+      "prerequisites": [
+        "P04",
+        "P02",
+        "A10"
+      ],
+      "goal": "Read surprisal, entropy as mean surprisal and mutual information as reduction in uncertainty. Interpret a bottleneck objective and the data processing inequality for a chain without side information.",
+      "question": "A summary drops an independent fair bit completely. Can a later stage recover it reliably using only that summary?",
+      "answer": "No. Best accuracy is 1/2. Looking up the original supplies new information and changes the problem.",
+      "chapter": "O"
+    },
+    "C01": {
+      "title": "Divisibility and remainders",
+      "level": "required",
+      "prerequisites": [
+        "N04"
+      ],
+      "goal": "Read a mod m as a residue for positive m. Identify primes and common factors, and use Euclid’s algorithm for the greatest common divisor.",
+      "question": "What are −3 mod 7 and gcd(12,18)?",
+      "answer": "4 and 6.",
+      "chapter": "C"
+    },
+    "C02": {
+      "title": "Bits, bytes and bases",
+      "level": "required",
+      "prerequisites": [
+        "A06",
+        "C01",
+        "D01"
+      ],
+      "goal": "Convert binary and hexadecimal, count b-bit strings, group bits into bytes or Base32 symbols and interpret XOR, AND and OR. Account for unused bits.",
+      "question": "How many Base32 symbols encode 160 bits? What does x XOR x give?",
+      "answer": "32 symbols of 5 bits each. XOR of equal strings is all zero bits.",
+      "chapter": "C"
+    },
+    "C03": {
+      "title": "Functions that preserve identity",
+      "level": "required",
+      "prerequisites": [
+        "C02",
+        "A04",
+        "D08"
+      ],
+      "goal": "Recognize injective encodings, byte lengths, fixed widths and domain tags. Decode a tuple uniquely. Distinguish character positions from UTF-8 byte offsets.",
+      "question": "Why is simply joining (ab,c) and (a,bc) ambiguous?",
+      "answer": "Both produce abc. Length-prefixing each field makes the boundary recoverable.",
+      "chapter": "C"
+    },
+    "C04": {
+      "title": "Hashes and chains",
+      "level": "required",
+      "prerequisites": [
+        "C03"
+      ],
+      "goal": "Distinguish deterministic hashing, collision resistance and second-preimage resistance. Trace a digest over a previous digest. State which value must be trusted.",
+      "question": "Can a fixed-size digest uniquely encode every finite string? Why preserve a trusted checkpoint?",
+      "answer": "No. There are more inputs than outputs. An independent trusted value can expose replacement of an entire chain.",
+      "chapter": "C"
+    },
+    "C05": {
+      "title": "Congruences and modular division",
+      "level": "required",
+      "prerequisites": [
+        "C01",
+        "A02"
+      ],
+      "goal": "Add, multiply and solve congruences. Use a multiplicative inverse only when gcd(a,m) = 1. Check it by multiplication and read arithmetic modulo a prime.",
+      "question": "What is 1/16 mod 29? Why can’t you invert 6 mod 12?",
+      "answer": "20 because 16 × 20 = 320 = 11 × 29 + 1. Six shares a factor with 12.",
+      "chapter": "C"
+    },
+    "C06": {
+      "title": "Groups and scalar multiplication",
+      "level": "required",
+      "prerequisites": [
+        "C05",
+        "A06"
+      ],
+      "goal": "Recognize closure, associativity, identity, inverse and commuting addition. Read kB as repeated group addition. Reduce scalars using the point’s order.",
+      "question": "B has order 7. What is 16B and why?",
+      "answer": "2B because 14B is two full cycles. The point order and coordinate modulus play different roles.",
+      "chapter": "C"
+    },
+    "C07": {
+      "title": "Curve arithmetic and signatures",
+      "level": "required",
+      "prerequisites": [
+        "C06",
+        "C04"
+      ],
+      "goal": "Substitute a point into a twisted Edwards equation. Apply the given addition law over a finite field. Expand the signing identity sB = R + kA and distinguish algebra from security assumptions.",
+      "question": "In a toy group of order 7 take A = 3B, R = 4B and k = 4. Which multiple of B is R + kA?",
+      "answer": "16B = 2B. Real verification also needs the specified input and subgroup checks.",
+      "chapter": "C"
+    },
+    "C08": {
+      "title": "Shared secrets and authenticated data",
+      "level": "required",
+      "prerequisites": [
+        "C04",
+        "P10"
+      ],
+      "goal": "Read key derivation and encryption as functions of distinct inputs. Trace the shared-secret equality as a property of the key exchange. Explain how a tag binds context and why nonce uniqueness is scoped to a key.",
+      "question": "With identical ciphertext but a changed authenticated slot name, what should verification do?",
+      "answer": "Fail under the authentication assumption. The caller must supply the expected context independently.",
+      "chapter": "C"
+    },
+    "X01": {
+      "title": "Limits and continuity",
+      "level": "extended",
+      "prerequisites": [
+        "A08",
+        "A09",
+        "A10",
+        "A13"
+      ],
+      "goal": "Study limiting values of sequences and functions, continuity, asymptotes and convergent geometric sums.",
+      "question": "Where does 1 + 1/2 + 1/4 + … settle?",
+      "answer": "2. The remainder after n terms is 2^(1−n).",
+      "chapter": "X"
+    },
+    "X02": {
+      "title": "Differentiation",
+      "level": "extended",
+      "prerequisites": [
+        "X01"
+      ],
+      "goal": "Build derivatives from difference quotients. Use power, exponential, log, product and chain rules. Interpret the slope and curvature of a decay curve.",
+      "question": "Differentiate exp(−t/4) with respect to t.",
+      "answer": "−exp(−t/4)/4. The inner slope contributes −1/4.",
+      "chapter": "X"
+    },
+    "X03": {
+      "title": "Integration and densities",
+      "level": "extended",
+      "prerequisites": [
+        "X02",
+        "P04"
+      ],
+      "goal": "Approximate area with sums, use antiderivatives and improper integrals, and integrate probability densities to recover expectations and tails.",
+      "question": "A density is 2x on [0,1] and zero elsewhere. Find P(X ≤ 0.5).",
+      "answer": "The integral from 0 to 0.5 is 0.5² = 0.25.",
+      "chapter": "X"
+    },
+    "X04": {
+      "title": "Vectors and similarity",
+      "level": "extended",
+      "prerequisites": [
+        "A07",
+        "A11"
+      ],
+      "goal": "Use coordinates, norms, dot products, projection and cosine similarity to understand an embedding scorer. Check zero vectors separately.",
+      "question": "Find cosine similarity of (1,0) and (3,4).",
+      "answer": "3/(1 × 5) = 0.6.",
+      "chapter": "X"
+    },
+    "X05": {
+      "title": "Matrices and transformations",
+      "level": "extended",
+      "prerequisites": [
+        "X04",
+        "A02"
+      ],
+      "goal": "Read dimensions, transpose and matrix products. Represent simultaneous linear equations, graph adjacency and feature transformations.",
+      "question": "A 3 × 2 feature matrix multiplies a 2 × 1 vector. What shape results?",
+      "answer": "3 × 1. Each row produces a dot product.",
+      "chapter": "X"
+    },
+    "X06": {
+      "title": "Gradients and descent",
+      "level": "extended",
+      "prerequisites": [
+        "X02",
+        "X05"
+      ],
+      "goal": "Compute partial derivatives, form a gradient and update a parameter vector. Compare batch and stochastic steps and account for L2 penalties.",
+      "question": "Take one gradient step of size 0.1 on (w−3)² at w = 1.",
+      "answer": "Derivative −4 gives w = 1.4.",
+      "chapter": "X"
+    },
+    "X07": {
+      "title": "Fitting probability models",
+      "level": "extended",
+      "prerequisites": [
+        "X06",
+        "T05"
+      ],
+      "goal": "Form a Bernoulli likelihood. Derive logistic loss and its gradient. Fit a scale and bias on held-out labels. Separate model fitting from final evaluation.",
+      "question": "For label 1 and predicted probability 0.7, what is the binary log-loss derivative with respect to the logit?",
+      "answer": "p − y = −0.3. Increasing the logit locally lowers loss.",
+      "chapter": "X"
+    },
+    "X08": {
+      "title": "Differential equations and forgetting",
+      "level": "extended",
+      "prerequisites": [
+        "X02",
+        "A14"
+      ],
+      "goal": "Solve proportional decay, add discrete impulses, connect time constants to half-lives and compare power-law and exponential tails.",
+      "question": "If dU/dt = −kU with k positive, derive the half-life.",
+      "answer": "U(t) = U(0) exp(−kt), so the half-life is ln 2/k.",
+      "chapter": "X"
+    },
+    "X09": {
+      "title": "Numerical approximation",
+      "level": "extended",
+      "prerequisites": [
+        "X03",
+        "T03",
+        "T08"
+      ],
+      "goal": "Derive the Gaussian tail integral and scaled erfc relation. Compare polynomial and rational approximations using worst-case error over an interval.",
+      "question": "Why might computing 1 − CDF(x) lose a tail near zero?",
+      "answer": "The CDF may round to 1. Direct tail evaluation avoids that subtraction.",
+      "chapter": "X"
+    },
+    "Y01": {
+      "title": "Sampling and uncertainty",
+      "level": "extended",
+      "prerequisites": [
+        "T01",
+        "T02",
+        "P04"
+      ],
+      "goal": "Distinguish an estimator from its sampling distribution. Study independent sampling, standard errors, bootstrap intervals and distribution shift.",
+      "question": "Under independent equal-variance sampling, what happens to the mean’s standard error when n quadruples?",
+      "answer": "It halves because it scales as 1/√n.",
+      "chapter": "Y"
+    },
+    "Y02": {
+      "title": "Bayesian inference",
+      "level": "extended",
+      "prerequisites": [
+        "X03",
+        "P08"
+      ],
+      "goal": "Derive Beta–Bernoulli conjugacy by multiplying likelihood and prior, normalizing a density and forming the posterior predictive distribution.",
+      "question": "A Beta(a,b) prior observes s successes and f failures. What powers of p and (1−p) remain?",
+      "answer": "a+s−1 and b+f−1, giving Beta(a+s,b+f).",
+      "chapter": "Y"
+    },
+    "Y03": {
+      "title": "Sequential models and topic priors",
+      "level": "extended",
+      "prerequisites": [
+        "Y02",
+        "P07",
+        "A13"
+      ],
+      "goal": "Trace transitions in a Markov chain, derive a count-based Chinese restaurant process prior and compare its assumptions with a sticky shortlist heuristic.",
+      "question": "A basic restaurant process has 6 observations and concentration 2. What is the new-table probability?",
+      "answer": "2/(6+2) = 1/4. A sticky routing heuristic can assign a different value.",
+      "chapter": "Y"
+    },
+    "Y04": {
+      "title": "Conformal coverage arguments",
+      "level": "extended",
+      "prerequisites": [
+        "T07",
+        "Y01",
+        "D08"
+      ],
+      "goal": "Use exchangeable ranks to prove a marginal split-conformal bound. Analyze ties, calibration size and the distinction between a prediction set and an acceptance policy.",
+      "question": "Does 90% marginal coverage guarantee 90% coverage in every language?",
+      "answer": "No. Different subgroups can have different error rates even when the overall bound holds.",
+      "chapter": "Y"
+    },
+    "Y05": {
+      "title": "Information inequalities",
+      "level": "extended",
+      "prerequisites": [
+        "O07",
+        "D08",
+        "X02"
+      ],
+      "goal": "Use convexity of negative log to establish nonnegative KL divergence, then use conditional information and the chain rule to derive data processing.",
+      "question": "If Z is an invertible copy of H, compare I(Z,Y) and I(H,Y).",
+      "answer": "Equal. Processing in both directions gives both inequalities.",
+      "chapter": "Y"
+    },
+    "Y06": {
+      "title": "Approximation proofs",
+      "level": "extended",
+      "prerequisites": [
+        "O04",
+        "D08"
+      ],
+      "goal": "Relax whole items into fractions, bound the optimum by a greedy prefix plus the next feasible individual item, and prove the best-single safeguard.",
+      "question": "If an optimum is at most a + b for nonnegative a,b, why is the larger at least half the optimum?",
+      "answer": "max(a,b) ≥ (a+b)/2. The knapsack proof must also justify the upper bound.",
+      "chapter": "Y"
+    },
+    "Y07": {
+      "title": "Constrained optimization",
+      "level": "extended",
+      "prerequisites": [
+        "X06",
+        "O01"
+      ],
+      "goal": "Form a Lagrangian, identify active constraints, and compare continuous convex relaxations with integer solutions and their gaps.",
+      "question": "Maximize x with 2x ≤ 5 and x ≥ 0. Compare real and integer optima.",
+      "answer": "2.5 versus 2. Fractions expand the feasible set.",
+      "chapter": "Y"
+    },
+    "Y08": {
+      "title": "Partition objectives",
+      "level": "extended",
+      "prerequisites": [
+        "G05",
+        "Y07"
+      ],
+      "goal": "Form binary separation indicators, triangle constraints and weighted disagreements for correlation clustering. Compare a heuristic partition with the optimum.",
+      "question": "If A and B must coincide and B and C must coincide, may A and C be separated?",
+      "answer": "No. Transitivity forces a single cluster.",
+      "chapter": "Y"
+    },
+    "Y09": {
+      "title": "Queueing and retry load",
+      "level": "extended",
+      "prerequisites": [
+        "P09",
+        "Y01",
+        "X03"
+      ],
+      "goal": "Study interarrival times, Poisson counts, service rates and load. Identify when independent traffic assumptions break during coordinated retries.",
+      "question": "For one server averaging 10 jobs per second and arrivals at 8 per second, what is offered utilization?",
+      "answer": "8/10 = 0.8 under a stationary single-server model. Bursts can still create queues.",
+      "chapter": "Y"
+    },
+    "Z01": {
+      "title": "Fixed points on ordered sets",
+      "level": "extended",
+      "prerequisites": [
+        "D05",
+        "D10",
+        "G04"
+      ],
+      "goal": "Use inclusion lattices, monotone operators and least fixed points to analyze recursive grant sets. Identify the effect of negation through a cycle.",
+      "question": "Is F(S) = U ∖ S monotone under inclusion for nonempty U?",
+      "answer": "No. Enlarging S shrinks its complement. Positive recursion arguments do not transfer directly.",
+      "chapter": "Z"
+    },
+    "Z02": {
+      "title": "Temporal logic and interleavings",
+      "level": "extended",
+      "prerequisites": [
+        "D12",
+        "G02"
+      ],
+      "goal": "Model concurrent operations as traces. Express always and eventually, explore fair schedules and test linearizability against a sequential specification.",
+      "question": "A job never completes but is never assigned twice. Which property might fail?",
+      "answer": "Liveness can fail while mutual exclusion remains true.",
+      "chapter": "Z"
+    },
+    "Z03": {
+      "title": "Languages and automata",
+      "level": "extended",
+      "prerequisites": [
+        "G02",
+        "O03"
+      ],
+      "goal": "Build finite automata for wildcard languages. Decide inclusion by checking emptiness of a difference. Contrast with stack-based context-free parsing.",
+      "question": "How would you disprove that every child pattern match is allowed by its parent?",
+      "answer": "Find a string accepted by the child language and rejected by the parent.",
+      "chapter": "Z"
+    },
+    "Z04": {
+      "title": "Belief change and interval algebra",
+      "level": "extended",
+      "prerequisites": [
+        "G06"
+      ],
+      "goal": "Compare AGM revision postulates, epistemic preference relations and truth maintenance. Compose Allen interval relations.",
+      "question": "If A meets B and B meets C, all with positive length, how does A relate to C?",
+      "answer": "A is strictly before C. The middle interval separates the endpoints.",
+      "chapter": "Z"
+    },
+    "Z05": {
+      "title": "Finite fields and curve groups",
+      "level": "extended",
+      "prerequisites": [
+        "C07",
+        "D09"
+      ],
+      "goal": "Use Bezout’s identity, finite fields, cyclic subgroups, cofactors and the assumptions behind a complete addition law. Study the group law proof separately from its use.",
+      "question": "Why can 29 as a coordinate modulus coexist with a point of order 7?",
+      "answer": "Field arithmetic and the cycle length of a group element describe different objects.",
+      "chapter": "Z"
+    },
+    "Z06": {
+      "title": "Cryptographic security arguments",
+      "level": "extended",
+      "prerequisites": [
+        "C08",
+        "C06",
+        "O02",
+        "D08"
+      ],
+      "goal": "Study security parameters, negligible probability, indistinguishability, unforgeability and reductions. Distinguish guarantees under chosen assumptions from encoding facts.",
+      "question": "Does unique message encoding by itself prove that signatures cannot be forged?",
+      "answer": "No. It removes one ambiguity. Unforgeability requires separate assumptions and an argument.",
+      "chapter": "Z"
+    },
+    "Z07": {
+      "title": "Exact collision probabilities",
+      "level": "extended",
+      "prerequisites": [
+        "P10",
+        "A10",
+        "X01"
+      ],
+      "goal": "Derive the product for no repeats by conditioning. Compare its complement with the exponential approximation and union bound.",
+      "question": "For three independent draws from four values, compute exact collision probability.",
+      "answer": "1 − (4/4)(3/4)(2/4) = 5/8. The pairwise upper bound is 3/4.",
+      "chapter": "Z"
+    },
+    "bunyan/mnemonic": {
+      "question": "With stability 10 days, show why recall at day 10 is 90%. Then solve for the interval at 85% and explain why the queue might still prioritize a prerequisite.",
+      "answer": "At t = S the curve gives (100/81)^(−1/2) = 0.9. At 0.85 use (81/19) × 10 × (0.85⁻² − 1) ≈ 16.37 days. A weak prerequisite can lower the dependent item’s priority independently of the interval.",
+      "url": "https://bunyan.craftnotes.dev/mnemonic/",
+      "sections": [
+        {
+          "url": "https://bunyan.craftnotes.dev/mnemonic/#the-math-fsrs-5-dsr-model",
+          "required": [
+            "A08",
+            "A09",
+            "A05",
+            "A13",
+            "A12",
+            "P01"
+          ],
+          "extended": [
+            "X08",
+            "X07"
+          ],
+          "goal": "Read stability and difficulty updates, invert the FSRS curve and distinguish a power law from exponential decay."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/mnemonic/#zettelkasten-graph--queue-ranking",
+          "required": [
+            "G02",
+            "D06"
+          ],
+          "extended": [],
+          "goal": "Trace the prerequisite queue, recall bands and penalty for weak ancestors."
+        }
+      ],
+      "additionalPath": [
+        "A10",
+        "A14",
+        "P02",
+        "P05",
+        "P07",
+        "T01",
+        "T04",
+        "T05",
+        "X01",
+        "X02",
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "X08"
+      ],
+      "title": "Bunyan / Mnemonic",
+      "level": "challenge",
+      "goal": "When should a learner review a concept?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A11",
+        "A12",
+        "A13",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D06",
+        "D08",
+        "D09",
+        "G01",
+        "G02",
+        "P01"
+      ]
+    },
+    "bunyan/ground": {
+      "question": "Two names have match probability 0.92. Compute all three standard risks, then explain what changes if the records carry conflicting exclusive keys.",
+      "answer": "Link costs 20 × 0.08 = 1.6, spawn costs 6 × 0.92 = 5.52, defer costs 2. Linking wins on risk alone. Conflicting exclusive keys rule it out before scoring.",
+      "url": "https://bunyan.craftnotes.dev/ground/",
+      "sections": [
+        {
+          "url": "https://bunyan.craftnotes.dev/ground/#1-stage-0-externalkey-fast-path-never-guess-what-is-already-keyed",
+          "required": [
+            "D04",
+            "D01"
+          ],
+          "extended": [],
+          "goal": "Match stable keys and reject incompatible identity constraints."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/ground/#2-dual-graphs-separating-context-evidence-from-mutable-clusters",
+          "required": [
+            "G05",
+            "A12",
+            "A09"
+          ],
+          "extended": [
+            "X04"
+          ],
+          "goal": "Weight shared neighbors by degree and combine graph and lexical scores."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/ground/#3-calibrated-3-way-bayes-risk-gate--online-ece",
+          "required": [
+            "P06",
+            "T05"
+          ],
+          "extended": [
+            "X07",
+            "Y01"
+          ],
+          "goal": "Derive the link and spawn thresholds, check collapse of the defer region and compare predicted and observed confidence."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/ground/#4-reversible-correlation-clustering-must-link-cannot-link--splits",
+          "required": [
+            "G05",
+            "O01",
+            "G02"
+          ],
+          "extended": [
+            "Y08"
+          ],
+          "goal": "Track clusters, signed penalties and hard constraints through a split."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/ground/#5-edc-predicate-alignment-polarity-gate--utc--allen-temporal-grounding",
+          "required": [
+            "D06",
+            "A12"
+          ],
+          "extended": [
+            "Z04"
+          ],
+          "goal": "Separate polarity, attribute cardinality and adjacent UTC intervals."
+        }
+      ],
+      "additionalPath": [
+        "A08",
+        "A13",
+        "D05",
+        "G06",
+        "T02",
+        "X01",
+        "X02",
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "Y01",
+        "Y07",
+        "Y08",
+        "Z04"
+      ],
+      "title": "Bunyan / Ground",
+      "level": "challenge",
+      "goal": "Which entity does a mention refer to?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D06",
+        "D08",
+        "D09",
+        "G01",
+        "G02",
+        "G05",
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "T01",
+        "T04",
+        "T05",
+        "O01"
+      ]
+    },
+    "bunyan/revision": {
+      "question": "Alice was recorded on Monday. On Thursday a correction effective Monday names Bob. What should a Tuesday snapshot show then and now? What happens to conclusions supported only by Alice’s assignment?",
+      "answer": "Tuesday as known on Tuesday shows Alice. Tuesday as known after the correction shows Bob. The old supporting claim has changed, so follow its dependents and revalidate them.",
+      "url": "https://bunyan.craftnotes.dev/revision/",
+      "sections": [
+        {
+          "url": "https://bunyan.craftnotes.dev/revision/#1-canonical-claim-slots--cardinality",
+          "required": [
+            "D04",
+            "D03"
+          ],
+          "extended": [],
+          "goal": "Distinguish single-valued claims from sets of simultaneously valid values."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/revision/#2-bi-temporal-truth-valid-time--transaction-time",
+          "required": [
+            "D06",
+            "D02"
+          ],
+          "extended": [],
+          "goal": "Evaluate valid time and recorded time against the right interval endpoints."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/revision/#3-agm-belief-revision-epistemic-entrenchment--conflicts",
+          "required": [
+            "G06",
+            "P03"
+          ],
+          "extended": [
+            "Z04"
+          ],
+          "goal": "Compare source authority before combining independent corroboration. Explain the risk of repeated hearsay."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/revision/#4-doyle-truth-maintenance-tms--outbox-cascades",
+          "required": [
+            "G02",
+            "D10",
+            "D11"
+          ],
+          "extended": [
+            "Z02"
+          ],
+          "goal": "Trace invalidation and repeated delivery without revisiting a cycle."
+        }
+      ],
+      "additionalPath": [
+        "D12",
+        "Z02",
+        "Z04"
+      ],
+      "title": "Bunyan / Revision",
+      "level": "challenge",
+      "goal": "Which claims should remain active after a correction?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A04",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "G01",
+        "G02",
+        "G06",
+        "P01",
+        "P02",
+        "P03"
+      ]
+    },
+    "bunyan/compact": {
+      "question": "A 100-token budget has items (10,0.20), (45,0.72), (55,0.77), each shown as cost and utility. Compare modified greedy with the optimum. Why can a new summary miss an old fact?",
+      "answer": "Greedy gets 0.92 and the best single item 0.77. The last two together fit exactly and give 1.49. A summary without access to the original cannot reconstruct lost independent information.",
+      "url": "https://bunyan.craftnotes.dev/compact/",
+      "sections": [
+        {
+          "url": "https://bunyan.craftnotes.dev/compact/#3-stage-a-observation-masking--epistemic-pruning",
+          "required": [
+            "D03",
+            "A11",
+            "A05",
+            "N07"
+          ],
+          "extended": [],
+          "goal": "Audit token conservation after masking and pruning."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/compact/#4-stage-b-information-bottleneck-scoring--budgeted-knapsack",
+          "required": [
+            "A09",
+            "O04",
+            "O03",
+            "O07"
+          ],
+          "extended": [
+            "Y06",
+            "Y07"
+          ],
+          "goal": "Apply decay and utility density, then compare greedy selection with a single item and exact packing. The score is a heuristic proxy for information."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/compact/#5-4-layer-stability-stratification--kv-cache-economics",
+          "required": [
+            "O06"
+          ],
+          "extended": [],
+          "goal": "Compare cumulative cache strategies and solve for the first profitable reset."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/compact/#6-memgpt-os-virtual-context-paging--anti-drift-checkpoints",
+          "required": [
+            "O07",
+            "A09",
+            "D02"
+          ],
+          "extended": [
+            "Y05"
+          ],
+          "goal": "Follow the information chain and identify what rereading the source changes."
+        }
+      ],
+      "additionalPath": [
+        "A08",
+        "D08",
+        "X01",
+        "X02",
+        "X04",
+        "X05",
+        "X06",
+        "Y05",
+        "Y06",
+        "Y07"
+      ],
+      "title": "Bunyan / Compact",
+      "level": "challenge",
+      "goal": "Which pieces of history earn scarce context space?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "D01",
+        "D02",
+        "D03",
+        "D07",
+        "P01",
+        "P02",
+        "P04",
+        "O01",
+        "O02",
+        "O03",
+        "O04",
+        "O06",
+        "O07"
+      ]
+    },
+    "bunyan/wake": {
+      "question": "For stakes 30, action probability 0.95, delay 600 s, time constant 600 s and cost 14.6, evaluate net value at a zero decision threshold. How could repeated messages change a borderline case?",
+      "answer": "0.95 × 30 × (1 − exp(−1)) − 14.6 ≈ +3.42. Wake. Smaller contributions can accumulate while previous ones decay, crossing a threshold together.",
+      "url": "https://bunyan.craftnotes.dev/wake/",
+      "sections": [
+        {
+          "url": "https://bunyan.craftnotes.dev/wake/#1-the-3-tier-salience-cascade--typed-tier-1-classification",
+          "required": [
+            "A12",
+            "A05",
+            "P04"
+          ],
+          "extended": [],
+          "goal": "Combine a distribution of stakes with urgency and deadline weights."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/wake/#2-value-of-computation-voc--cost-of-delay",
+          "required": [
+            "P06",
+            "A09",
+            "A06"
+          ],
+          "extended": [],
+          "goal": "Compare expected delay loss with congestion and quiet-hour costs."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/wake/#3-leaky-integrate-and-fire-burst-coalescing",
+          "required": [
+            "A14",
+            "A05"
+          ],
+          "extended": [
+            "X08"
+          ],
+          "goal": "Step through decaying bursts and the maximum wait."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/wake/#4-online-no_reply-feedback-calibration--asymmetric-loss",
+          "required": [
+            "P08",
+            "A05",
+            "P06"
+          ],
+          "extended": [
+            "Y02"
+          ],
+          "goal": "Update action rates and asymmetric thresholds after feedback. Distinguish policy floors from estimated probabilities."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/wake/#5-durable-leased-at-least-once-delivery",
+          "required": [
+            "D06",
+            "D10",
+            "D11"
+          ],
+          "extended": [
+            "Z02"
+          ],
+          "goal": "Trace a lease timeout and repeat delivery under a stable key."
+        }
+      ],
+      "additionalPath": [
+        "A08",
+        "A10",
+        "D05",
+        "D12",
+        "G01",
+        "G02",
+        "X01",
+        "X02",
+        "X03",
+        "X08",
+        "Y02",
+        "Z02"
+      ],
+      "title": "Bunyan / Wake",
+      "level": "challenge",
+      "goal": "When is an interruption worth its cost?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A09",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D06",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P08"
+      ]
+    },
+    "bunyan/focus": {
+      "question": "A parent has one unfinished unit of work and two children of weights 1.5 and 1, only the first complete. Compute progress. Why can a highly ranked child still be blocked?",
+      "answer": "1.5/3.5 ≈ 42.9%. A precedence edge can block a task independently of its score or the parent’s progress.",
+      "url": "https://bunyan.craftnotes.dev/focus/",
+      "sections": [
+        {
+          "url": "https://bunyan.craftnotes.dev/focus/#2-grosz--sidner-focus-stack--sticky-crp-3-way-gate",
+          "required": [
+            "P07",
+            "A05",
+            "D01"
+          ],
+          "extended": [
+            "Y03",
+            "X04"
+          ],
+          "goal": "Balance prior mass, stickiness, evidence and the new-topic option before applying margin rules."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/focus/#3-act-r-working-memory-salience--spreading-activation",
+          "required": [
+            "A10",
+            "A07",
+            "A11",
+            "G01",
+            "P07"
+          ],
+          "extended": [
+            "X08"
+          ],
+          "goal": "Sum decaying traces, penalize high fan-out and rescale activation."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/focus/#4-dual-task-dag--bottom-up-weighted-rollup",
+          "required": [
+            "G03",
+            "A12"
+          ],
+          "extended": [],
+          "goal": "Separate decomposition from precedence. Propagate completion with weights."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/focus/#5-mckp-4-tier-context-packing-under-strict-token-budgets",
+          "required": [
+            "O05"
+          ],
+          "extended": [
+            "Y07"
+          ],
+          "goal": "Choose one context tier per frame after reserving minimum coverage."
+        }
+      ],
+      "additionalPath": [
+        "A08",
+        "A14",
+        "P04",
+        "P08",
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06",
+        "X08",
+        "Y02",
+        "Y03",
+        "Y07"
+      ],
+      "title": "Bunyan / Focus",
+      "level": "challenge",
+      "goal": "Which task should stay active and how much context does it get?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D07",
+        "D08",
+        "D09",
+        "G01",
+        "G02",
+        "G03",
+        "P01",
+        "P02",
+        "P05",
+        "P07",
+        "O01",
+        "O02",
+        "O03",
+        "O05"
+      ]
+    },
+    "bunyan/perceive": {
+      "question": "With false acceptance cost 20, escalation cost 3, false rejection cost 8 and no fixed abstention cost, find the base cutoffs. Is probability 0.90 enough to accept a fabricated quote?",
+      "answer": "Lower = 3/8 = 0.375 and upper = 1 − 3/20 = 0.85. No. Independent span and mutation checks still apply, and calibration can tighten thresholds.",
+      "url": "https://bunyan.craftnotes.dev/perceive/",
+      "sections": [
+        {
+          "url": "https://bunyan.craftnotes.dev/perceive/#1-why-a-local-sensory-gate-beats-waking-a-frontier-model-on-every-message",
+          "required": [
+            "T01",
+            "T04"
+          ],
+          "extended": [
+            "Y01"
+          ],
+          "goal": "Interpret latency percentiles and compare ranking metrics without conflating them with accuracy."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/perceive/#3-bilingual-verbatim-utf-8-byte-span-grounding",
+          "required": [
+            "C02",
+            "D06",
+            "D04"
+          ],
+          "extended": [],
+          "goal": "Move from normalized text back to original byte spans."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/perceive/#4-decision-token-margins-beat-gbnf-sequence-mean-saturation-auroc-0391--0802",
+          "required": [
+            "T06",
+            "T04"
+          ],
+          "extended": [
+            "Z03"
+          ],
+          "goal": "Contrast decision margins with sequence averages diluted by forced tokens."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/perceive/#5-strict-mutation-gate--unconditional-dual-track-4-way-fan-out",
+          "required": [
+            "D02",
+            "D03"
+          ],
+          "extended": [],
+          "goal": "Check proposal membership and mutation conditions independently of model scores."
+        },
+        {
+          "url": "https://bunyan.craftnotes.dev/perceive/#6-3-way-risk-coverage-cascade-acceptlocal--escalate--abstain",
+          "required": [
+            "T05",
+            "T07",
+            "P06"
+          ],
+          "extended": [
+            "X07",
+            "Y04"
+          ],
+          "goal": "Compare acceptance, escalation and abstention. Locate the calibration rank and distinguish coverage from selective error."
+        }
+      ],
+      "additionalPath": [
+        "A08",
+        "A13",
+        "D08",
+        "D09",
+        "G01",
+        "G02",
+        "T02",
+        "O01",
+        "O03",
+        "X01",
+        "X02",
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "Y01",
+        "Y04",
+        "Z03"
+      ],
+      "title": "Bunyan / Perceive",
+      "level": "challenge",
+      "goal": "When may a model’s extraction change a belief?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D06",
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "T01",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "C01",
+        "C02"
+      ]
+    },
+    "bayt/identity": {
+      "question": "For a toy point of order 7, A = 3B, R = 4B and k = 4, verify s = 2. Explain why a short identifier also needs a collision calculation.",
+      "answer": "R + kA = 16B = 2B = sB. The equality verifies the toy relation. A shorter identifier maps many possible keys to a finite output space, so accidental matches require separate analysis.",
+      "url": "https://bayt.craftnotes.dev/identity/",
+      "sections": [
+        {
+          "url": "https://bayt.craftnotes.dev/identity/#1-a-signature-only-one-machine-can-make",
+          "required": [
+            "C07"
+          ],
+          "extended": [
+            "Z05",
+            "Z06"
+          ],
+          "goal": "Work the small-field example, follow the verification equation and identify why nonce uniqueness matters."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/identity/#2-a-name-made-from-the-key",
+          "required": [
+            "P10",
+            "C02",
+            "A09"
+          ],
+          "extended": [
+            "Z07"
+          ],
+          "goal": "Calculate a birthday bound and Base32 length. Separate collision risk from a fixed-target match."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/identity/#3-one-meaning-one-sequence-of-bytes",
+          "required": [
+            "C03"
+          ],
+          "extended": [],
+          "goal": "Prove field boundaries can be recovered uniquely."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/identity/#4-one-key-many-purposes",
+          "required": [
+            "C04",
+            "D03"
+          ],
+          "extended": [],
+          "goal": "Explain why purpose tags keep encodings in distinct domains."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/identity/#5-fresh-not-recorded",
+          "required": [
+            "D06",
+            "P10"
+          ],
+          "extended": [],
+          "goal": "Check expiry bounds and repeated-challenge risk."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/identity/#6-tying-the-encryption-to-the-same-machine",
+          "required": [
+            "C04",
+            "D04"
+          ],
+          "extended": [
+            "Z06"
+          ],
+          "goal": "Identify what binds a channel to an authenticated identity."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/identity/#7-handling-the-secret-itself",
+          "required": [
+            "C02",
+            "D07"
+          ],
+          "extended": [],
+          "goal": "Read a bytewise XOR and OR equality check and count possibilities."
+        }
+      ],
+      "additionalPath": [
+        "A08",
+        "A10",
+        "A11",
+        "A13",
+        "D09",
+        "O02",
+        "C08",
+        "X01",
+        "Z05",
+        "Z06",
+        "Z07"
+      ],
+      "title": "Bayt / Identity",
+      "level": "challenge",
+      "goal": "How can a public key identify a machine?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A02",
+        "A04",
+        "A06",
+        "A07",
+        "A09",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D06",
+        "D07",
+        "D08",
+        "P01",
+        "P02",
+        "P10",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ]
+    },
+    "bayt/install": {
+      "question": "A reconciler writes a new timestamp every time it runs. What breaks? Describe an invariant that must survive a failed migration.",
+      "answer": "A timestamp-only difference can keep producing work on a correct host. Reuse the stable receipt when nothing changes. Every intermediate migration state must preserve at least one recoverable key copy.",
+      "url": "https://bayt.craftnotes.dev/install/",
+      "sections": [
+        {
+          "url": "https://bayt.craftnotes.dev/install/#1-three-planes-with-three-lifetimes",
+          "required": [
+            "D05",
+            "A04"
+          ],
+          "extended": [],
+          "goal": "Read path containment and composition of changes to host state."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/install/#2-one-supervisor-not-a-crowd",
+          "required": [
+            "D07"
+          ],
+          "extended": [],
+          "goal": "Count version combinations and competing supervisors."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/install/#3-a-receipt-and-a-plan-that-converges",
+          "required": [
+            "D10",
+            "C04",
+            "A06"
+          ],
+          "extended": [
+            "Z06"
+          ],
+          "goal": "Test idempotence under fixed inputs and interpret digest comparisons."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/install/#4-a-migration-that-can-undo-itself",
+          "required": [
+            "D11",
+            "D09"
+          ],
+          "extended": [
+            "Z02"
+          ],
+          "goal": "Check rollback steps against the no-loss invariant."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/install/#5-uninstall-from-the-receipt",
+          "required": [
+            "D03",
+            "D08"
+          ],
+          "extended": [],
+          "goal": "Prove removable paths and protected paths are disjoint."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/install/#6-one-spec-three-platforms-two-browser-families",
+          "required": [
+            "D07"
+          ],
+          "extended": [],
+          "goal": "Count the product of platform choices and hook flags."
+        }
+      ],
+      "additionalPath": [
+        "N07",
+        "A02",
+        "A07",
+        "A09",
+        "A10",
+        "D06",
+        "D12",
+        "G01",
+        "G02",
+        "P01",
+        "P02",
+        "P10",
+        "O02",
+        "C05",
+        "C06",
+        "C08",
+        "Z02",
+        "Z06"
+      ],
+      "title": "Bayt / Install",
+      "level": "challenge",
+      "goal": "How can repeated installation converge without losing data?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N08",
+        "A01",
+        "A04",
+        "A06",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ]
+    },
+    "bayt/capability": {
+      "question": "A parent allows read and write for ten minutes. A child requests read for fifteen minutes. Is the child narrower? What if the time is cut to five minutes?",
+      "answer": "The longer lifetime expands authority in time. Five minutes and read-only narrows both dimensions, assuming all other constraints are preserved.",
+      "url": "https://bayt.craftnotes.dev/capability/",
+      "sections": [
+        {
+          "url": "https://bayt.craftnotes.dev/capability/#1-authority-you-hold-not-authority-you-are",
+          "required": [
+            "D04",
+            "D03"
+          ],
+          "extended": [],
+          "goal": "Read rights by actor or by resource in an access table."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/capability/#2-one-checkpoint-for-everything",
+          "required": [
+            "D05",
+            "D02"
+          ],
+          "extended": [],
+          "goal": "Interpret the approval order and incomparable issuers."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/capability/#3-asking-is-a-value-not-a-phone-call",
+          "required": [
+            "D11",
+            "D06"
+          ],
+          "extended": [],
+          "goal": "Trace a pending request through approval or expiry."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/capability/#4-a-floor-that-no-configuration-can-lower",
+          "required": [
+            "D01",
+            "D08"
+          ],
+          "extended": [],
+          "goal": "Check that no classifier rule can lower the mandatory floor."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/capability/#5-one-approval-one-exact-set-of-bytes",
+          "required": [
+            "C04"
+          ],
+          "extended": [
+            "Z06"
+          ],
+          "goal": "Follow uniqueness of payload bytes and the separate digest assumption."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/capability/#6-what-you-see-is-what-you-approve",
+          "required": [
+            "C02",
+            "D04"
+          ],
+          "extended": [],
+          "goal": "Distinguish displayed characters, code points and the bytes bound to approval."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/capability/#7-use-it-once-hand-on-only-less",
+          "required": [
+            "D05",
+            "O03",
+            "D11"
+          ],
+          "extended": [
+            "Z03"
+          ],
+          "goal": "Check single use and the Boolean recurrence for conservative pattern containment."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/capability/#8-taking-it-back-and-capping-the-spend",
+          "required": [
+            "A03",
+            "D09"
+          ],
+          "extended": [],
+          "goal": "Test revocation precedence and the inequality for cumulative spend."
+        }
+      ],
+      "additionalPath": [
+        "A07",
+        "A09",
+        "A10",
+        "D07",
+        "G01",
+        "G02",
+        "P01",
+        "P02",
+        "P10",
+        "O02",
+        "C05",
+        "C06",
+        "C08",
+        "Z03",
+        "Z06"
+      ],
+      "title": "Bayt / Capability",
+      "level": "challenge",
+      "goal": "How can delegation narrow authority without expanding it?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A11",
+        "A13",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D08",
+        "D09",
+        "D11",
+        "O01",
+        "O03",
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ]
+    },
+    "bayt/durable": {
+      "question": "A worker’s lease is [100,130). Another takes over at 130. The old worker tries to write at 131. Which boundary and which counter protect the result?",
+      "answer": "The original lease excludes 130. The replacement gets a higher fence, which the write boundary must enforce. A stale write with the earlier token fails.",
+      "url": "https://bayt.craftnotes.dev/durable/",
+      "sections": [
+        {
+          "url": "https://bayt.craftnotes.dev/durable/#1-a-lock-that-runs-out",
+          "required": [
+            "D06"
+          ],
+          "extended": [],
+          "goal": "Evaluate active and expired leases at exact endpoints."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/durable/#2-shutting-out-the-zombie",
+          "required": [
+            "D12"
+          ],
+          "extended": [
+            "Z02"
+          ],
+          "goal": "Prove how increasing fences block stale writes under atomic checks."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/durable/#3-one-way-doors",
+          "required": [
+            "D11"
+          ],
+          "extended": [],
+          "goal": "Check irreversible terminal transitions."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/durable/#4-a-progress-log-that-cant-be-quietly-rewritten",
+          "required": [
+            "C04",
+            "A13"
+          ],
+          "extended": [
+            "Z06"
+          ],
+          "goal": "Follow previous hashes and sequence numbers in a checkpoint chain."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/durable/#5-saying-it-exactly-once-as-far-as-you-can",
+          "required": [
+            "D10",
+            "D04"
+          ],
+          "extended": [],
+          "goal": "Distinguish repeat delivery from repeated externally visible effects."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/durable/#6-waiting-the-right-amount-the-same-way-everywhere",
+          "required": [
+            "A09",
+            "A05",
+            "C01",
+            "C04"
+          ],
+          "extended": [
+            "Y09"
+          ],
+          "goal": "Compute a capped retry range and a deterministic offset from a remainder."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/durable/#7-looking-not-remembering",
+          "required": [
+            "D10",
+            "D09"
+          ],
+          "extended": [],
+          "goal": "Check whether a second recovery pass at the same time has any remaining trigger."
+        }
+      ],
+      "additionalPath": [
+        "A08",
+        "A10",
+        "A12",
+        "D07",
+        "G01",
+        "G02",
+        "P01",
+        "P02",
+        "P04",
+        "P09",
+        "P10",
+        "T01",
+        "T02",
+        "O02",
+        "C05",
+        "C06",
+        "C08",
+        "X01",
+        "X02",
+        "X03",
+        "Y01",
+        "Y09",
+        "Z02",
+        "Z06"
+      ],
+      "title": "Bayt / Durable",
+      "level": "challenge",
+      "goal": "What survives a crash and a stale worker?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A09",
+        "A11",
+        "A13",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ]
+    },
+    "bayt/vault": {
+      "question": "For 2³² independent random nonces under one key, compare the collision bounds for 96 and 192 bits. Can successful authentication alone reject an older valid version?",
+      "answer": "The bounds are about 2⁻³³ and 2⁻¹²⁹. Authentication alone can still accept an old valid object. Remembered version bounds are a separate requirement.",
+      "url": "https://bayt.craftnotes.dev/vault/",
+      "sections": [
+        {
+          "url": "https://bayt.craftnotes.dev/vault/#2-two-keys-per-secret-envelope-encryption",
+          "required": [
+            "C08",
+            "P10"
+          ],
+          "extended": [
+            "Z07"
+          ],
+          "goal": "Separate data and wrapping keys and compute random nonce collision bounds."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/vault/#3-a-ciphertext-that-opens-only-in-its-own-slot",
+          "required": [
+            "C03",
+            "C08"
+          ],
+          "extended": [
+            "Z06"
+          ],
+          "goal": "Trace authenticated slot metadata. Separate uniquely encoded context from tag verification."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/vault/#4-rotating-the-lock-without-repainting-the-house",
+          "required": [
+            "D05",
+            "D09"
+          ],
+          "extended": [],
+          "goal": "Identify what changes and what stays fixed under key rotation."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/vault/#5-two-factors-in-one-key",
+          "required": [
+            "A06",
+            "N07",
+            "C02",
+            "C04"
+          ],
+          "extended": [],
+          "goal": "Convert bit lengths and estimate work factors. Distinguish separate inputs to a derivation function."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/vault/#6-handing-the-key-to-a-second-device",
+          "required": [
+            "C08",
+            "A04"
+          ],
+          "extended": [
+            "Z05"
+          ],
+          "goal": "Follow two evaluations that yield the same shared secret and the binding of device context."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/vault/#7-a-cloud-that-cant-lie-backwards",
+          "required": [
+            "D05",
+            "D09",
+            "D04"
+          ],
+          "extended": [
+            "Z02"
+          ],
+          "goal": "Prove monotone local watermarks and explain why they cannot detect a frozen view."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/vault/#8-a-key-the-assistant-never-holds",
+          "required": [
+            "D06",
+            "D11"
+          ],
+          "extended": [],
+          "goal": "Trace expiration and permission checks for one broker operation."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/vault/#9-scrubbing-what-comes-back",
+          "required": [
+            "C02",
+            "D03"
+          ],
+          "extended": [
+            "Z03"
+          ],
+          "goal": "Compare raw and encoded representations as a finite set of patterns."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/vault/#10-the-wall-the-cryptography-cant-build",
+          "required": [
+            "D02"
+          ],
+          "extended": [],
+          "goal": "Read the conjunction of process boundary requirements."
+        }
+      ],
+      "additionalPath": [
+        "A02",
+        "A03",
+        "A05",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A13",
+        "D10",
+        "D12",
+        "G01",
+        "G02",
+        "O01",
+        "O02",
+        "O03",
+        "C05",
+        "C06",
+        "C07",
+        "X01",
+        "Z02",
+        "Z03",
+        "Z05",
+        "Z06",
+        "Z07"
+      ],
+      "title": "Bayt / Vault",
+      "level": "challenge",
+      "goal": "How do secret context and version checks work together?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A04",
+        "A06",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D11",
+        "P01",
+        "P02",
+        "P10",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C08"
+      ]
+    },
+    "bayt/rebac": {
+      "question": "Direct viewers are {A,B}, team members are {B,C}, blocked users are {B}. Evaluate (viewers ∪ members) ∖ blocked. Can the evaluator grant access if the block check exceeds its budget?",
+      "answer": "{A,C}. No. An incomplete exclusion check cannot establish permission. Trace the successful membership path and the completed block check.",
+      "url": "https://bayt.craftnotes.dev/rebac/",
+      "sections": [
+        {
+          "url": "https://bayt.craftnotes.dev/rebac/#2-a-graph-of-tuples",
+          "required": [
+            "D04",
+            "G01"
+          ],
+          "extended": [],
+          "goal": "Translate object, relation and subject into a labeled graph."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/rebac/#3-six-operators-the-userset-rewrite-algebra",
+          "required": [
+            "D03",
+            "G04"
+          ],
+          "extended": [
+            "Z01"
+          ],
+          "goal": "Read six rewrite operators as transformations of user sets."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/rebac/#4-following-arrows-tuple_to_userset",
+          "required": [
+            "G02"
+          ],
+          "extended": [],
+          "goal": "Trace inherited rights across parent and group edges."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/rebac/#5-and-and-not-intersection-and-exclusion",
+          "required": [
+            "D08",
+            "D01"
+          ],
+          "extended": [],
+          "goal": "Prove exclusion overrides a positive membership result."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/rebac/#6-cycles-budgets-and-a-memo-that-cant-lie",
+          "required": [
+            "G04",
+            "D09"
+          ],
+          "extended": [
+            "Z01"
+          ],
+          "goal": "Trace cycles, path-sensitive caching, depth and work budgets."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/rebac/#7-the-new-enemy-and-a-token-that-remembers-the-kick",
+          "required": [
+            "D05",
+            "D09"
+          ],
+          "extended": [
+            "Z02"
+          ],
+          "goal": "Use a minimum revision to reject a stale snapshot."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/rebac/#8-a-link-that-expires-share-grants-and-where-revocation-stops",
+          "required": [
+            "D06",
+            "D11",
+            "C04"
+          ],
+          "extended": [],
+          "goal": "Check time windows, use limits and the boundary of revocation."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/rebac/#9-proofs-you-can-store-witnesses-and-their-digests",
+          "required": [
+            "G04",
+            "C03"
+          ],
+          "extended": [],
+          "goal": "Read a proof tree and explain what a digest commits to."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/rebac/#10-who-may-approve-composing-with-bayt-capability",
+          "required": [
+            "D02",
+            "D05"
+          ],
+          "extended": [],
+          "goal": "Distinguish permission to approve from authority to execute."
+        }
+      ],
+      "additionalPath": [
+        "D10",
+        "D12",
+        "Z01",
+        "Z02"
+      ],
+      "title": "Bayt / ReBAC",
+      "level": "challenge",
+      "goal": "Who can read a resource through nested relationships?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A04",
+        "A06",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D08",
+        "D09",
+        "D11",
+        "G01",
+        "G02",
+        "G04",
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ]
+    },
+    "bayt/fleet": {
+      "question": "At 26 seconds of silence, the adjusted expected time is 23 seconds. Compare spread 0.5 s with 3 s. Which machine looks more suspicious and why?",
+      "answer": "The z-scores are 6 and 1. The first tail is much smaller, so its negative log is larger. These are relative to the fitted timing models.",
+      "url": "https://bayt.craftnotes.dev/fleet/",
+      "sections": [
+        {
+          "url": "https://bayt.craftnotes.dev/fleet/#1-why-a-fixed-timeout-is-always-wrong-somewhere",
+          "required": [
+            "T02",
+            "P01"
+          ],
+          "extended": [],
+          "goal": "Compare a fixed deadline with variability in heartbeat gaps."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/fleet/#2-suspicion-as-a-number-phi-accrual",
+          "required": [
+            "T03",
+            "T08"
+          ],
+          "extended": [
+            "X09",
+            "Y01"
+          ],
+          "goal": "Translate a normal upper tail into suspicion, including very small probabilities."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/fleet/#3-smoothing-a-noisy-gauge",
+          "required": [
+            "A14",
+            "A10"
+          ],
+          "extended": [
+            "X08"
+          ],
+          "goal": "Trace smoothing and solve how fast old readings lose influence."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/fleet/#4-two-thresholds-no-flapping",
+          "required": [
+            "A05",
+            "D11"
+          ],
+          "extended": [],
+          "goal": "Check separate entry and release thresholds inside the hysteresis band."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/fleet/#5-seven-states-and-who-decides-each",
+          "required": [
+            "D11"
+          ],
+          "extended": [
+            "Z02"
+          ],
+          "goal": "Trace legal lifecycle transitions and admission eligibility."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/fleet/#6-placing-work-the-same-way-every-time",
+          "required": [
+            "O01",
+            "A12"
+          ],
+          "extended": [],
+          "goal": "Filter ineligible nodes, score remaining headroom and resolve ties."
+        },
+        {
+          "url": "https://bayt.craftnotes.dev/fleet/#7-coming-back-without-a-stampede",
+          "required": [
+            "C04",
+            "A09",
+            "A05",
+            "C01"
+          ],
+          "extended": [
+            "Y09"
+          ],
+          "goal": "Compute bounded hash-derived reconnect delays and check attempt indexing."
+        }
+      ],
+      "additionalPath": [
+        "A08",
+        "D05",
+        "D06",
+        "D10",
+        "D12",
+        "G01",
+        "G02",
+        "P02",
+        "P04",
+        "P09",
+        "T01",
+        "X01",
+        "X02",
+        "X03",
+        "X08",
+        "X09",
+        "Y01",
+        "Y09",
+        "Z02"
+      ],
+      "title": "Bayt / Fleet",
+      "level": "challenge",
+      "goal": "Is a machine unusually late, busy or eligible for work?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D08",
+        "D09",
+        "D11",
+        "P01",
+        "T02",
+        "T03",
+        "T08",
+        "O01",
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ]
+    },
+    "jisr/architecture": {
+      "question": "A sink write succeeds but the cursor write fails. Trace a replay. Then compute the fourth retry cap with base 2 seconds and a 300-second ceiling.",
+      "answer": "Read the same page again. A stable tenant-scoped key and idempotent sink prevent duplicate effects. Advance the cursor after persistence. The fourth cap is min(2 × 2³, 300) = 16 seconds.",
+      "url": "https://jisr.craftnotes.dev/architecture/",
+      "sections": [
+        {
+          "url": "https://jisr.craftnotes.dev/architecture/#component-1-identity--manifest-tenantkey--connectormanifest",
+          "required": [
+            "D04"
+          ],
+          "extended": [],
+          "goal": "Form tenant-scoped keys and compare event identities."
+        },
+        {
+          "url": "https://jisr.craftnotes.dev/architecture/#component-2-transport--cursor-ingestconnector-hybrid-push-hint--cursor-pull",
+          "required": [
+            "D05",
+            "D11"
+          ],
+          "extended": [],
+          "goal": "Trace push hints, cursor progression and the adaptive polling timer."
+        },
+        {
+          "url": "https://jisr.craftnotes.dev/architecture/#component-3-canonical-normalization-signalevent-externalidentity-bi-temporal-clocks",
+          "required": [
+            "D06",
+            "D04"
+          ],
+          "extended": [],
+          "goal": "Separate event time, receipt time and canonical identity."
+        },
+        {
+          "url": "https://jisr.craftnotes.dev/architecture/#component-4-coordination--reliability-jisrruntime-fencing-leases-dedupe-backoff--circuit-breaker",
+          "required": [
+            "D12",
+            "A09",
+            "A05"
+          ],
+          "extended": [
+            "Z02"
+          ],
+          "goal": "Order persistence, deduplication and cursor writes. Compute capped waits and trace circuit states."
+        },
+        {
+          "url": "https://jisr.craftnotes.dev/architecture/#component-5-persistence--secret-ports-statestore--eventsink-vs-secretstore-sqlite-vs-postgres",
+          "required": [
+            "D09",
+            "D11"
+          ],
+          "extended": [
+            "Z02"
+          ],
+          "goal": "Check that releasing a lease preserves its increasing token across restarts."
+        },
+        {
+          "url": "https://jisr.craftnotes.dev/architecture/#component-6-outbound-capabilities-actionconnector--mcp-vs-ingestconnector",
+          "required": [
+            "D03",
+            "D02"
+          ],
+          "extended": [],
+          "goal": "Check declared outbound operations against the allowed set."
+        },
+        {
+          "url": "https://jisr.craftnotes.dev/architecture/#where-naive-connector-systems-break",
+          "required": [
+            "P09"
+          ],
+          "extended": [
+            "Y09"
+          ],
+          "goal": "Compare synchronized retries with the proposed uniform jitter example. Distinguish an average rate from a guaranteed rate."
+        }
+      ],
+      "additionalPath": [
+        "A08",
+        "A10",
+        "A13",
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "X01",
+        "X02",
+        "X03",
+        "Y01",
+        "Y09",
+        "Z02"
+      ],
+      "title": "Jisr / Architecture",
+      "level": "challenge",
+      "goal": "How can a connector retry without losing or duplicating events?",
+      "prerequisites": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A09",
+        "A11",
+        "A12",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "P01",
+        "P02",
+        "P04",
+        "P09"
+      ]
+    }
+  }
+}

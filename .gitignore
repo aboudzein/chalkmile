@@ -1,0 +1,14 @@
+node_modules/
+.astro/
+dist/
+.env*
+!.env.example
+supabase/.branches/
+supabase/.temp/
+supabase/functions/learn/catalog.json
+.DS_Store
+*.log
+.local/
+
+test-results/
+playwright-report/
