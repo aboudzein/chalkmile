@@ -573,6 +573,7 @@ export default function App() {
         </div>
         <footer className="spread">
           <span>Chalkmile · Open-source learning</span>
+          <a href={base + 'privacy/'}>Privacy policy</a>
           <a target="_blank" rel="noreferrer" href="https://github.com/aboudzein/chalkmile">
             Source on GitHub ↗
           </a>

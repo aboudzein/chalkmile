@@ -854,3 +854,24 @@ code {
   flex: 1;
   border-top: 1px solid var(--rule);
 }
+.privacy {
+  max-width: 760px;
+  margin: 5vh auto;
+  padding: 18px;
+}
+.privacy article {
+  margin-top: 28px;
+  padding: clamp(20px, 5vw, 48px);
+  overflow-wrap: anywhere;
+}
+.privacy h1 {
+  font-size: clamp(32px, 6vw, 48px);
+  margin: 0;
+}
+.privacy h2 {
+  font-size: 26px;
+  margin-top: 18px;
+}
+.privacy p {
+  line-height: 1.7;
+}

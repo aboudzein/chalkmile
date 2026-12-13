@@ -180,6 +180,11 @@ export function Account({
       >
         {signup ? 'Already registered? Sign in' : 'Create an account'}
       </button>
+      <small>
+        <a href={base + 'privacy/'} target="_blank" rel="noreferrer">
+          Privacy policy
+        </a>
+      </small>
       {signup && import.meta.env.PUBLIC_TEAM_ONLY === 'true' && (
         <small>
           Email confirmation on this installation is limited to the project team. Anyone can study

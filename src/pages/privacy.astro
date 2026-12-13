@@ -1,0 +1,89 @@
+---
+import '../style.css'
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/'
+const contact = import.meta.env.PUBLIC_SUPPORT_EMAIL
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href={base + 'mark.svg'} />
+    <title>Privacy policy · Chalkmile</title>
+  </head>
+  <body>
+    <main class="privacy">
+      <a class="logo" href={base}>
+        <img src={base + 'mark.svg'} width="37" height="37" alt="" />
+        Chalkmile
+      </a>
+      <article class="box stack">
+        <h1>Privacy policy</h1>
+        <small>Updated December 13, 2026</small>
+        <h2>Studying as a guest</h2>
+        <p>
+          Your browser stores your course settings, guest progress and recent activity on this
+          device. Clearing site data removes those local records. Signing in opens a separate study
+          record.
+        </p>
+        <h2>Signing in</h2>
+        <p>
+          Chalkmile uses Supabase Auth to identify your account and sync your work. If you choose
+          Google or GitHub, that provider shares an account identifier, email and basic profile
+          details, which may include a name and picture, with Supabase Auth. Chalkmile uses these
+          details for sign-in and account management. It does not request access to your files,
+          inbox or private repositories.
+        </p>
+        <p>
+          Supabase stores account details. Your browser stores session credentials so you can stay
+          signed in. Sign out on shared devices. You can also remove access in your{' '}
+          <a href="https://myaccount.google.com/connections">Google</a> or{' '}
+          <a href="https://github.com/settings/applications">GitHub</a> settings.
+        </p>
+        <h2>Progress and tutors</h2>
+        <p>
+          When signed in, Chalkmile saves your lesson activity, attempt results, timestamps,
+          progress and optional notes in Supabase. The website keeps scratch answers in the page.
+          The project administrator can access hosted records.
+        </p>
+        <p>
+          The setup prompt includes the course, lesson, study path and public server address. When
+          you approve a tutor, it can read your learning history and notes and record attempts and
+          summaries. Your AI app handles what you paste or type there under its own privacy policy.
+          Keep sensitive information out of study notes.
+        </p>
+        <p>
+          Use Account → Revoke to disconnect a tutor. Existing access tokens may work until they
+          expire. Revoking access does not erase information already sent to the tutor.
+        </p>
+        <h2>Hosting and retention</h2>
+        <p>
+          GitHub Pages serves the site. GitHub and Supabase may process technical logs such as IP
+          addresses and request times to run and protect the service. Chalkmile does not sell your
+          Google or GitHub profile data or use it for advertising.
+        </p>
+        <p>
+          Account records and synced history are retained until deleted. Deleting a Chalkmile
+          account removes its associated study records from the live database. Clearing browser
+          storage alone does not delete synced data.
+        </p>
+        <h2>Contact</h2>
+        {contact ? (
+          <p>
+            For privacy questions or to request deletion, email{' '}
+            <a href={'mailto:' + contact}>{contact}</a> from your account address. Never send
+            passwords or access tokens.
+          </p>
+        ) : (
+          <p>
+            Contact the administrator of this Chalkmile installation privately for privacy questions
+            or account deletion. Never post account details in public issues.
+          </p>
+        )}
+        <a href={base}>Back to Chalkmile</a>
+      </article>
+    </main>
+  </body>
+</html>
