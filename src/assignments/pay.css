@@ -1,0 +1,486 @@
+.pay-link .pay-coin,
+.pay-coin {
+  display: block;
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+.case-top nav .pay-link {
+  gap: 6px;
+  white-space: nowrap;
+}
+.case-top nav .pay-link b {
+  font-weight: 710;
+  color: #7c4914;
+}
+.assignment .episode-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+.assignment .episode-meta .episode-label {
+  margin: 0;
+}
+.episode-label .northmark {
+  font-size: 17px;
+}
+.episode-meta .episode-pay {
+  font-size: 13.5px;
+  line-height: 1;
+  gap: 6px;
+  padding: 5px 10px 5px 6px;
+  background: #fff5d8;
+  color: #7a4818;
+  border: 1px solid #f5dfaf;
+  border-radius: 18px;
+  white-space: nowrap;
+}
+.episode-pay .pay-coin {
+  width: 19px;
+  height: 19px;
+}
+.episode-meta .episode-pay:hover {
+  background: #fbe6b1;
+  color: #754418;
+}
+.pay-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 620;
+  color: #86551d;
+  margin: 6px 0;
+}
+.pay-note .pay-coin {
+  width: 17px;
+  height: 17px;
+}
+.payslip .salary-top {
+  position: relative;
+  background-color: #155743;
+  color: #fff;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  overflow: hidden;
+  padding: 18px 4% 19px 34px;
+  border-radius: 18px;
+}
+.payslip .salary-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(
+    circle at 78% 195%,
+    transparent 25px,
+    #d4f2d315 26px 27px,
+    transparent 28px 46px
+  );
+  z-index: -1;
+}
+.salary-top span {
+  font-size: 14px;
+  color: #d4e8d8;
+  font-weight: 550;
+}
+.salary-top p {
+  font-size: 14px;
+  color: #f0f6e8;
+}
+.salary-top strong {
+  font: 530 clamp(55px, 5vw, 72px)/1 var(--serif);
+  display: block;
+  letter-spacing: -0.04em;
+  margin: 13px 0 1px;
+}
+.salary-art {
+  width: 24%;
+  max-width: 240px;
+  height: auto;
+}
+.salary-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr);
+  align-items: start;
+  gap: 24px;
+  margin-top: 24px;
+}
+.pay-statement,
+.salary-next {
+  border-radius: 16px;
+  padding: 23px 27px;
+  background: white;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.statement-heading,
+.salary-total,
+.pay-statement summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.statement-heading {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 13px;
+}
+.statement-heading h2 {
+  font: 590 26px/1.2 var(--serif);
+  letter-spacing: -0.035em;
+}
+.statement-heading span {
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--soft);
+}
+.salary-total {
+  padding-top: 18px;
+  border-top: 1px dashed #b3c7b8;
+}
+.salary-total b {
+  font-weight: 620;
+}
+.salary-total strong {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.pay-statement details {
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+.pay-statement details + details {
+  border-top: 1px solid var(--line);
+}
+.pay-statement summary {
+  padding-block: 14px;
+  line-height: 1.45;
+}
+.pay-statement summary::-webkit-details-marker {
+  display: none;
+}
+.pay-receipt {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  background: #e3f1e5;
+  color: var(--green);
+  border-radius: 50%;
+  flex: none;
+}
+.pay-statement summary small {
+  display: block;
+  color: #546b60;
+  font-size: 12px;
+  font-weight: 480;
+}
+.pay-statement summary b {
+  font-size: 15px;
+  font-weight: 615;
+}
+.pay-statement summary strong {
+  margin-left: auto;
+  color: var(--green);
+  font-weight: 675;
+}
+.pay-statement summary > svg {
+  width: 16px;
+  color: var(--muted);
+}
+.pay-statement details[open] summary > svg {
+  transform: rotate(90deg);
+}
+.pay-statement details > div {
+  padding: 1px 8px 13px 47px;
+}
+.pay-statement details p,
+.salary-next p,
+.pay-fine,
+.empty-pay p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #486055;
+}
+.pay-statement details .link,
+.salary-next .link {
+  padding: 8px 0 0;
+  font-size: 14px;
+}
+.salary-next {
+  background: #fbf3de;
+  border: 1px solid #f1e5c8;
+  padding: 24px;
+}
+.salary-next .case-kicker {
+  color: #7b491c;
+  font-size: 11.5px;
+}
+.salary-next strong {
+  font: 540 42px/1.1 var(--serif);
+  letter-spacing: -0.04em;
+  display: block;
+  margin-top: 15px;
+}
+.salary-next h3,
+.empty-pay h3 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  margin: 12px 0 5px;
+}
+.salary-next .link {
+  margin-top: 7px;
+}
+.pay-fine {
+  margin-block: 19px;
+  font-size: 13px;
+}
+.empty-pay {
+  text-align: center;
+  padding: 34px 8%;
+}
+.empty-pay .pay-coin {
+  margin: auto;
+  width: 34px;
+  height: 34px;
+}
+@media (min-width: 970px) and (max-width: 1150px) {
+  .assignment .case-top {
+    gap: 25px;
+  }
+  .assignment .case-top nav {
+    gap: 15px;
+  }
+  .case-actions > span {
+    display: none;
+  }
+}
+@media (min-width: 780px) and (max-width: 1040px), (max-width: 570px) {
+  .case-top .pay-link span {
+    display: none;
+  }
+}
+@media (min-width: 780px) and (max-height: 825px) {
+  .assignment .episode-meta {
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 840px) {
+  .salary-layout {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  .case-top .pay-link .pay-coin {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (max-width: 779px) {
+  .assignment .case-top nav {
+    gap: 3px;
+  }
+  .case-top nav .pay-link {
+    gap: 4px;
+  }
+  .assignment .case-top nav button {
+    padding-inline: 1px;
+  }
+  .payslip .salary-top {
+    padding: 20px;
+    align-items: flex-start;
+  }
+  .salary-top div {
+    width: 100%;
+  }
+  .salary-top .salary-art {
+    position: absolute;
+    right: 4%;
+    top: 13%;
+    width: 32%;
+    max-width: 135px;
+  }
+  .salary-top p {
+    font-size: 13px;
+    margin-top: 8px;
+    max-width: 80%;
+  }
+  .salary-top strong {
+    font-size: 49px;
+  }
+  .pay-statement,
+  .salary-next {
+    padding: 19px;
+  }
+  .statement-heading h2 {
+    font-size: 23px;
+  }
+  .assignment .episode-meta {
+    margin-bottom: 13px;
+  }
+  .pay-statement summary {
+    gap: 8px;
+  }
+  .pay-statement summary b {
+    font-size: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .episode-meta .episode-pay {
+    font-size: 12px;
+    padding: 4px 7px 4px 5px;
+    gap: 4px;
+  }
+  .episode-pay .pay-coin {
+    width: 16px;
+    height: 16px;
+  }
+  .episode-meta .episode-pay span {
+    display: none;
+  }
+  .episode-meta .episode-label {
+    font-size: 9.5px;
+    letter-spacing: 0.9px;
+    gap: 4px;
+  }
+  .pay-receipt {
+    display: none;
+  }
+  .pay-statement details > div {
+    padding-left: 0;
+  }
+  .pay-statement summary > svg {
+    width: 13px;
+  }
+  .pay-statement summary strong {
+    font-size: 14px;
+  }
+  .pay-statement,
+  .salary-next {
+    padding: 16px;
+  }
+  .pay-statement summary small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 365px) {
+  .assignment .case-top nav button {
+    font-size: 12px;
+  }
+  .assignment .episode-meta {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .episode-meta .episode-label {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+  .payslip .salary-top {
+    padding: 14px;
+  }
+  .salary-top .salary-art {
+    width: 27%;
+  }
+  .salary-top p {
+    max-width: 100%;
+  }
+}
+.case-top .case-actions,
+.case-top nav button {
+  white-space: nowrap;
+}
+.assignment .case-top {
+  gap: clamp(15px, 3vw, 40px);
+}
+.assignment .case-top nav {
+  gap: clamp(11px, 1.6vw, 23px);
+}
+.saved-notice.payment-notice {
+  gap: 13px;
+  background: #fff1ce;
+  border: 1px solid #edd9a1;
+  color: #603c1e;
+  padding: 12px 17px;
+  flex-wrap: wrap;
+}
+.saved-notice.payment-notice .link {
+  margin-left: auto;
+  padding: 0;
+}
+.saved-notice.payment-notice .pay-coin {
+  width: 26px;
+  height: 26px;
+}
+.salary-earned {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #82541f;
+  letter-spacing: 0;
+  font-size: 13px;
+}
+.salary-earned svg.pay-coin {
+  height: 18px;
+  width: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .payment-notice .pay-coin {
+    animation: coin-pop 0.7s ease-out both;
+  }
+  @keyframes coin-pop {
+    0% {
+      transform: scale(0.7) rotate(-20deg);
+    }
+    45% {
+      transform: translateY(-4px) scale(1.16) rotate(12deg);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+@media (min-width: 780px) and (max-width: 1120px) {
+  .assignment .case-top {
+    gap: 15px;
+  }
+  .assignment .case-top nav {
+    gap: 13px;
+  }
+  .assignment .case-actions {
+    gap: 10px;
+  }
+}
+@media (min-width: 780px) and (max-width: 920px) {
+  .case-top .case-actions button:not(.link) {
+    padding: 9px 10px;
+  }
+  .case-top .case-actions button svg {
+    display: none;
+  }
+}
+@media (max-width: 779px) {
+  .assignment .case-top {
+    gap: 4px;
+  }
+  .assignment .case-top nav {
+    gap: 2px;
+  }
+  .saved-notice.payment-notice {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 7px 12px;
+  }
+  .saved-notice.payment-notice .link {
+    grid-column: 2;
+    margin-left: 0;
+    justify-self: start;
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle" fill="#173e32" stroke-linejoin="round" stroke-linecap="round">
+
+  <path d="M70 170 A110 110 0 0 1 226.49 70.31L180 170Z" fill="#dbefe5"/>
+  <path d="M290 170 A110 110 0 0 0 226.49 70.31L180 170Z" fill="#fee1bc"/>
+  <path d="M23 170H337M180 170L244.24 32.24" fill="none" stroke="#155b47" stroke-width="3"/>
+  <text x="139" y="111">115°</text><text x="248" y="137">65°</text>
+  <circle cx="180" cy="170" r="4" fill="#155b47"/>
+  <text x="180" y="200">180°</text>
+</svg>

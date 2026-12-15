@@ -1,6 +1,15 @@
 import React from 'react'
 // Original contour drawing. Each band follows a different elevation profile.
-export default function Landscape() {
+export default function Landscape({ position }) {
+  const road = 'M244 227 Q297 211 355 198 C461 181 319 169 392 154 C450 143 527 154 535 125'
+  const path = React.useRef(null)
+  const [pin, place] = React.useState(null)
+  React.useEffect(() => {
+    if (position !== undefined && path.current) {
+      place(path.current.getPointAtLength(position * path.current.getTotalLength()))
+    }
+  }, [position])
+  const fade = React.useId()
   const layers = [
     [
       '#dbe8dc',
@@ -19,7 +28,7 @@ export default function Landscape() {
       preserveAspectRatio="xMaxYMax slice"
     >
       <defs>
-        <linearGradient id="fade">
+        <linearGradient id={fade}>
           <stop stopColor="#ecf2e8" />
           <stop offset=".36" stopColor="#ecf2e8" stopOpacity="0" />
         </linearGradient>
@@ -83,7 +92,20 @@ export default function Landscape() {
       </g>
       <path d="M535 125V66" stroke="#1a4a3d" strokeWidth="2.5" strokeLinecap="round" />
       <path d="M536 66l36 10-36 11Z" fill="#e86832" />
-      <path fill="url(#fade)" d="M0 0h640v238H0z" />
+      <path fill={`url(#${fade})`} d="M0 0h640v238H0z" />
+      <path ref={path} d={road} fill="none" />
+      {pin && position < 1 && (
+        <g transform={`translate(${pin.x} ${pin.y})`}>
+          <ellipse rx="12" ry="3" fill="#163e3077" />
+          <path
+            d="M0 0 C-5-7-17-19-17-30 A17 17 0 0 1 17-30 C17-19 5-7 0 0Z"
+            fill="#d85625"
+            stroke="#fffaf0"
+            strokeWidth="3"
+          />
+          <circle cy="-30" r="6" fill="#fffaf0" />
+        </g>
+      )}
     </svg>
   )
 }

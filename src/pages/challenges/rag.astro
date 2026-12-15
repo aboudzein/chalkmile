@@ -1,0 +1,21 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/'
+const target = base + 'assignments/northstar/'
+if (import.meta.env.DEV) return Astro.redirect(target)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href={base + 'mark.svg'} />
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={'0;url=' + target} />
+    <title>Northstar · Chalkmile</title>
+  </head>
+  <body>
+    <a href={target}>Open the Northstar assignment</a>
+  </body>
+</html>

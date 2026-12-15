@@ -6,29 +6,60 @@ const id = z
   .string()
   .regex(/^[a-zA-Z0-9][a-zA-Z0-9_./-]{0,95}$/)
   .refine((s) => !(s in Object.prototype))
-const url = z.url({ protocol: /^https$/ })
 const level = z.enum(['required', 'extended'])
+const guide = z.strictObject({
+  steps: z
+    .array(
+      z.strictObject({
+        title: text,
+        body: text,
+        // Preserve leading indentation in pseudocode fragments.
+        example: z.string().regex(/\S/).optional(),
+        figure: z.strictObject({ file: z.string().regex(/^[a-z0-9-]+$/), alt: text }).optional(),
+      }),
+    )
+    .min(2),
+  trace: z
+    .array(
+      z
+        .strictObject({
+          cells: z.array(text).min(1),
+          active: z.number().int().nonnegative(),
+          caption: text,
+        })
+        .refine((f) => f.active < f.cells.length, 'Missing highlighted cell'),
+    )
+    .min(2)
+    .optional(),
+  checkpoint: z
+    .strictObject({
+      question: text,
+      choices: z
+        .array(text)
+        .min(2)
+        .refine((a) => new Set(a).size === a.length, 'Duplicate choice'),
+      correct: z.number().int().nonnegative(),
+      explanation: text,
+    })
+    .refine((q) => q.correct < q.choices.length, 'Missing correct choice'),
+})
 const course = z.strictObject({
   id,
   title: text,
   description: text,
   version: text,
-  chapters: z.record(id, z.strictObject({ title: text, goal: text, level })),
+  chapters: z.record(id, z.strictObject({ title: text, goal: text })),
   lessons: z.record(
     id,
     z.strictObject({
-      chapter: id.optional(),
+      chapter: id,
       title: text,
-      level: z.enum(['required', 'extended', 'challenge']),
+      level,
       goal: text,
+      guide: guide.optional(),
       question: text,
       answer: text,
       prerequisites: z.array(id),
-      url: url.optional(),
-      additionalPath: z.array(id).optional(),
-      sections: z
-        .array(z.strictObject({ url, goal: text, required: z.array(id), extended: z.array(id) }))
-        .optional(),
     }),
   ),
 })
@@ -39,7 +70,7 @@ export function validate(input) {
     function check(ok, msg) {
       if (!ok) throw Error(c.id + '/' + k + ': ' + msg)
     }
-    if (l.level !== 'challenge') check(c.chapters[l.chapter]?.level === l.level, 'invalid chapter')
+    check(Object.hasOwn(c.chapters, l.chapter), 'invalid chapter')
     for (const ref of l.prerequisites) {
       check(seen.has(ref), 'missing, cyclic or out-of-order prerequisite ' + ref)
       check(
@@ -47,15 +78,13 @@ export function validate(input) {
         'optional prerequisite on required path',
       )
     }
-    for (const ref of [
-      ...(l.additionalPath || []),
-      ...(l.sections || []).flatMap((s) => s.required.concat(s.extended)),
-    ])
-      check(seen.has(ref), 'unresolved reference ' + ref)
     seen.add(k)
   }
-  if (!Object.values(c.lessons).some((l) => l.level === 'required'))
-    throw Error('No required lessons')
+  if (!seen.size) throw Error('No lessons')
+  for (const key of Object.keys(c.chapters)) {
+    if (!Object.values(c.lessons).some((l) => l.chapter === key && l.level === 'required'))
+      throw Error('No core lessons for ' + key)
+  }
   return c
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

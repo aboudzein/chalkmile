@@ -1,0 +1,447 @@
+/* The career film is independent of Northstar's journal and case layout. */
+.evan-story {
+  background: #081524;
+  color: #fff3d7;
+  --gold: #ffdb94;
+  --inset: clamp(28px, 7vw, 142px);
+}
+.evan-story [hidden] {
+  display: none !important;
+}
+.evan-story a {
+  text-decoration: none;
+  color: inherit;
+}
+.evan-story :focus-visible {
+  outline: 3px solid #ffd488;
+  outline-offset: 5px;
+}
+.evan-story h2[tabindex]:focus {
+  outline: 0;
+}
+.evan-story .opener,
+.evan-story .next-case {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  align-items: center;
+  padding: clamp(105px, 14vh, 160px) var(--inset) clamp(46px, 10vh, 94px);
+  overflow: hidden;
+}
+.evan-story .art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 76% 40%;
+  max-width: none;
+}
+.evan-story .opener::before,
+.evan-story .next-case::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #061422c4, #09172794 24%, #06122000 56%),
+    linear-gradient(#04122393, transparent 21%, transparent 65%, #061425b0);
+}
+.evan-story nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: auto;
+  width: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: clamp(22px, 4vw, 48px) var(--inset);
+}
+.evan-story .logo {
+  color: #fff2d3;
+  font: 560 clamp(22px, 2vw, 31px)/1 var(--serif);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: -0.045em;
+}
+.evan-story .logo img {
+  width: 1.32em;
+  height: 1.32em;
+}
+.evan-story .skip,
+.evan-story .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 630;
+  color: #ffefd3;
+}
+.evan-story .skip {
+  text-shadow:
+    0 1px 8px #000c,
+    0 1px 3px #0009;
+}
+.evan-story a:hover {
+  color: var(--gold);
+}
+.evan-story .intro {
+  width: min(42vw, 724px);
+  margin-left: 0;
+}
+.evan-story .scene-label {
+  color: var(--gold);
+  font-size: clamp(12px, 1.05vw, 17px);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.evan-story .scene-label span {
+  font-size: 1.82em;
+}
+.evan-story .scene-label i {
+  height: 1.04em;
+  width: 1px;
+  background: #fcd48e93;
+}
+.evan-story h1,
+.evan-story .next-case h2 {
+  font: 500 clamp(50px, 6.7vw, 122px)/1.02 var(--serif);
+  letter-spacing: -0.058em;
+  color: #fff2d4;
+  margin: clamp(25px, 2.3vw, 45px) 0 13px -0.034em;
+}
+.evan-story .synopsis {
+  max-width: min(31ch, 34vw);
+  color: #fff4df;
+  font-size: clamp(18px, 1.52vw, 28px);
+  line-height: 1.49;
+  text-wrap: balance;
+}
+.evan-story .screen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(20px, 2vw, 44px);
+  margin-top: clamp(28px, 3vw, 56px);
+  align-items: center;
+}
+.evan-story .screen-play,
+.evan-story .read,
+.evan-story #again {
+  font-weight: 665;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: clamp(16px, 1.16vw, 22px);
+  line-height: 1.25;
+  min-height: 46px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+}
+.evan-story .screen-play {
+  background: var(--gold);
+  color: #0f2032;
+  padding: clamp(15px, 1.25vw, 23px) clamp(20px, 1.77vw, 33px);
+  border-radius: 11px;
+  box-shadow: 0 6px 23px #09111a38;
+}
+.evan-story .screen-play:hover {
+  background: #ffe7b9;
+  color: #071d2d;
+}
+.evan-story .screen-play small {
+  font-size: 0.9em;
+  font-weight: 550;
+  padding-left: 12px;
+  color: #70512c;
+  border-left: 1px solid #774e1a64;
+  font-variant-numeric: tabular-nums;
+}
+.evan-story .screen-actions svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.evan-story #again:hover {
+  color: var(--gold);
+}
+.evan-story .screen-error {
+  margin-top: 20px;
+  font-size: 17px;
+}
+.evan-story .screen-error a {
+  text-decoration: underline;
+}
+.evan-story .projection {
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  position: relative;
+  background: #030912;
+}
+.evan-story video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.evan-story video:focus-visible {
+  outline-offset: -4px;
+}
+.evan-story video::cue {
+  background: #070e1cd9;
+  color: #fff9e9;
+}
+.evan-story #exit {
+  position: absolute;
+  top: max(17px, env(safe-area-inset-top));
+  right: max(17px, env(safe-area-inset-right));
+  border: 1px solid #ffedc955;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  background: #091827c9;
+  color: #fff6df;
+  transition: opacity 0.28s ease;
+}
+.evan-story #exit:hover {
+  background: #213142;
+}
+.evan-story .projection[data-idle] #exit:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+.evan-story details {
+  max-width: 810px;
+  margin: auto;
+  padding: 22px 6vw 70px;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.6;
+  color: #fff3de;
+}
+.evan-story summary {
+  color: var(--gold);
+  font-weight: 630;
+  padding-block: 14px;
+}
+.evan-story summary svg {
+  vertical-align: middle;
+  margin: 0 8px 3px;
+}
+.evan-story .script-body h2 {
+  margin-top: 27px;
+  font: 510 clamp(44px, 4.7vw, 76px)/1 var(--serif);
+  letter-spacing: -0.03em;
+}
+.evan-story .script-body p {
+  margin: 1em 0;
+}
+.evan-story .script-body strong {
+  color: var(--gold);
+  margin-right: 0.48em;
+}
+.evan-story .script-body .action {
+  padding-top: 1em;
+  border-top: 1px solid #edf6fa30;
+  color: #b7c6d4;
+}
+@media (max-aspect-ratio: 8/5) and (min-width: 811px) {
+  .evan-story .art {
+    object-fit: contain;
+    object-position: top;
+    width: 115%;
+    left: -15%;
+    top: 50%;
+    transform: translateY(-50%);
+    height: auto;
+  }
+  .evan-story .opener::before,
+  .evan-story .next-case::before {
+    background:
+      linear-gradient(90deg, #061423e6, #071628a3 22%, #0d1b2900 60%),
+      linear-gradient(
+        #081524 calc(50% - 28.8vw),
+        transparent calc(50% - 20vw),
+        transparent calc(50% + 14vw),
+        #081524 calc(50% + 28.7vw)
+      );
+  }
+}
+@media (max-width: 1080px) {
+  .evan-story {
+    --inset: 5vw;
+  }
+  .evan-story .intro {
+    width: 43vw;
+  }
+  .evan-story .screen-actions {
+    gap: 6px 17px;
+  }
+  .evan-story .read {
+    font-size: 15px;
+  }
+  .evan-story .screen-play {
+    font-size: 15px;
+    gap: 7px;
+    padding: 15px 17px;
+  }
+}
+@media (max-width: 810px) and (max-aspect-ratio: 4/3), (max-aspect-ratio: 5/6) {
+  .evan-story {
+    --inset: clamp(22px, 6vw, 58px);
+    --art-height: min(54svh, 84vw);
+  }
+  .evan-story .opener,
+  .evan-story .next-case {
+    align-items: start;
+    padding: calc(var(--art-height) + clamp(-12px, 9svh - 15vw, 40px)) var(--inset) 52px;
+    background: #081524;
+  }
+  .evan-story nav {
+    gap: 14px;
+    padding: clamp(5px, 1.4vh, 18px) var(--inset);
+  }
+  .evan-story .skip {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .evan-story .logo {
+    font-size: 23px;
+    gap: 7px;
+  }
+  .evan-story .art {
+    width: 100%;
+    height: calc(var(--art-height) + 40px);
+    inset: 0;
+    object-position: 100% 36%;
+    object-fit: cover;
+    transform: none;
+  }
+  .evan-story .opener::before,
+  .evan-story .next-case::before {
+    background: linear-gradient(
+      #061326ce,
+      #0513230d 94px,
+      transparent calc(var(--art-height) - 111px),
+      #081524 calc(var(--art-height) + 22px)
+    );
+  }
+  .evan-story .intro {
+    width: auto;
+  }
+  .evan-story .scene-label {
+    font-size: 12px;
+    gap: 12px;
+  }
+  .evan-story h1,
+  .evan-story .next-case h2 {
+    font-size: clamp(47px, 13.4vw, 87px);
+    margin: 23px 0 12px;
+    line-height: 0.98;
+  }
+  .evan-story .synopsis {
+    max-width: 38ch;
+    font-size: clamp(17px, 4.6vw, 23px);
+    color: #e8e6df;
+  }
+  .evan-story .screen-actions {
+    margin-top: 24px;
+    gap: 11px 21px;
+  }
+  .evan-story .screen-play,
+  .evan-story .read {
+    font-size: 16px;
+  }
+}
+@media (max-width: 430px) {
+  .evan-story .screen-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .evan-story .screen-play {
+    padding: 15px 20px;
+  }
+  .evan-story .logo img {
+    width: 27px;
+    height: 27px;
+  }
+  .evan-story .skip {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .evan-story #exit {
+    transition: none;
+  }
+}
+
+@media (max-height: 540px) and (min-aspect-ratio: 4/3) {
+  .evan-story {
+    --inset: 4.25vw;
+  }
+  .evan-story nav {
+    padding-block: 6px;
+  }
+  .evan-story .logo {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .evan-story .skip {
+    font-size: 13px;
+  }
+  .evan-story .opener,
+  .evan-story .next-case {
+    padding-block: 65px 16px;
+  }
+  .evan-story .intro {
+    width: 57vw;
+  }
+  .evan-story h1,
+  .evan-story .next-case h2 {
+    font-size: 6.85vw;
+    margin: 16px 0 8px;
+  }
+  .evan-story .synopsis {
+    max-width: 40vw;
+    font-size: clamp(14px, 2vw, 18px);
+    line-height: 1.38;
+    text-wrap: pretty;
+  }
+  .evan-story .screen-actions {
+    margin-top: 17px;
+    gap: 12px;
+  }
+  .evan-story .screen-play,
+  .evan-story .read,
+  .evan-story #again {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .evan-story .screen-play {
+    padding: 11px 14px;
+  }
+}
+@media (max-width: 720px) {
+  .evan-story video:not(:fullscreen)::cue {
+    font-size: clamp(14px, 3.9vw, 20px);
+  }
+}
+
+/* Keep native captions and controls close to a two-to-one film on tall screens. */
+.evan-story video:not(:fullscreen) {
+  height: min(100dvh, 50vw + 160px);
+}

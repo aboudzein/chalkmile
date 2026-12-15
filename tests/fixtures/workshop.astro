@@ -1,0 +1,25 @@
+---
+import '../../src/style.css'
+import Workshop from '../../src/rag/Workshop.jsx'
+import catalog from '../../supabase/functions/learn/catalog.json'
+import { missions } from '../../src/rag/project.mjs'
+const topics = missions.map(({ link }) => {
+  const c = link === 'X04' ? catalog.mathematics : catalog['computer-science']
+  const l = c.lessons[link]
+  return { id: link, course: c.title, title: l.title, steps: l.guide.steps }
+})
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/mark.svg'} />
+    <title>Build a RAG agent · Chalkmile</title>
+  </head>
+  <body>
+    <Workshop client:load topics={topics} />
+    <noscript>Enable JavaScript to run the retrieval workshop on this device.</noscript>
+  </body>
+</html>

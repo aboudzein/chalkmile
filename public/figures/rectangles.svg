@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle" fill="#173e32" stroke-linejoin="round" stroke-linecap="round">
+
+  <path d="M100 186V146H140V106H180V66H220V26H260V186Z" fill="#fee1bc"/>
+  <path d="M100 186L260 26V186Z" fill="#cde7d6"/>
+  <path d="M100 146H140V186M140 146V106H180V186M180 106V66H220V186M220 66V26H260V186" fill="none" stroke="#7d9d88" stroke-width="1.5"/>
+  <path d="M100 12V186H283" fill="none" stroke="#527765" stroke-width="2"/>
+  <path d="M100 186L260 26" stroke="#155b47" stroke-width="3"/>
+  <text x="141" y="89">y = x</text><text x="85" y="31">2</text>
+  <text x="100" y="205">0</text><text x="180" y="205">1</text><text x="260" y="205">2</text>
+</svg>

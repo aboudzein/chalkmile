@@ -1,0 +1,243 @@
+---
+import { Play, ArrowRight, RotateCcw, X, FileText, ArrowUp } from 'lucide-react'
+import story from '../../film/the-last-bus/prologue/transcript.json'
+import { videoUrl } from '../video'
+import '../style.css'
+import '../prologue.css'
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/'
+const film = base + 'films/play-it-twice'
+const video = videoUrl('play-it-twice.mp4')
+const next = base + 'assignments/northstar/'
+const seconds = Math.round(story.duration)
+const runtime = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#081524" />
+    <meta
+      name="description"
+      content="Meet Evan before his first case. An original animated short about a piano lesson, a school concert, and a promise."
+    />
+    <link rel="icon" href={base + 'mark.svg'} />
+    <title>{story.title} · Prologue · Chalkmile</title>
+  </head>
+  <body class="evan-story">
+    <main>
+      <section id="screening" data-view="cover" aria-label="Meet Evan">
+        <div class="opener">
+          <img
+            class="art"
+            src={film + '-poster.webp'}
+            width="2240"
+            height="1120"
+            alt=""
+            fetchpriority="high"
+          />
+          <nav aria-label="Story navigation">
+            <a class="logo" href={base}>
+              <img src={base + 'mark.svg'} width="37" height="37" alt="" />
+              Chalkmile
+            </a>
+            <a href={next} class="skip">
+              Skip to Case 01 <ArrowRight aria-hidden="true" />
+            </a>
+          </nav>
+          <div class="intro">
+            <p class="scene-label">
+              <span aria-hidden="true">✦</span> Prologue <i></i> Meet Evan
+            </p>
+            <h1>{story.title}</h1>
+            <p class="synopsis">
+              At twelve, Evan built his first website. There was one person he couldn’t wait to
+              show.
+            </p>
+            <div class="screen-actions">
+              <a
+                class="screen-play"
+                href={video}
+                data-mobile={videoUrl('play-it-twice-mobile.mp4')}
+                id="start"
+              >
+                <Play fill="currentColor" aria-hidden="true" />
+                <span>Play prologue</span>
+                <small>{runtime}</small>
+              </a>
+              <a class="read" href="#transcript">
+                <FileText aria-hidden="true" /> Read transcript
+              </a>
+            </div>
+            <p role="alert" class="screen-error" hidden>
+              Playback failed. <a href={video}>Open the video directly</a> or read the transcript.
+            </p>
+          </div>
+        </div>
+        <div class="projection" hidden>
+          <video
+            preload="none"
+            crossorigin="anonymous"
+            playsinline
+            controls
+            aria-label={story.title + ', Evan’s story'}
+          >
+            <track kind="captions" srclang="en" label="English" src={film + '.en.vtt'} />
+          </video>
+          <button id="exit" type="button" aria-label="Return to the cover">
+            <X aria-hidden="true" />
+          </button>
+        </div>
+        <div class="next-case" hidden>
+          <img class="art" data-poster={base + 'films/on-call-poster.webp'} alt="" />
+          <div class="intro">
+            <p class="scene-label">
+              <span aria-hidden="true">✦</span> Northstar <i></i> Case 01
+            </p>
+            <h2 tabindex="-1">The Last Bus</h2>
+            <p class="synopsis">
+              You’re Evan. You’re on call tonight. Maya from the housing desk needs your help.
+            </p>
+            <div class="screen-actions">
+              <a class="screen-play" href={next}>
+                Open Case 01 <ArrowRight aria-hidden="true" />
+              </a>
+              <button id="again" type="button">
+                <RotateCcw aria-hidden="true" /> Replay prologue
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <details id="transcript">
+        <summary>
+          <FileText aria-hidden="true" /> Film transcript
+        </summary>
+        <div class="script-body">
+          <h2 tabindex="-1">{story.title}</h2>
+          <p>Original fiction from Chalkmile. The character voices were synthesized locally.</p>
+          {story.rows.map(([name, line]) =>
+            name ? (
+              <p>
+                <strong>{name}</strong> {line}
+              </p>
+            ) : (
+              <p class="action">{line}</p>
+            ),
+          )}
+          <div class="screen-actions">
+            <a href={next} class="screen-play">
+              Open Case 01 <ArrowRight aria-hidden="true" />
+            </a>
+            <a href="#screening" class="back">
+              Back to film <ArrowUp aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </details>
+    </main>
+    <script>
+      // This is a standalone film. It never opens a journal, earns pay, or
+      // changes which assignment the learner can see.
+      const stage = document.querySelector<HTMLElement>('#screening')!
+      const opener = stage.querySelector<HTMLElement>('.opener')!
+      const next = stage.querySelector<HTMLElement>('.next-case')!
+      const art = next.querySelector<HTMLImageElement>('.art')!
+      const projection = stage.querySelector<HTMLElement>('.projection')!
+      const player = stage.querySelector('video')!
+      const start = stage.querySelector<HTMLAnchorElement>('#start')!
+      const exit = stage.querySelector<HTMLButtonElement>('#exit')!
+      const again = stage.querySelector<HTMLButtonElement>('#again')!
+      const error = stage.querySelector<HTMLElement>('.screen-error')!
+      const read = stage.querySelector<HTMLAnchorElement>('.read')!
+      const transcript = document.querySelector<HTMLDetailsElement>('#transcript')!
+      const top = (element: HTMLElement) => {
+        element.focus({ preventScroll: true })
+        stage.scrollIntoView({ block: 'start' })
+      }
+      let timer = 0
+      function reveal() {
+        delete projection.dataset.idle
+        window.clearTimeout(timer)
+        if (!player.paused) timer = window.setTimeout(() => (projection.dataset.idle = ''), 2400)
+      }
+      function scene(view: 'cover' | 'playing' | 'next') {
+        const playing = view === 'playing'
+        opener.hidden = view !== 'cover'
+        next.hidden = view !== 'next'
+        projection.hidden = !playing
+        transcript.hidden = playing
+        stage.dataset.view = view
+        if (playing) {
+          transcript.open = false
+          if (!art.src) art.src = art.dataset.poster!
+          top(player)
+        } else if (view === 'next') {
+          top(next.querySelector('h2')!)
+        } else {
+          start.querySelector('span')!.textContent =
+            player.currentTime > 0 && !player.ended ? 'Resume prologue' : 'Play prologue'
+          top(start)
+        }
+      }
+      function fail() {
+        error.hidden = false
+        scene('cover')
+      }
+      function play(replay = false) {
+        error.hidden = true
+        if (!player.hasAttribute('src')) {
+          player.src = window.matchMedia('(max-width: 720px)').matches
+            ? start.dataset.mobile!
+            : start.href
+        }
+        if (player.error) player.load()
+        if (replay || player.ended) player.currentTime = 0
+        scene('playing')
+        player.play().catch((e) => {
+          if (e.name !== 'AbortError') fail()
+        })
+      }
+      start.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        play()
+      })
+      for (const event of [
+        'pointermove',
+        'pointerdown',
+        'keydown',
+        'focusin',
+        'play',
+        'pause',
+        'seeking',
+      ]) {
+        projection.addEventListener(event, reveal, true)
+      }
+      player.addEventListener('ended', () => scene('next'))
+      player.addEventListener('error', fail)
+      exit.addEventListener('click', () => {
+        player.pause()
+        scene('cover')
+      })
+      again.addEventListener('click', () => play(true))
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !projection.hidden && !document.fullscreenElement) exit.click()
+      })
+      read.addEventListener('click', (e) => {
+        e.preventDefault()
+        transcript.open = true
+        transcript.querySelector('h2')!.focus({ preventScroll: true })
+        transcript.scrollIntoView({ block: 'start' })
+      })
+      transcript.querySelector('.back')!.addEventListener('click', (e) => {
+        e.preventDefault()
+        transcript.open = false
+        top(next.hidden ? start : again)
+      })
+      if (location.hash === '#transcript') transcript.open = true
+    </script>
+  </body>
+</html>

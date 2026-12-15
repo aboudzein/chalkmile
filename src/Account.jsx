@@ -28,6 +28,7 @@ export function Account({
   consent = false,
   tutor = false,
   failed = false,
+  destination,
 }) {
   const [signup, set] = useState(false),
     [message, tell] = useState(failed ? 'Sign-in didn’t finish. Try again or use email.' : ''),
@@ -138,7 +139,10 @@ export function Account({
                 toggle(true)
                 tell('')
                 try {
-                  await socialSignIn(provider, consent ? 'consent' : tutor ? 'tutor' : 'account')
+                  await socialSignIn(
+                    provider,
+                    destination ?? (consent ? 'consent' : tutor ? 'tutor' : 'account'),
+                  )
                 } catch {
                   tell('Could not start sign-in. Please try again or use email.')
                   toggle(false)
@@ -343,8 +347,8 @@ export function Consent() {
             </div>
             <h2>Connect {auth.client.name}?</h2>
             <p>
-              Allow this client to read your courses, history and tutor notes and record learning
-              activity as {user.email}.
+              Allow this client to read your courses, history, tutor notes and assignment journal,
+              and to record learning activity and new journal entries as {user.email}.
             </p>
             <div>
               Requested scopes <code>{auth.scope}</code>

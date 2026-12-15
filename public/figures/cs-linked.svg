@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" font-family="system-ui,sans-serif" text-anchor="middle">
+<title>A linked list from A to B to C</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#45695a"/></marker></defs>
+<rect width="360" height="220" rx="16" fill="#f4f7f1"/>
+<text x="180" y="32" fill="#17372e" font-size="17" font-weight="600">Follow the next link</text>
+<rect x="16" y="80" width="67" height="75" rx="10" fill="#dbefe4"/>
+<text x="49" y="110" fill="#17372e" font-size="21" font-weight="600">A</text>
+<rect x="22" y="119" width="55" height="28" rx="5" fill="#fff"/>
+<text x="49" y="138" fill="#17372e" font-size="13" font-weight="600">next</text>
+<path d="M78 133 L107 116" stroke="#45695a" stroke-width="2.2" marker-end="url(#tip)"/>
+<rect x="109" y="80" width="67" height="75" rx="10" fill="#dbefe4"/>
+<text x="142" y="110" fill="#17372e" font-size="21" font-weight="600">B</text>
+<rect x="115" y="119" width="55" height="28" rx="5" fill="#fff"/>
+<text x="142" y="138" fill="#17372e" font-size="13" font-weight="600">next</text>
+<path d="M171 133 L200 116" stroke="#45695a" stroke-width="2.2" marker-end="url(#tip)"/>
+<rect x="202" y="80" width="67" height="75" rx="10" fill="#dbefe4"/>
+<text x="235" y="110" fill="#17372e" font-size="21" font-weight="600">C</text>
+<rect x="208" y="119" width="55" height="28" rx="5" fill="#fff"/>
+<text x="235" y="138" fill="#17372e" font-size="13" font-weight="600">next</text>
+<path d="M264 133 L293 116" stroke="#45695a" stroke-width="2.2" marker-end="url(#tip)"/>
+<text x="326" y="120" fill="#17372e" font-size="14" font-weight="600">none</text>
+<text x="50" y="61" fill="#155b47" font-size="14" font-weight="600">head</text>
+<path d="M50 65 L50 78" stroke="#45695a" stroke-width="2.2" marker-end="url(#tip)"/>
+<text x="180" y="193" fill="#45695a" font-size="14" font-weight="600">Stop when no node remains.</text>
+</svg>

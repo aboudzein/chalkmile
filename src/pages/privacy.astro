@@ -21,13 +21,33 @@ const contact = import.meta.env.PUBLIC_SUPPORT_EMAIL
       </a>
       <article class="box stack">
         <h1>Privacy policy</h1>
-        <small>Updated December 13, 2026</small>
+        <small>Updated December 15, 2026</small>
         <h2>Studying as a guest</h2>
         <p>
           Your browser stores your course settings, guest progress and recent activity on this
           device. Clearing site data removes those local records. Signing in opens a separate study
           record.
         </p>
+        <h2>Assignment journals</h2>
+        <p>
+          Each saved recap contains short notes about decisions, evidence of skills, help received
+          and any question you want to resume. Signed-in journals are stored in Supabase. Guest
+          journals on the hosted site stay in browser storage. The read-only example uses fictional
+          notes.
+        </p>
+        <p>
+          Copying a standalone assignment prompt includes case material and relevant saved notes.
+          You choose which AI receives the prompt. Check any recap before saving it. Keep private
+          documents, credentials, code and conversation transcripts out of your notes.
+        </p>
+        {import.meta.env.DEV && (
+          <p>
+            In the local preview without Supabase, assignment notes are stored on the computer
+            running the preview. The agent setup prompt contains a private link that allows reading
+            and adding notes there. Clearing site data removes the browser’s link to these records.
+            The files remain on the computer.
+          </p>
+        )}
         <h2>Signing in</h2>
         <p>
           Chalkmile uses Supabase Auth to identify your account and sync your work. If you choose
@@ -50,9 +70,9 @@ const contact = import.meta.env.PUBLIC_SUPPORT_EMAIL
         </p>
         <p>
           The setup prompt includes the course, lesson, study path and public server address. When
-          you approve a tutor, it can read your learning history and notes and record attempts and
-          summaries. Your AI app handles what you paste or type there under its own privacy policy.
-          Keep sensitive information out of study notes.
+          you approve a tutor, it can read your learning history, notes and assignment journal and
+          record attempts, summaries and assignment observations. Your AI app handles what you paste
+          or type there under its own privacy policy. Keep sensitive information out of study notes.
         </p>
         <p>
           Use Account → Revoke to disconnect a tutor. Existing access tokens may work until they
@@ -60,9 +80,11 @@ const contact = import.meta.env.PUBLIC_SUPPORT_EMAIL
         </p>
         <h2>Hosting and retention</h2>
         <p>
-          GitHub Pages serves the site. GitHub and Supabase may process technical logs such as IP
-          addresses and request times to run and protect the service. Chalkmile does not sell your
-          Google or GitHub profile data or use it for advertising.
+          GitHub Pages serves the site. When you play a film, Cloudflare delivers the video. Film
+          requests do not include your journal or sign-in credentials. GitHub, Cloudflare and
+          Supabase may process technical logs such as IP addresses and request times to run and
+          protect the service. Chalkmile does not sell your Google or GitHub profile data or use it
+          for advertising.
         </p>
         <p>
           Account records and synced history are retained until deleted. Deleting a Chalkmile

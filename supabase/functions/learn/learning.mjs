@@ -1,22 +1,16 @@
 export const finished = (row) => ['completed', 'self_checked'].includes(row?.status)
 export const pathFor = (course, target, extended = false) => {
-  const t = course.lessons[target]
-  if (target && (!Object.hasOwn(course.lessons, target) || t.level !== 'challenge'))
-    throw Error('Unknown challenge')
+  if (target && !Object.hasOwn(course.chapters, target)) throw Error('Unknown subject')
   const include = new Set()
   function add(id) {
-    if (!include.has(id)) {
-      include.add(id)
-      course.lessons[id].prerequisites.forEach(add)
-    }
+    if (include.has(id)) return
+    include.add(id)
+    course.lessons[id].prerequisites.forEach(add)
   }
-  if (t) {
-    add(target)
-    if (extended) t.additionalPath?.forEach(add)
+  for (const [id, lesson] of Object.entries(course.lessons)) {
+    if ((!target || lesson.chapter === target) && (extended || lesson.level === 'required')) add(id)
   }
-  return Object.keys(course.lessons).filter((k) =>
-    t ? include.has(k) : extended || course.lessons[k].level !== 'extended',
-  )
+  return Object.keys(course.lessons).filter((id) => include.has(id))
 }
 export function context(course, progress, target, extended = false) {
   const ids = pathFor(course, target, extended)
@@ -34,9 +28,18 @@ export function context(course, progress, target, extended = false) {
     self_checked: ids.filter((k) => progress[k]?.status === 'self_checked').length,
     assessments: ids.filter((k) => progress[k]?.status === 'completed').length,
     outstanding: remaining,
-    challenges: ids
-      .filter((k) => course.lessons[k].level === 'challenge')
-      .map((k) => ({ id: k, missing: missing(k), finished: finished(progress[k]) })),
+    subjects: Object.keys(course.chapters).flatMap((chapter) => {
+      const items = ids.filter((id) => course.lessons[id].chapter === chapter)
+      return items.length
+        ? [
+            {
+              id: chapter,
+              total: items.length,
+              completed: items.filter((id) => finished(progress[id])).length,
+            },
+          ]
+        : []
+    }),
   }
 }
 export const guidance =

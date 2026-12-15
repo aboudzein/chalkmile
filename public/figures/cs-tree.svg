@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" font-family="system-ui,sans-serif" text-anchor="middle">
+<title>A binary tree with five nodes</title>
+<rect width="360" height="220" rx="16" fill="#f4f7f1"/>
+<path d="M180 32 L103 105" stroke="#45695a" stroke-width="2.2"/>
+<path d="M180 32 L257 105" stroke="#45695a" stroke-width="2.2"/>
+<path d="M103 105 L54 179" stroke="#45695a" stroke-width="2.2"/>
+<path d="M103 105 L152 179" stroke="#45695a" stroke-width="2.2"/>
+<circle cx="180" cy="32" r="20" fill="#155b47" stroke="#155b47" stroke-width="1.5"/>
+<text x="180" y="38" fill="#fff" font-size="18" font-weight="600">8</text>
+<circle cx="103" cy="105" r="20" fill="#dbefe4" stroke="#155b47" stroke-width="1.5"/>
+<text x="103" y="111" fill="#17372e" font-size="18" font-weight="600">3</text>
+<circle cx="257" cy="105" r="20" fill="#ffe2aa" stroke="#155b47" stroke-width="1.5"/>
+<text x="257" y="111" fill="#17372e" font-size="18" font-weight="600">10</text>
+<circle cx="54" cy="179" r="20" fill="#ffe2aa" stroke="#155b47" stroke-width="1.5"/>
+<text x="54" y="185" fill="#17372e" font-size="18" font-weight="600">1</text>
+<circle cx="152" cy="179" r="20" fill="#ffe2aa" stroke="#155b47" stroke-width="1.5"/>
+<text x="152" y="185" fill="#17372e" font-size="18" font-weight="600">6</text>
+<text x="240" y="38" fill="#155b47" font-size="14" font-weight="600">Root</text>
+<text x="259" y="145" fill="#45695a" font-size="14" font-weight="600">Leaf</text>
+<text x="245" y="185" fill="#45695a" font-size="14" font-weight="600">Depth 2</text>
+</svg>

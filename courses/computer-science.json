@@ -1,0 +1,4968 @@
+{
+  "id": "computer-science",
+  "title": "Computer science from zero",
+  "description": "Learn how computers work, trace algorithms in pseudocode and build a study planner. No coding experience needed.",
+  "version": "2026-12-14.1",
+  "chapters": {
+    "thinking": {
+      "title": "Computational thinking",
+      "goal": "Turn a familiar task into precise instructions, test it on paper and explain why it stops."
+    },
+    "representation": {
+      "title": "Bits and data",
+      "goal": "Decode numbers, text and images from patterns of zeros and ones."
+    },
+    "machines": {
+      "title": "Logic and hardware",
+      "goal": "Connect true and false decisions to instructions, memory and running programs."
+    },
+    "programming": {
+      "title": "Programming basics",
+      "goal": "Read pseudocode, update values, make decisions and repeat work safely."
+    },
+    "functions": {
+      "title": "Functions and testing",
+      "goal": "Build a program from smaller parts, test promises and diagnose mistakes."
+    },
+    "sequences": {
+      "title": "Arrays and linked lists",
+      "goal": "Walk through ordered data and explain how different storage choices affect access and updates."
+    },
+    "collections": {
+      "title": "Stacks, queues and maps",
+      "goal": "Choose a collection by its behavior and understand how a lookup works."
+    },
+    "complexity": {
+      "title": "Time and space",
+      "goal": "Count operations and predict how work and memory grow with input size."
+    },
+    "search": {
+      "title": "Searching and sorting",
+      "goal": "Locate values, maintain sorted order and choose a method that fits the input."
+    },
+    "recursion": {
+      "title": "Recursion and divide-and-conquer",
+      "goal": "Trace a function calling itself and combine smaller solutions into one answer."
+    },
+    "trees": {
+      "title": "Trees and priority queues",
+      "goal": "Represent hierarchies, traverse branches and use ordering to find or prioritize items."
+    },
+    "graphs": {
+      "title": "Graphs and dependencies",
+      "goal": "Model connections, explore reachable nodes and order tasks that depend on one another."
+    },
+    "design": {
+      "title": "Algorithm design",
+      "goal": "Compare local choices, exhaustive search and reuse of smaller solutions."
+    },
+    "systems": {
+      "title": "Operating systems, networks and data",
+      "goal": "Follow work through a running program, a network request and a saved database change."
+    },
+    "project": {
+      "title": "Project · Build a study planner",
+      "goal": "Design and test a planner that recommends an available lesson and explains when progress is blocked."
+    }
+  },
+  "lessons": {
+    "CT01": {
+      "chapter": "thinking",
+      "title": "What does a computer do?",
+      "level": "required",
+      "prerequisites": [],
+      "goal": "Separate what goes in, what happens and what comes out.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Start with a question",
+            "body": "A small cinema has six seats. Four tickets have been sold. How many more tickets can the cashier sell?"
+          },
+          {
+            "title": "Identify the inputs",
+            "body": "An input is information the computer receives. Here it needs two counts. The film title and the price do not change the answer.",
+            "example": "Seats = 6     Tickets sold = 4"
+          },
+          {
+            "title": "Give a precise instruction",
+            "body": "The computer follows instructions written in a program. Here one subtraction turns the inputs into the answer.",
+            "example": "6 − 4 = 2",
+            "figure": {
+              "file": "cs-seats",
+              "alt": "Six seats in a row. Seats one through four are sold and seats five and six are available."
+            }
+          },
+          {
+            "title": "Read the output",
+            "body": "An output is the result a program gives back. Check it by filling the last two seats. Six people now have tickets for six seats.",
+            "example": "The screen shows “2 seats left”."
+          }
+        ],
+        "checkpoint": {
+          "question": "If one more ticket sells, which input changes?",
+          "choices": [
+            "Total seats",
+            "Tickets sold",
+            "Film title"
+          ],
+          "correct": 1,
+          "explanation": "Five tickets have now been sold. The capacity stays at six, leaving one seat."
+        }
+      },
+      "question": "A lift displays how many people can still enter. It fits eight and five are inside. Identify the inputs, rule and output.",
+      "answer": "The inputs are eight places and five people. Subtract occupied places from capacity. The display shows three."
+    },
+    "CT02": {
+      "chapter": "thinking",
+      "title": "Writing an algorithm",
+      "level": "required",
+      "prerequisites": [
+        "CT01"
+      ],
+      "goal": "Write a finite recipe that gives a result for every allowed input.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Specify the task",
+            "body": "An algorithm is a sequence of precise steps for solving a problem. Suppose we want the larger of two numbers.",
+            "example": "Inputs 7 and 4 → expected result 7"
+          },
+          {
+            "title": "Describe the decision",
+            "body": "Use pseudocode, plain instructions that show the logic without requiring a particular language. Return means give the result and stop.",
+            "example": "If first > second, return first.\nOtherwise return second."
+          },
+          {
+            "title": "Run a second example",
+            "body": "Reverse the inputs. If the rule still works, you have evidence that the comparison matters. Also try equal values.",
+            "example": "4 and 7 → 7     5 and 5 → 5"
+          }
+        ],
+        "checkpoint": {
+          "question": "What does this algorithm return for 2 and 9?",
+          "choices": [
+            "9",
+            "2",
+            "11"
+          ],
+          "correct": 0,
+          "explanation": "The first value is smaller, so follow the second instruction."
+        }
+      },
+      "question": "Describe how to find the smaller of two numbers, including when they tie.",
+      "answer": "Compare the numbers. If the first is smaller, return it. Otherwise return the second. Equal inputs give the same value either way."
+    },
+    "CT03": {
+      "chapter": "thinking",
+      "title": "State and order",
+      "level": "required",
+      "prerequisites": [
+        "CT02"
+      ],
+      "goal": "Trace how a stored value changes after each instruction.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Record the starting state",
+            "body": "State is the information a process remembers at a particular moment. A score starts at two.",
+            "example": "Score → 2"
+          },
+          {
+            "title": "Follow one step at a time",
+            "body": "Add three, then double the new score. A trace records each state in order.",
+            "example": "2 → 5 → 10"
+          },
+          {
+            "title": "Try swapping the steps",
+            "body": "Double the original two, then add three. Now the extra three points never get doubled.",
+            "example": "2 → 4 → 7"
+          }
+        ],
+        "checkpoint": {
+          "question": "Start at 4, subtract 1, then triple. What is the final state?",
+          "choices": [
+            "11",
+            "12",
+            "9"
+          ],
+          "correct": 2,
+          "explanation": "The intermediate state is three. Tripling three gives nine."
+        },
+        "trace": [
+          {
+            "cells": [
+              "2",
+              "+ 3",
+              "× 2"
+            ],
+            "active": 0,
+            "caption": "Start at two. Predict the score after adding three."
+          },
+          {
+            "cells": [
+              "2",
+              "5",
+              "× 2"
+            ],
+            "active": 1,
+            "caption": "The score is now five. Double this new value."
+          },
+          {
+            "cells": [
+              "2",
+              "5",
+              "10"
+            ],
+            "active": 2,
+            "caption": "The final score is ten. Which step would change if you doubled first?"
+          }
+        ]
+      },
+      "question": "Start with 3. Double it, then add 4. Reverse the two operations and compare.",
+      "answer": "Doubling first gives 6 + 4 = 10. Adding first gives 7 × 2 = 14. The second step uses the first step’s result."
+    },
+    "CT04": {
+      "chapter": "thinking",
+      "title": "Breaking a problem into parts",
+      "level": "required",
+      "prerequisites": [
+        "CT03"
+      ],
+      "goal": "Split a task into smaller jobs and specify what each job passes on.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Choose a result",
+            "body": "A teacher wants the class average. Write down one small example before deciding how to process a whole class.",
+            "example": "Scores 4, 8 and 6"
+          },
+          {
+            "title": "Separate the jobs",
+            "body": "One job counts scores. Another adds them. A final job divides the sum by the count. Each job can be checked independently.",
+            "example": "Sum = 18     Count = 3"
+          },
+          {
+            "title": "Connect the parts",
+            "body": "The last job needs both earlier results. If there are no scores, report that there is no average before attempting division.",
+            "example": "18 ÷ 3 = 6"
+          }
+        ],
+        "checkpoint": {
+          "question": "If the sum is correct but the count is too small, what should you inspect first?",
+          "choices": [
+            "The score display",
+            "The counting job",
+            "The addition job"
+          ],
+          "correct": 1,
+          "explanation": "The trace identifies the first incorrect intermediate result."
+        }
+      },
+      "question": "Split a receipt calculation into two jobs when each item has a quantity and price.",
+      "answer": "First multiply quantity by price for each line. Then add the resulting line totals. The second job needs only those totals."
+    },
+    "CT05": {
+      "chapter": "thinking",
+      "title": "Abstraction and models",
+      "level": "required",
+      "prerequisites": [
+        "CT04"
+      ],
+      "goal": "Choose a representation that preserves the information a question needs.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Decide what matters",
+            "body": "To check room availability we need the day, time and room. We can ignore the color of the walls. This deliberate simplification is abstraction.",
+            "example": "Room A, Tuesday, 10–11"
+          },
+          {
+            "title": "Use the model",
+            "body": "Represent availability with one value per room and time slot. For a booking at a slot boundary, read that slot.",
+            "example": "A at 10 → busy     A at 11 → free"
+          },
+          {
+            "title": "Find the limit",
+            "body": "If bookings can start at 10:30, whole-hour labels may hide an overlap. Use smaller slots or store start and end times.",
+            "example": "10:30–11:30 touches two hourly slots."
+          }
+        ],
+        "checkpoint": {
+          "question": "Which extra fact helps answer whether a group will fit?",
+          "choices": [
+            "Wall color",
+            "Room capacity",
+            "Room name length"
+          ],
+          "correct": 1,
+          "explanation": "Compare the group size with the number the room can hold."
+        }
+      },
+      "question": "A map stores whether two stops are connected. Can it tell you the cheapest route? What is missing?",
+      "answer": "Connectivity alone cannot compare prices. Add fares and any transfer rules that affect the total."
+    },
+    "CT06": {
+      "chapter": "thinking",
+      "title": "Contracts and edge cases",
+      "level": "extended",
+      "prerequisites": [
+        "CT05"
+      ],
+      "goal": "Describe valid inputs, promised results and behavior at a boundary.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Name the assumptions",
+            "body": "A precondition says what must be true before a task begins. A ticket counter accepts whole numbers and never sells past capacity.",
+            "example": "0 ≤ sold ≤ capacity"
+          },
+          {
+            "title": "Promise a result",
+            "body": "A postcondition states what must be true when the task ends. For valid counts the remaining number plus the sold number equals capacity.",
+            "example": "remaining + sold = capacity"
+          },
+          {
+            "title": "Test the edges",
+            "body": "At full capacity zero is a valid answer. When sales exceed capacity the input breaks the contract. Decide how the caller learns about that error.",
+            "example": "6 of 6 → 0     7 of 6 → invalid"
+          }
+        ],
+        "checkpoint": {
+          "question": "Should an empty cinema with 6 seats return an error?",
+          "choices": [
+            "Yes, it is empty",
+            "No, return 0",
+            "No, return 6"
+          ],
+          "correct": 2,
+          "explanation": "Selling zero tickets satisfies both bounds and leaves all six seats."
+        }
+      },
+      "question": "Write a contract for finding the last item of a sequence, including the empty case.",
+      "answer": "Accept any finite sequence. Return its last item when present and a separate “empty” result otherwise. Preserve the sequence."
+    },
+    "CT07": {
+      "chapter": "thinking",
+      "title": "Correctness and stopping",
+      "level": "extended",
+      "prerequisites": [
+        "CT03"
+      ],
+      "goal": "Explain separately why a process finishes and why its answer is right.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Choose a repeated action",
+            "body": "Move one marble at a time from a bag into an empty bowl until the bag is empty. Start with four marbles.",
+            "example": "Bag 4     Bowl 0"
+          },
+          {
+            "title": "Identify what stays true",
+            "body": "An invariant is a fact preserved by every step. Moving one marble subtracts one on one side and adds one on the other.",
+            "example": "Bag + bowl = 4 throughout"
+          },
+          {
+            "title": "Explain why it ends",
+            "body": "The bag count is a whole number that decreases and never goes below zero. At zero the invariant tells us all four are in the bowl.",
+            "example": "Bag 0     Bowl 4"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which fact explains termination?",
+          "choices": [
+            "The total stays four",
+            "The bowl is round",
+            "The bag count falls toward zero"
+          ],
+          "correct": 2,
+          "explanation": "A fixed total alone would allow moving marbles back and forth forever."
+        }
+      },
+      "question": "A counter starts at an odd positive number and subtracts two until it equals zero. Why might it run forever?",
+      "answer": "Starting at three gives 3, 1, −1, −3 and so on. It skips zero. To count complete pairs, continue only while at least two remain."
+    },
+    "BT01": {
+      "chapter": "representation",
+      "title": "Bits and bytes",
+      "level": "required",
+      "prerequisites": [
+        "CT01"
+      ],
+      "goal": "Count how many different messages a group of bits can carry.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Choose two signals",
+            "body": "A bit has two possible values. Label a light that is off with 0 and a light that is on with 1.",
+            "example": "0 or 1"
+          },
+          {
+            "title": "Add a second light",
+            "body": "Each first light setting pairs with either setting of the second. Order matters.",
+            "example": "00   01   10   11"
+          },
+          {
+            "title": "Double each time",
+            "body": "Each extra bit doubles the number of patterns. A byte is eight bits.",
+            "example": "2 → 4 → 8 → 16 → 32 → 64 → 128 → 256"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many patterns fit in four bits?",
+          "choices": [
+            "16",
+            "4",
+            "8"
+          ],
+          "correct": 0,
+          "explanation": "Start with two for one bit and double three more times."
+        }
+      },
+      "question": "Can three bits distinguish nine different tickets? Explain.",
+      "answer": "No. Doubling three times gives eight patterns, one short. Four bits give sixteen."
+    },
+    "BT02": {
+      "chapter": "representation",
+      "title": "Reading and writing binary",
+      "level": "required",
+      "prerequisites": [
+        "BT01"
+      ],
+      "goal": "Convert between ordinary counting numbers and binary digits.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Label the places",
+            "body": "In binary each place is worth twice its neighbor to the right. Begin with one at the right edge.",
+            "example": "8   4   2   1"
+          },
+          {
+            "title": "Read a pattern",
+            "body": "A one includes that place in the sum. A zero skips it.",
+            "example": "1011 → 8 + 2 + 1 = 11",
+            "figure": {
+              "file": "cs-binary",
+              "alt": "Binary 1011 selects the 8, 2 and 1 places and skips the 4. The total is eleven."
+            }
+          },
+          {
+            "title": "Work backwards",
+            "body": "To write six, skip eight, take four and then take two. Nothing remains for the ones place.",
+            "example": "6 → 0110"
+          }
+        ],
+        "checkpoint": {
+          "question": "What number does 1001 represent?",
+          "choices": [
+            "5",
+            "11",
+            "9"
+          ],
+          "correct": 2,
+          "explanation": "Only the eights and ones places contribute."
+        }
+      },
+      "question": "Write thirteen as four binary digits and check it.",
+      "answer": "1101 selects 8, 4 and 1. Their sum is 13."
+    },
+    "BT03": {
+      "chapter": "representation",
+      "title": "Range and overflow",
+      "level": "required",
+      "prerequisites": [
+        "BT02"
+      ],
+      "goal": "Predict when an unsigned whole number runs out of space.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Set a width",
+            "body": "An unsigned number represents zero and positive integers. A three-bit display has eight possible settings.",
+            "example": "000 through 111"
+          },
+          {
+            "title": "Find the limit",
+            "body": "Turn every bit on. The largest value is one less than the number of patterns because zero takes one.",
+            "example": "4 + 2 + 1 = 7"
+          },
+          {
+            "title": "Add one more",
+            "body": "Eight needs a fourth bit. This counter keeps only the last three bits and wraps around. Other systems may report an error.",
+            "example": "111 + 1 → 1000 → 000"
+          }
+        ],
+        "checkpoint": {
+          "question": "What does a four-bit wrapping counter show after 15?",
+          "choices": [
+            "16",
+            "0",
+            "1"
+          ],
+          "correct": 1,
+          "explanation": "Sixteen is 10000 in binary. The last four digits are zeros."
+        }
+      },
+      "question": "What is the largest unsigned value in one byte? Why?",
+      "answer": "Eight bits give 256 patterns. Counting from zero makes 255 the largest value."
+    },
+    "BT04": {
+      "chapter": "representation",
+      "title": "Text and Unicode",
+      "level": "required",
+      "prerequisites": [
+        "BT01"
+      ],
+      "goal": "Distinguish a written symbol, a code point and its stored bytes.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Agree on a meaning",
+            "body": "The same bits could stand for a number or a letter. An encoding tells a reader how to interpret them.",
+            "example": "01000001 → 65 or “A”"
+          },
+          {
+            "title": "Name each character",
+            "body": "Unicode assigns numbers called code points. A visible symbol can also combine several code points.",
+            "example": "“A” → U+0041"
+          },
+          {
+            "title": "Encode the sequence",
+            "body": "UTF-8 writes each code point using one to four bytes. A single smiling face can take more space than three English letters.",
+            "example": "“cat” → 3 bytes     “🙂” → 4 bytes"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many UTF-8 bytes does “A🙂” take?",
+          "choices": [
+            "2",
+            "5",
+            "8"
+          ],
+          "correct": 1,
+          "explanation": "Add one byte for A and four for the face."
+        }
+      },
+      "question": "In UTF-8, A uses one byte and é in its single-code-point form uses two. How many bytes store AéA?",
+      "answer": "Four bytes. Add 1 + 2 + 1, even though you see three letters."
+    },
+    "BT05": {
+      "chapter": "representation",
+      "title": "Images as grids",
+      "level": "required",
+      "prerequisites": [
+        "BT03"
+      ],
+      "goal": "Calculate the raw space needed for a small image.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Count the cells",
+            "body": "A pixel is one position in an image grid. Count each row once.",
+            "example": "3 columns × 2 rows = 6 pixels"
+          },
+          {
+            "title": "Describe a color",
+            "body": "In this RGB format one byte each gives the strength of red, green and blue. Zero means none and 255 means full strength.",
+            "example": "Pure red → (255, 0, 0)"
+          },
+          {
+            "title": "Multiply by the cost",
+            "body": "Store three bytes per pixel. This counts only the raw grid.",
+            "example": "6 × 3 = 18 bytes"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which RGB value gives black in this format?",
+          "choices": [
+            "(255, 255, 255)",
+            "(0, 255, 0)",
+            "(0, 0, 0)"
+          ],
+          "correct": 2,
+          "explanation": "With no light from any channel the pixel is black."
+        }
+      },
+      "question": "A grid is 4 pixels wide and 3 high. Each pixel takes three bytes. How many bytes before compression?",
+      "answer": "There are 12 pixels. At three bytes each, that is 36 bytes without headers or padding."
+    },
+    "BT06": {
+      "chapter": "representation",
+      "title": "Negative integers",
+      "level": "extended",
+      "prerequisites": [
+        "BT03"
+      ],
+      "goal": "Interpret a fixed-width two’s complement pattern.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Change one weight",
+            "body": "Two’s complement gives the leftmost place a negative weight. Keep the other places positive.",
+            "example": "−8   4   2   1"
+          },
+          {
+            "title": "Decode the bits",
+            "body": "For 1101, add the first, second and last weights.",
+            "example": "−8 + 4 + 1 = −3"
+          },
+          {
+            "title": "Check the endpoints",
+            "body": "The smallest value uses only the negative place. The largest uses all the positive places.",
+            "example": "1000 → −8     0111 → 7"
+          }
+        ],
+        "checkpoint": {
+          "question": "What does 1111 mean with these weights?",
+          "choices": [
+            "15",
+            "−7",
+            "−1"
+          ],
+          "correct": 2,
+          "explanation": "The positive places sum to seven. Adding negative eight leaves negative one."
+        }
+      },
+      "question": "Read 1011 as a four-bit two’s complement integer.",
+      "answer": "The weights are −8, 4, 2, 1. Add −8 + 2 + 1 to get −5."
+    },
+    "BT07": {
+      "chapter": "representation",
+      "title": "Lossless compression",
+      "level": "extended",
+      "prerequisites": [
+        "BT04"
+      ],
+      "goal": "Encode consecutive runs and decide when the encoding saves space.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Find runs",
+            "body": "Split the text wherever the letter changes. Assume uppercase English letters and runs of at most nine.",
+            "example": "AAAAABBCC → AAAAA BB CC"
+          },
+          {
+            "title": "Save counts",
+            "body": "Write one digit and one letter for each run. Repeating each letter that many times recovers the exact text.",
+            "example": "5A2B2C → 6 bytes instead of 9"
+          },
+          {
+            "title": "Try alternating letters",
+            "body": "Short runs can make the output bigger because every run needs a count.",
+            "example": "ABAB → 1A1B1A1B"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which input shrinks under this rule?",
+          "choices": [
+            "ABCD",
+            "BBBB",
+            "AABB"
+          ],
+          "correct": 1,
+          "explanation": "Four identical letters need one pair. Two pairs would take four bytes."
+        }
+      },
+      "question": "Encode AABBBBA as count-letter pairs. Why keep two A runs?",
+      "answer": "2A4B1A. The B run separates the A runs. Combining them would lose the original order."
+    },
+    "HW01": {
+      "chapter": "machines",
+      "title": "True and false",
+      "level": "required",
+      "prerequisites": [
+        "CT02",
+        "BT01"
+      ],
+      "goal": "Express a yes-or-no question as a Boolean value.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Make a claim",
+            "body": "A Boolean value is either true or false. Compare a count with a limit.",
+            "example": "3 is less than 5 → true"
+          },
+          {
+            "title": "Reverse it",
+            "body": "NOT flips the result. Apply it after evaluating the claim.",
+            "example": "NOT true → false"
+          },
+          {
+            "title": "Store a decision",
+            "body": "A bit can record either outcome if we agree on the meaning.",
+            "example": "1 means true     0 means false"
+          }
+        ],
+        "checkpoint": {
+          "question": "If “empty” is false, what is NOT empty?",
+          "choices": [
+            "True",
+            "False",
+            "Unknown"
+          ],
+          "correct": 0,
+          "explanation": "Negation flips a Boolean once."
+        }
+      },
+      "question": "A lift holds eight people. Seven are inside. Evaluate “full” and “NOT full”.",
+      "answer": "Full is false. NOT full is true, so one person can still enter."
+    },
+    "HW02": {
+      "chapter": "machines",
+      "title": "AND, OR and truth tables",
+      "level": "required",
+      "prerequisites": [
+        "HW01"
+      ],
+      "goal": "Evaluate compound rules by listing all possible inputs.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Combine two inputs",
+            "body": "An AND gate produces 1 only when both signals are 1. An OR gate produces 1 when at least one is 1, including both."
+          },
+          {
+            "title": "List every case",
+            "body": "A truth table gives one row per input pair. Read across to compare the outputs.",
+            "example": "A B   AND   OR\n0 0    0     0\n0 1    0     1\n1 0    0     1\n1 1    1     1"
+          },
+          {
+            "title": "Apply a rule",
+            "body": "A bell rings if the door is open AND the shop is staffed. An open door alone is insufficient.",
+            "example": "1 AND 0 → 0"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which input pair makes OR true and AND false?",
+          "choices": [
+            "0 and 1",
+            "1 and 1",
+            "0 and 0"
+          ],
+          "correct": 0,
+          "explanation": "Exactly one input is on, enough for OR but too few for AND."
+        }
+      },
+      "question": "A light comes on when it is dark AND either sensor detects motion. It is bright and both sensors detect motion. Is it on?",
+      "answer": "No. The motion condition is true but the dark condition is false. AND needs both."
+    },
+    "HW03": {
+      "chapter": "machines",
+      "title": "Inside a processor",
+      "level": "required",
+      "prerequisites": [
+        "CT03",
+        "BT02"
+      ],
+      "goal": "Trace a processor through a tiny sequence of instructions.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Fetch an instruction",
+            "body": "The processor, or CPU, reads an instruction from memory. A program counter identifies which instruction to fetch next.",
+            "example": "0  LOAD 4\n1  ADD 3\n2  STORE total"
+          },
+          {
+            "title": "Decode and execute",
+            "body": "Decode means work out the operation. Here LOAD puts four in a small working space called a register.",
+            "example": "Register → 4"
+          },
+          {
+            "title": "Repeat the cycle",
+            "body": "The next instruction adds three to the register. The final instruction copies that value into a named memory location.",
+            "example": "Register → 7     total → 7"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which instruction copies the final number to memory in this machine?",
+          "choices": [
+            "ADD",
+            "STORE",
+            "LOAD"
+          ],
+          "correct": 1,
+          "explanation": "STORE writes the register value to the named location."
+        }
+      },
+      "question": "A register starts at 7. Execute ADD 2, ADD 3, STORE result. What reaches result?",
+      "answer": "The register becomes 9 and then 12. STORE copies 12 into result."
+    },
+    "HW04": {
+      "chapter": "machines",
+      "title": "Memory and storage",
+      "level": "required",
+      "prerequisites": [
+        "HW03"
+      ],
+      "goal": "Follow a document from persistent storage into working memory and back.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Open a file",
+            "body": "Storage such as a solid-state drive keeps data without power. Opening a document brings its contents into working memory, or RAM.",
+            "example": "Drive → RAM"
+          },
+          {
+            "title": "Edit the copy",
+            "body": "RAM holds bytes at numbered locations called addresses. The program changes its working copy while the saved version can stay the same.",
+            "example": "Drive “cat”     RAM “cats”",
+            "figure": {
+              "file": "cs-memory",
+              "alt": "Open copies “cat” from storage to RAM. The edited “cats” must be saved back to storage."
+            }
+          },
+          {
+            "title": "Save the result",
+            "body": "A completed durable save keeps the edited data available after a restart.",
+            "example": "Drive “cats”"
+          }
+        ],
+        "checkpoint": {
+          "question": "What identifies a location in RAM?",
+          "choices": [
+            "A screen pixel",
+            "The document title",
+            "An address"
+          ],
+          "correct": 2,
+          "explanation": "An address selects a memory location, much like a numbered locker."
+        }
+      },
+      "question": "You save version 2, edit version 3 in RAM and lose power before saving again. With no autosave, what reopens?",
+      "answer": "Version 2. The unsaved changes were in volatile memory."
+    },
+    "HW05": {
+      "chapter": "machines",
+      "title": "From source to execution",
+      "level": "required",
+      "prerequisites": [
+        "HW03",
+        "CT04"
+      ],
+      "goal": "Distinguish source code, translation and execution.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Write source code",
+            "body": "A programmer writes instructions using the rules of a language. Pseudocode is an informal sketch of those instructions.",
+            "example": "show 4 + 3"
+          },
+          {
+            "title": "Translate the instructions",
+            "body": "A compiler translates code into another form, sometimes machine instructions. An interpreter can carry out instructions as it reads them. Many systems combine both approaches."
+          },
+          {
+            "title": "Run and observe",
+            "body": "The CPU executes machine instructions. Check the visible output against what the original calculation should produce.",
+            "example": "Expected 7     Observed 7"
+          }
+        ],
+        "checkpoint": {
+          "question": "What can reveal a wrong calculation in valid code?",
+          "choices": [
+            "Renaming the source file",
+            "Compiling the same code twice",
+            "Checking a known result"
+          ],
+          "correct": 2,
+          "explanation": "A known result lets you compare intended and actual behavior."
+        }
+      },
+      "question": "A compiler accepts a program that subtracts instead of adding. Why can the result still be wrong?",
+      "answer": "The source can follow the language rules while expressing the wrong calculation. Test the result against a known example."
+    },
+    "HW06": {
+      "chapter": "machines",
+      "title": "Adding bits with gates",
+      "level": "extended",
+      "prerequisites": [
+        "HW02",
+        "BT02"
+      ],
+      "goal": "Derive the two outputs of a half adder.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Start with ordinary addition",
+            "body": "Two single bits can add to zero, one or two. Two needs a new binary place.",
+            "example": "1 + 1 = 10 in binary"
+          },
+          {
+            "title": "Separate the outputs",
+            "body": "The rightmost bit is the sum bit. It is on when exactly one input is on, a rule called exclusive OR, or XOR.",
+            "example": "0 XOR 1 = 1     1 XOR 1 = 0"
+          },
+          {
+            "title": "Find the carry",
+            "body": "The bit in the twos place appears only when both inputs are one. AND gives that bit.",
+            "example": "carry = A AND B"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which inputs produce a carry of one?",
+          "choices": [
+            "1 and 1",
+            "1 and 0",
+            "0 and 0"
+          ],
+          "correct": 0,
+          "explanation": "Only two ones add up to two."
+        }
+      },
+      "question": "What sum bit and carry bit come from adding 1 and 0?",
+      "answer": "Sum 1 and carry 0. Exactly one input is on."
+    },
+    "HW07": {
+      "chapter": "machines",
+      "title": "Caches and locality",
+      "level": "extended",
+      "prerequisites": [
+        "HW04"
+      ],
+      "goal": "Predict which memory reads can reuse a nearby copy.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Keep nearby data",
+            "body": "A cache is a small, fast store of copies. Our toy cache fetches four adjacent bytes together on a miss.",
+            "example": "Read 0 → cache holds 0, 1, 2, 3"
+          },
+          {
+            "title": "Reuse the block",
+            "body": "A hit means the requested byte is already present. Reading nearby locations often produces hits. This is spatial locality.",
+            "example": "Read 1, 2, 3 → three hits"
+          },
+          {
+            "title": "Revisit a location",
+            "body": "Using the same data again soon is temporal locality. It helps while the copy remains in the cache.",
+            "example": "Read 1 again → hit"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which address misses while only 0 through 3 are cached?",
+          "choices": [
+            "4",
+            "3",
+            "0"
+          ],
+          "correct": 0,
+          "explanation": "Address four lies in the next block."
+        }
+      },
+      "question": "An empty cache holds a single block of four bytes. Read addresses 1, 2, 5, 1 with aligned blocks starting at 0 and 4. Which reads hit?",
+      "answer": "Only the second read hits. Address 5 replaces the first block, so returning to 1 misses."
+    },
+    "PR01": {
+      "chapter": "programming",
+      "title": "Variables and types",
+      "level": "required",
+      "prerequisites": [
+        "CT03",
+        "HW01",
+        "BT04"
+      ],
+      "goal": "Read an assignment and tell what kind of value a name holds.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Give a value a name",
+            "body": "A variable is a name for a value. In our pseudocode the arrow means evaluate the right side, then store the result under the name on the left.",
+            "example": "count ← 3"
+          },
+          {
+            "title": "Check the type",
+            "body": "A type describes what a value represents and which operations make sense. Quotes indicate a string of text.",
+            "example": "3 is a number\n“3” is text\ntrue is a Boolean"
+          },
+          {
+            "title": "Update the variable",
+            "body": "Use the old count to calculate a new one. The arrow assigns a result, so the two sides can differ.",
+            "example": "count ← count + 1\ncount now holds 4"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which value is a string?",
+          "choices": [
+            "false",
+            "“false”",
+            "0"
+          ],
+          "correct": 1,
+          "explanation": "Quotes make the letters into text even when they spell a Boolean value."
+        }
+      },
+      "question": "Start with x ← 6. Run y ← x, then x ← 9. What values do x and y hold?",
+      "answer": "x holds 9 and y holds 6. The number copied into y stays there when x changes."
+    },
+    "PR02": {
+      "chapter": "programming",
+      "title": "Expressions and comparisons",
+      "level": "required",
+      "prerequisites": [
+        "PR01",
+        "HW02"
+      ],
+      "goal": "Evaluate a calculation and turn it into a decision.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Group operations",
+            "body": "An expression produces a value. Multiply before adding unless parentheses say otherwise.",
+            "example": "2 + 3 × 4 → 14\n(2 + 3) × 4 → 20"
+          },
+          {
+            "title": "Compare values",
+            "body": "Here = tests equality and ≠ tests difference. The symbols ≤ and ≥ include the boundary.",
+            "example": "14 ≥ 14 → true"
+          },
+          {
+            "title": "Combine the results",
+            "body": "Evaluate each comparison before combining the Boolean values.",
+            "example": "(14 ≥ 14) AND (14 < 20) → true"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which expression is true when n is 5?",
+          "choices": [
+            "n ≤ 5",
+            "n < 5",
+            "n ≠ 5"
+          ],
+          "correct": 0,
+          "explanation": "Less than or equal includes the endpoint."
+        }
+      },
+      "question": "With x ← 4, evaluate (x + 1) × 2 ≥ 10 AND x ≠ 0.",
+      "answer": "Five times two equals ten, so the first comparison is true. Four differs from zero, so both are true."
+    },
+    "PR03": {
+      "chapter": "programming",
+      "title": "Choosing a branch",
+      "level": "required",
+      "prerequisites": [
+        "PR02"
+      ],
+      "goal": "Trace which instructions run when a condition changes.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Write the condition",
+            "body": "A branch chooses a path. Decide whether a passenger under twelve gets a child ticket.",
+            "example": "age ← 12"
+          },
+          {
+            "title": "Indent each action",
+            "body": "Indented instructions belong to the line above them. In an if and else pair exactly one group runs.",
+            "example": "if age < 12\n  ticket ← “child”\nelse\n  ticket ← “standard”"
+          },
+          {
+            "title": "Test the boundary",
+            "body": "Twelve is equal to the cutoff. The comparison is false, so execute the else group.",
+            "example": "ticket → “standard”"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which age takes the child branch?",
+          "choices": [
+            "11",
+            "12",
+            "13"
+          ],
+          "correct": 0,
+          "explanation": "Only eleven is strictly below twelve."
+        }
+      },
+      "question": "Write a rule for free shipping on orders of at least 30. Test 29 and 30.",
+      "answer": "If total ≥ 30, choose free shipping. Otherwise charge shipping. At 29 charge it and at 30 waive it."
+    },
+    "PR04": {
+      "chapter": "programming",
+      "title": "Counting with a loop",
+      "level": "required",
+      "prerequisites": [
+        "PR03"
+      ],
+      "goal": "Predict the number of repetitions and trace an accumulator.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Initialize once",
+            "body": "A loop repeats a group of instructions called its body. Set up a running total, or accumulator, outside that group.",
+            "example": "total ← 0"
+          },
+          {
+            "title": "Name each turn",
+            "body": "Our “through” includes both endpoints. The loop gives i a new value on each turn.",
+            "example": "for i from 1 through 3\n  total ← total + i"
+          },
+          {
+            "title": "Trace the updates",
+            "body": "Read the previous total before each addition. The last value stays available after the loop.",
+            "example": "0 + 1 → 1\n1 + 2 → 3\n3 + 3 → 6"
+          }
+        ],
+        "checkpoint": {
+          "question": "What if total is reset to zero just before each addition inside this loop?",
+          "choices": [
+            "6",
+            "3",
+            "0"
+          ],
+          "correct": 1,
+          "explanation": "The last turn adds three to zero. Earlier totals were erased."
+        },
+        "trace": [
+          {
+            "cells": [
+              "0",
+              "+ 1",
+              "+ 2",
+              "+ 3"
+            ],
+            "active": 0,
+            "caption": "Start with total = 0. What will i contribute first?"
+          },
+          {
+            "cells": [
+              "0",
+              "1",
+              "+ 2",
+              "+ 3"
+            ],
+            "active": 1,
+            "caption": "i is 1, so the total becomes 1."
+          },
+          {
+            "cells": [
+              "0",
+              "1",
+              "3",
+              "+ 3"
+            ],
+            "active": 2,
+            "caption": "i is 2. Add it to the previous total of 1."
+          },
+          {
+            "cells": [
+              "0",
+              "1",
+              "3",
+              "6"
+            ],
+            "active": 3,
+            "caption": "i is 3. Adding it gives 6 and ends the loop."
+          }
+        ]
+      },
+      "question": "Starting with total ← 1, add 3 on each of four repeats. Give every new total.",
+      "answer": "The new totals are 4, 7, 10 and 13. The starting one is present before the first repeat."
+    },
+    "PR05": {
+      "chapter": "programming",
+      "title": "While loops and stopping",
+      "level": "required",
+      "prerequisites": [
+        "PR04"
+      ],
+      "goal": "Check a condition before each iteration and explain why a loop ends.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Check before starting",
+            "body": "A while loop tests its condition before every turn, even the first. Count how many pairs can be taken from seven socks.",
+            "example": "left ← 7\npairs ← 0"
+          },
+          {
+            "title": "Change the condition’s input",
+            "body": "Every turn consumes two socks. The remaining count must eventually drop below two.",
+            "example": "while left ≥ 2\n  left ← left − 2\n  pairs ← pairs + 1"
+          },
+          {
+            "title": "Read the final state",
+            "body": "After three pairs, one sock remains. Test again before trying to take another pair.",
+            "example": "7 → 5 → 3 → 1"
+          }
+        ],
+        "checkpoint": {
+          "question": "Starting with one sock, how many times does the body run?",
+          "choices": [
+            "Once",
+            "Forever",
+            "Zero"
+          ],
+          "correct": 2,
+          "explanation": "The condition is already false at the first check."
+        }
+      },
+      "question": "Trace n ← 5 followed by “while n > 0, subtract 2 from n”. What value remains?",
+      "answer": "The values are 5, 3, 1 and −1. The next comparison is false. The loop stops after three iterations."
+    },
+    "PR06": {
+      "chapter": "programming",
+      "title": "Nested loops",
+      "level": "extended",
+      "prerequisites": [
+        "PR04"
+      ],
+      "goal": "Count how often the inner instruction executes.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Pick the outer loop",
+            "body": "Print a label for each seat in two rows. The outer loop chooses one row at a time.",
+            "example": "for row from 1 through 2"
+          },
+          {
+            "title": "Restart the inner loop",
+            "body": "For each row, begin again at seat one.",
+            "example": "for row from 1 through 2\n  for seat from 1 through 3\n    show row, seat"
+          },
+          {
+            "title": "List the pairs",
+            "body": "Each outer turn contains three inner turns.",
+            "example": "(1,1) (1,2) (1,3)\n(2,1) (2,2) (2,3)"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which label follows (1,3)?",
+          "choices": [
+            "(2,1)",
+            "(1,4)",
+            "(2,3)"
+          ],
+          "correct": 0,
+          "explanation": "The first row has ended, so the seat counter begins again."
+        }
+      },
+      "question": "For each of four days, print three appointment slots. How many print operations occur?",
+      "answer": "Twelve. The three-slot loop starts again on each of the four days."
+    },
+    "PR07": {
+      "chapter": "programming",
+      "title": "Off-by-one errors",
+      "level": "extended",
+      "prerequisites": [
+        "PR05"
+      ],
+      "goal": "Decide whether an endpoint belongs in a loop.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Specify the count",
+            "body": "A timer needs exactly three ticks. Begin numbering at zero.",
+            "example": "Wanted labels → 0, 1, 2"
+          },
+          {
+            "title": "Test an inclusive bound",
+            "body": "Checking i ≤ 3 allows one extra turn. A difference of one at a boundary is an off-by-one error.",
+            "example": "0, 1, 2, 3"
+          },
+          {
+            "title": "Exclude the endpoint",
+            "body": "Use a strict bound when the count starts at zero. Check that a request for zero ticks works too.",
+            "example": "i ← 0\nwhile i < count\n  show i\n  i ← i + 1"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many labels appear with count = 1 in the corrected loop?",
+          "choices": [
+            "0",
+            "2",
+            "1"
+          ],
+          "correct": 2,
+          "explanation": "Zero passes the test once. One fails it."
+        }
+      },
+      "question": "A loop starts at 1 and adds 1 while i < 5, printing before adding. Which values appear? How can it include 5?",
+      "answer": "It prints 1 through 4. Change the condition to i ≤ 5 to print five as well."
+    },
+    "FN01": {
+      "chapter": "functions",
+      "title": "Parameters and return values",
+      "level": "required",
+      "prerequisites": [
+        "PR01",
+        "CT04"
+      ],
+      "goal": "Define a reusable calculation and substitute concrete arguments.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Name a calculation",
+            "body": "A function groups instructions under a name. Parameters are names for inputs supplied when it runs.",
+            "example": "function cost(price, quantity)\n  return price × quantity"
+          },
+          {
+            "title": "Call the function",
+            "body": "Arguments are the actual values given to the parameters in order.",
+            "example": "cost(5, 3) → price is 5 and quantity is 3"
+          },
+          {
+            "title": "Use the result",
+            "body": "Return ends the call and sends its value back to the caller. Store it for later.",
+            "example": "bill ← cost(5, 3)\nbill → 15"
+          }
+        ],
+        "checkpoint": {
+          "question": "In cost(8, 2), which argument fills quantity?",
+          "choices": [
+            "2",
+            "8",
+            "16"
+          ],
+          "correct": 0,
+          "explanation": "Quantity is the second parameter. Sixteen is the result."
+        }
+      },
+      "question": "Define double(n) and trace double(7).",
+      "answer": "Define double(n) to return n × 2. The call supplies 7 for n, so it returns 14."
+    },
+    "FN02": {
+      "chapter": "functions",
+      "title": "Local scope",
+      "level": "required",
+      "prerequisites": [
+        "FN01"
+      ],
+      "goal": "Track names that belong to different function calls.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Draw separate boxes",
+            "body": "Scope determines where a name is available. A parameter belongs to its function call.",
+            "example": "n ← 20\nfunction next(n)\n  return n + 1"
+          },
+          {
+            "title": "Fill the local box",
+            "body": "Calling next with four gives this call a local n. Its expression reads that local value.",
+            "example": "next(4) → 5"
+          },
+          {
+            "title": "Leave the call",
+            "body": "The call finishes. The outer variable still holds its original number.",
+            "example": "answer ← next(4)\nanswer → 5     outer n → 20"
+          }
+        ],
+        "checkpoint": {
+          "question": "What does next(next(1)) return?",
+          "choices": [
+            "2",
+            "3",
+            "21"
+          ],
+          "correct": 1,
+          "explanation": "The inner call returns two. The outer call receives two and returns three."
+        }
+      },
+      "question": "An outer variable a holds 10. A function receives a number as a local parameter a, adds 2 and returns it. What happens after b ← f(3)?",
+      "answer": "Local a becomes 5. The result goes into b and the outer a stays 10."
+    },
+    "FN03": {
+      "chapter": "functions",
+      "title": "Composing functions",
+      "level": "required",
+      "prerequisites": [
+        "FN02",
+        "PR03"
+      ],
+      "goal": "Connect functions by passing one result into the next.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Give each job a contract",
+            "body": "One function totals the price and quantity. Another reduces a bill by two without letting it go below zero.",
+            "example": "cost(4, 3) → 12\ndiscount(12) → 10"
+          },
+          {
+            "title": "Connect the values",
+            "body": "The return value from cost is a number suitable as the input to discount.",
+            "example": "subtotal ← cost(4, 3)\nbill ← discount(subtotal)"
+          },
+          {
+            "title": "Read a nested call",
+            "body": "Replace the inner expression with its result. The outside call can now run.",
+            "example": "discount(cost(4, 3))\n→ discount(12) → 10"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which call runs first in discount(cost(6, 2))?",
+          "choices": [
+            "discount",
+            "Both must run together",
+            "cost"
+          ],
+          "correct": 2,
+          "explanation": "The discount needs the value returned by cost."
+        }
+      },
+      "question": "If addTwo(x) returns x + 2 and square(x) returns x × x, compare square(addTwo(3)) and addTwo(square(3)).",
+      "answer": "The first gives 5 × 5 = 25. The second gives 9 + 2 = 11. The inner call runs first."
+    },
+    "FN04": {
+      "chapter": "functions",
+      "title": "Writing useful tests",
+      "level": "required",
+      "prerequisites": [
+        "FN03"
+      ],
+      "goal": "Choose examples that distinguish a correct rule from a plausible mistake.",
+      "guide": {
+        "steps": [
+          {
+            "title": "State the promise",
+            "body": "A test compares an observed result with one you decide in advance. A parcel up to and including 5 kg ships free."
+          },
+          {
+            "title": "Choose neighbors",
+            "body": "Check the cutoff and values on either side. These examples assume whole kilograms.",
+            "example": "free(4) → true\nfree(5) → true\nfree(6) → false"
+          },
+          {
+            "title": "Look for a revealing failure",
+            "body": "A rule using weight < 5 gets both neighbors right. Only the exact cutoff exposes that particular mistake.",
+            "example": "Expected true at 5, received false"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which example detects a mistaken < instead of ≤ at 10?",
+          "choices": [
+            "9",
+            "10",
+            "11"
+          ],
+          "correct": 1,
+          "explanation": "The comparisons disagree only at equality."
+        }
+      },
+      "question": "A function should accept ages from 6 through 12 inclusive. Give four boundary tests with expected results.",
+      "answer": "5 fails, 6 passes, 12 passes and 13 fails. Each boundary has a test on either side."
+    },
+    "FN05": {
+      "chapter": "functions",
+      "title": "Debugging by tracing",
+      "level": "required",
+      "prerequisites": [
+        "FN04",
+        "PR04"
+      ],
+      "goal": "Locate the first incorrect state, fix its cause and retest.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Reproduce the failure",
+            "body": "A function should multiply the integers from one through three. It returns zero instead of six.",
+            "example": "product ← 0\nfor i from 1 through 3\n  product ← product × i"
+          },
+          {
+            "title": "Find the first difference",
+            "body": "Compare each observed value to a hand calculation. Even the first multiplication gives zero.",
+            "example": "Expected 1, 2, 6\nObserved 0, 0, 0"
+          },
+          {
+            "title": "Fix and retest",
+            "body": "Start a product at one because multiplying by one leaves the other number unchanged. Check another case to guard against new errors.",
+            "example": "product ← 1\nproductThrough(4) → 24"
+          }
+        ],
+        "checkpoint": {
+          "question": "Why does the faulty loop always return zero for positive limits?",
+          "choices": [
+            "The loop skips three",
+            "Each turn multiplies zero",
+            "The variable is local"
+          ],
+          "correct": 1,
+          "explanation": "Zero times any number remains zero."
+        }
+      },
+      "question": "A sum of 1 through 3 returns 7. Its totals are 1 before the loop, then 2, 4, 7. What should change?",
+      "answer": "The initial total should be zero. Retest three terms for 6 and zero terms for 0."
+    },
+    "FN06": {
+      "chapter": "functions",
+      "title": "Side effects and pure functions",
+      "level": "extended",
+      "prerequisites": [
+        "FN02"
+      ],
+      "goal": "Identify changes a function makes outside its return value.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Inspect the result",
+            "body": "A pure function gives the same result for the same inputs and has no observable side effects.",
+            "example": "triple(4) → 12"
+          },
+          {
+            "title": "Look beyond the result",
+            "body": "A side effect is an observable action such as printing or changing shared data.",
+            "example": "show triple(4)"
+          },
+          {
+            "title": "Separate the jobs",
+            "body": "Keep the calculation in one function and let its caller handle display. A test can now check the number without observing a screen.",
+            "example": "value ← triple(4)\nshow value"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which operation has a side effect?",
+          "choices": [
+            "Computing 4 × 3",
+            "Comparing two numbers",
+            "Printing a receipt"
+          ],
+          "correct": 2,
+          "explanation": "Printing changes something outside the calculation."
+        }
+      },
+      "question": "A function returns x + 1 and writes x to a file. Is it pure? Explain.",
+      "answer": "No. The file changes outside the function even though its returned number is predictable."
+    },
+    "FN07": {
+      "chapter": "functions",
+      "title": "Records and objects",
+      "level": "extended",
+      "prerequisites": [
+        "FN03"
+      ],
+      "goal": "Group related fields and describe the behavior of an object.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Group related values",
+            "body": "A record keeps named fields together. A dot selects a field of one record.",
+            "example": "book ← {title: “Sky”, pages: 80}\nbook.pages → 80"
+          },
+          {
+            "title": "Attach behavior",
+            "body": "An object can offer functions called methods that operate on its state. A reading tracker remembers a current page and its book."
+          },
+          {
+            "title": "Protect a rule",
+            "body": "Have the advance method check the last page before changing the current page.",
+            "example": "if page < book.pages\n  page ← page + 1"
+          }
+        ],
+        "checkpoint": {
+          "question": "What happens when advance runs on page 80 of this book?",
+          "choices": [
+            "It moves to 81",
+            "It stays on 80",
+            "It resets to 1"
+          ],
+          "correct": 1,
+          "explanation": "The condition fails at the last page."
+        }
+      },
+      "question": "Model a lamp with brightness from 0 to 10. What should brighten do at 9 and at 10?",
+      "answer": "Store brightness as a field. The method raises 9 to 10 and leaves 10 unchanged."
+    },
+    "SQ01": {
+      "chapter": "sequences",
+      "title": "Arrays and positions",
+      "level": "required",
+      "prerequisites": [
+        "PR01",
+        "HW04"
+      ],
+      "goal": "Read and update an array using zero-based indices.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Line up the values",
+            "body": "An array stores elements in numbered positions. An index identifies a position. We start at zero.",
+            "example": "index    0   1   2\nvalue    8   6   4"
+          },
+          {
+            "title": "Read one position",
+            "body": "Square brackets select the element at an index. For fixed-size elements the computer can calculate its address directly.",
+            "example": "a[1] → 6"
+          },
+          {
+            "title": "Replace one value",
+            "body": "Writing into an existing slot changes its value without moving its neighbors.",
+            "example": "a[1] ← 9\na → [8, 9, 4]"
+          }
+        ],
+        "checkpoint": {
+          "question": "What is a[2] after the update?",
+          "choices": [
+            "4",
+            "9",
+            "Outside the array"
+          ],
+          "correct": 0,
+          "explanation": "The third slot has index two and was never changed."
+        }
+      },
+      "question": "What are the first and last valid indices of a nonempty array with eight elements?",
+      "answer": "Zero and seven. Starting from zero gives eight positions through seven."
+    },
+    "SQ02": {
+      "chapter": "sequences",
+      "title": "Scanning a sequence",
+      "level": "required",
+      "prerequisites": [
+        "SQ01",
+        "PR04"
+      ],
+      "goal": "Visit every element once and maintain a running answer.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Initialize a counter",
+            "body": "Count how many values reach ten. Before looking at any elements, the count is zero.",
+            "example": "values ← [8, 12, 10]\ncount ← 0"
+          },
+          {
+            "title": "Read each value",
+            "body": "“For each” visits the elements in order. Increase the counter only when the condition holds.",
+            "example": "for each x in values\n  if x ≥ 10\n    count ← count + 1"
+          },
+          {
+            "title": "Check the meaning",
+            "body": "After each turn the counter describes just the part already seen. Twelve and ten both count.",
+            "example": "8 → 0     12 → 1     10 → 2"
+          }
+        ],
+        "checkpoint": {
+          "question": "What count does an empty sequence give?",
+          "choices": [
+            "1",
+            "0",
+            "10"
+          ],
+          "correct": 1,
+          "explanation": "With no elements the loop body never runs."
+        }
+      },
+      "question": "Count the positive entries in [0, 4, −2, 3]. Trace the count after each element.",
+      "answer": "The counts are 0, 1, 1, 2. Only four and three are positive."
+    },
+    "SQ03": {
+      "chapter": "sequences",
+      "title": "Working with strings",
+      "level": "required",
+      "prerequisites": [
+        "SQ02",
+        "BT04"
+      ],
+      "goal": "Extract and combine text using an explicit indexing rule.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Choose a unit",
+            "body": "For these examples each English letter takes one position. Real text tools may index bytes, code points or visible characters differently.",
+            "example": "“chalk” → c h a l k"
+          },
+          {
+            "title": "Cut a slice",
+            "body": "A slice includes the start and stops just before the end. Its length here is end minus start.",
+            "example": "“chalk”.slice(0, 3) → “cha”"
+          },
+          {
+            "title": "Join pieces",
+            "body": "Concatenation puts one string after another. Our join operation adds no automatic spacing.",
+            "example": "join(“cha”, “t”) → “chat”"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which slice of “chalk” gives “lk”?",
+          "choices": [
+            "slice(2, 4)",
+            "slice(3, 4)",
+            "slice(3, 5)"
+          ],
+          "correct": 2,
+          "explanation": "The final two positions are three and four. Stop at five."
+        }
+      },
+      "question": "Index the letters of “planet” from zero. What does slice(1, 4) return when the end is excluded?",
+      "answer": "“lan” uses indices 1, 2 and 3. Index 4 is excluded."
+    },
+    "SQ04": {
+      "chapter": "sequences",
+      "title": "References and copies",
+      "level": "required",
+      "prerequisites": [
+        "SQ01"
+      ],
+      "goal": "Predict whether two names can observe the same edit.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Distinguish a name from its data",
+            "body": "Our array variables hold references, values that point to an array. Assigning a reference gives the same array another name.",
+            "example": "a ← [3, 5]\nb ← a"
+          },
+          {
+            "title": "Edit through either name",
+            "body": "Two names for the same object are aliases. Read through a after writing through b.",
+            "example": "b[0] ← 8\na → [8, 5]"
+          },
+          {
+            "title": "Make an independent array",
+            "body": "Copy the elements into a new array before replacing a slot. Here the elements are numbers.",
+            "example": "c ← copy(a)\nc[0] ← 1\na → [8, 5]"
+          }
+        ],
+        "checkpoint": {
+          "question": "What does b[0] hold at the end?",
+          "choices": [
+            "1",
+            "3",
+            "8"
+          ],
+          "correct": 2,
+          "explanation": "Only c points at the separate copy."
+        }
+      },
+      "question": "a refers to [1, 2]. Set b ← a then b[1] ← 7. What does a show in our reference model?",
+      "answer": "[1, 7]. Both names refer to one array. Replacing the second entry changes what either name sees."
+    },
+    "SQ05": {
+      "chapter": "sequences",
+      "title": "Linked nodes",
+      "level": "required",
+      "prerequisites": [
+        "SQ04",
+        "PR05"
+      ],
+      "goal": "Follow references until the end of a linked list.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Build a node",
+            "body": "A linked list stores each item in a node with a value and a next reference. The head identifies the first node.",
+            "example": "head → A → B → C → none",
+            "figure": {
+              "file": "cs-linked",
+              "alt": "The head points to A. Its next field points to B, then C, whose next field holds none."
+            }
+          },
+          {
+            "title": "Follow the chain",
+            "body": "Use a temporary name for your current node. The dot reads a field. “none” marks the absence of another node.",
+            "example": "p ← head\nwhile p ≠ none\n  show p.value\n  p ← p.next"
+          },
+          {
+            "title": "Compare access",
+            "body": "Reaching C requires going through A and B. The nodes can live at separate memory locations.",
+            "example": "Output → A, B, C"
+          }
+        ],
+        "checkpoint": {
+          "question": "What represents an empty linked list here?",
+          "choices": [
+            "head = none",
+            "head points to A",
+            "A points to itself"
+          ],
+          "correct": 0,
+          "explanation": "Without a first node, the loop exits immediately."
+        },
+        "trace": [
+          {
+            "cells": [
+              "A",
+              "B",
+              "C",
+              "none"
+            ],
+            "active": 0,
+            "caption": "Start at the head and read A."
+          },
+          {
+            "cells": [
+              "A",
+              "B",
+              "C",
+              "none"
+            ],
+            "active": 1,
+            "caption": "Follow A’s next link to B."
+          },
+          {
+            "cells": [
+              "A",
+              "B",
+              "C",
+              "none"
+            ],
+            "active": 2,
+            "caption": "Follow B’s next link to C."
+          },
+          {
+            "cells": [
+              "A",
+              "B",
+              "C",
+              "none"
+            ],
+            "active": 3,
+            "caption": "C has no successor. Stop before reading another value."
+          }
+        ]
+      },
+      "question": "The first node holds R and points to S. S points to T. T points to nothing. How many next links lead from R to T?",
+      "answer": "Two links. Follow R to S, then S to T."
+    },
+    "SQ06": {
+      "chapter": "sequences",
+      "title": "Growing an array",
+      "level": "extended",
+      "prerequisites": [
+        "SQ04",
+        "SQ02"
+      ],
+      "goal": "Track length, capacity and copying when a buffer fills.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Separate used from available",
+            "body": "Length counts items. Capacity counts allocated slots. A dash marks an unused slot.",
+            "example": "[A, B, —, —]     length 2"
+          },
+          {
+            "title": "Fill free slots",
+            "body": "Appending puts the next item after the last used slot. The capacity stays four.",
+            "example": "[A, B, C, D]"
+          },
+          {
+            "title": "Make more room",
+            "body": "When full, allocate twice the capacity, copy existing values and then append. Keep the new buffer.",
+            "example": "[A, B, C, D, E, —, —, —]"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many unused slots remain after adding E?",
+          "choices": [
+            "4",
+            "5",
+            "3"
+          ],
+          "correct": 2,
+          "explanation": "Eight slots minus five used leaves three."
+        }
+      },
+      "question": "Length is 4 and capacity is 4. Append twice using doubling when full. How many existing elements are copied and what is the final length?",
+      "answer": "Copy four into capacity eight on the first append. The second fits. The new length is six."
+    },
+    "SQ07": {
+      "chapter": "sequences",
+      "title": "Inserting into a linked list",
+      "level": "extended",
+      "prerequisites": [
+        "SQ05"
+      ],
+      "goal": "Change two links without losing the rest of a chain.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Find the gap",
+            "body": "Insert X between A and B. We already have a reference to A.",
+            "example": "A → B → C"
+          },
+          {
+            "title": "Preserve the old neighbor",
+            "body": "Make X point at the node currently following A before replacing A’s link.",
+            "example": "X.next ← A.next"
+          },
+          {
+            "title": "Redirect the first link",
+            "body": "A can now point to X. Follow the result once to check that each node appears exactly once.",
+            "example": "A.next ← X\nA → X → B → C"
+          }
+        ],
+        "checkpoint": {
+          "question": "What if A.next is set to X before copying A.next into X.next?",
+          "choices": [
+            "X points to itself",
+            "X points to B",
+            "C becomes the head"
+          ],
+          "correct": 0,
+          "explanation": "After the first change A.next already refers to X."
+        }
+      },
+      "question": "Insert M immediately after P in P → Q → R. Give both assignments in order.",
+      "answer": "Set M.next ← P.next, then P.next ← M. Q and R remain reachable through M."
+    },
+    "CO01": {
+      "chapter": "collections",
+      "title": "Stacks and undo",
+      "level": "required",
+      "prerequisites": [
+        "SQ01"
+      ],
+      "goal": "Trace last-in, first-out behavior.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Choose one end",
+            "body": "A stack adds and removes at the top. Draw the top on the right. Push records each edit.",
+            "example": "push draw → [draw]\npush color → [draw, color]"
+          },
+          {
+            "title": "Undo a step",
+            "body": "Pop removes and returns the top item. The most recent edit comes out first.",
+            "example": "pop → color     remaining [draw]"
+          },
+          {
+            "title": "Inspect without removing",
+            "body": "Peek reads the top. Check for an empty stack before requesting a top item.",
+            "example": "peek → draw"
+          }
+        ],
+        "checkpoint": {
+          "question": "After pushing 2, 5 and 8 in order, which value pops first?",
+          "choices": [
+            "2",
+            "8",
+            "5"
+          ],
+          "correct": 1,
+          "explanation": "The last item pushed is at the top."
+        },
+        "trace": [
+          {
+            "cells": [
+              "draw"
+            ],
+            "active": 0,
+            "caption": "Push the first edit. The top is on the right."
+          },
+          {
+            "cells": [
+              "draw",
+              "color"
+            ],
+            "active": 1,
+            "caption": "Push color. Predict which edit undo will remove."
+          },
+          {
+            "cells": [
+              "draw"
+            ],
+            "active": 0,
+            "caption": "Pop removes color. Draw is back on top."
+          }
+        ]
+      },
+      "question": "Push A, push B, pop, push C, pop. What came out and what remains?",
+      "answer": "B comes out first and C second. A stays on the stack."
+    },
+    "CO02": {
+      "chapter": "collections",
+      "title": "Queues and waiting lines",
+      "level": "required",
+      "prerequisites": [
+        "SQ01"
+      ],
+      "goal": "Trace first-in, first-out behavior.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Join at the back",
+            "body": "A queue accepts an item at the back, an operation called enqueue. Draw the front on the left.",
+            "example": "enqueue A, then B → [A, B]"
+          },
+          {
+            "title": "Serve the front",
+            "body": "Dequeue removes and returns the oldest waiting item.",
+            "example": "dequeue → A     waiting [B]"
+          },
+          {
+            "title": "Preserve arrival order",
+            "body": "New arrivals wait behind anyone still in line.",
+            "example": "enqueue C → [B, C]"
+          }
+        ],
+        "checkpoint": {
+          "question": "Who leaves next from [B, C]?",
+          "choices": [
+            "B",
+            "C",
+            "Both"
+          ],
+          "correct": 0,
+          "explanation": "B has waited longer."
+        },
+        "trace": [
+          {
+            "cells": [
+              "A"
+            ],
+            "active": 0,
+            "caption": "A arrives. The front is on the left."
+          },
+          {
+            "cells": [
+              "A",
+              "B"
+            ],
+            "active": 1,
+            "caption": "B joins the back. Which item will leave first?"
+          },
+          {
+            "cells": [
+              "B"
+            ],
+            "active": 0,
+            "caption": "A leaves. B reaches the front."
+          },
+          {
+            "cells": [
+              "B",
+              "C"
+            ],
+            "active": 1,
+            "caption": "C joins at the back. B is still next."
+          }
+        ]
+      },
+      "question": "Enqueue J, K, L. Dequeue twice and enqueue M. Give the queue from front to back.",
+      "answer": "J and K leave. L is at the front and M waits behind it."
+    },
+    "CO03": {
+      "chapter": "collections",
+      "title": "Sets and membership",
+      "level": "required",
+      "prerequisites": [
+        "SQ02"
+      ],
+      "goal": "Use a set to record distinct items and avoid duplicates.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Ask a yes-or-no question",
+            "body": "A set records which distinct values are present. Start with no recorded visitors.",
+            "example": "seen ← empty set"
+          },
+          {
+            "title": "Insert only one copy",
+            "body": "Adding an existing value has no effect on membership. Do not rely on a particular listing order.",
+            "example": "add A, add B, add A → {A, B}"
+          },
+          {
+            "title": "Compare sets",
+            "body": "An intersection contains only values present in both sets. Test each member of the first against the second.",
+            "example": "{A, B} intersect {B, C} → {B}"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which operation tells you whether A has visited?",
+          "choices": [
+            "Read the first item",
+            "Count all visitors",
+            "Test membership of A"
+          ],
+          "correct": 2,
+          "explanation": "Membership checks a particular value regardless of position."
+        }
+      },
+      "question": "Insert blue, red, blue, green, red into a set. How many items remain and why?",
+      "answer": "Three distinct colors remain. Repeated insertions of an existing color leave membership unchanged."
+    },
+    "CO04": {
+      "chapter": "collections",
+      "title": "Maps and frequencies",
+      "level": "required",
+      "prerequisites": [
+        "CO03"
+      ],
+      "goal": "Associate each key with a value and update counts.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Give each key a value",
+            "body": "A map stores one current value per key. Use the name of a fruit as a key and a count as its value.",
+            "example": "{pear → 1, plum → 2}"
+          },
+          {
+            "title": "Handle a missing key",
+            "body": "Read the old count with a default of zero. Then store the updated count under that same key.",
+            "example": "old ← counts.get(fruit, 0)\ncounts[fruit] ← old + 1"
+          },
+          {
+            "title": "Trace three visits",
+            "body": "Start with an empty map. The second pear changes an existing entry.",
+            "example": "pear, plum, pear → {pear → 2, plum → 1}"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many distinct keys are in the final map?",
+          "choices": [
+            "3",
+            "2",
+            "1"
+          ],
+          "correct": 1,
+          "explanation": "There are three visits but only two different names."
+        }
+      },
+      "question": "Build a frequency map for tea, milk, tea, tea. What should a lookup for water return using a default of zero?",
+      "answer": "Tea maps to 3 and milk to 1. Water is missing, so the lookup returns 0."
+    },
+    "CO05": {
+      "chapter": "collections",
+      "title": "Hash tables and collisions",
+      "level": "required",
+      "prerequisites": [
+        "CO04",
+        "SQ01"
+      ],
+      "goal": "Explain why keys must still be compared after hashing.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Choose a bucket",
+            "body": "A hash function turns a key into a number. Use it to choose an array slot called a bucket. Our toy rule uses word length.",
+            "example": "cat → 3     sun → 3"
+          },
+          {
+            "title": "Keep both entries",
+            "body": "Different keys can land in the same bucket. This is a collision. One solution is to keep a list of entries there.",
+            "example": "bucket 3 → (cat, 4), (sun, 7)"
+          },
+          {
+            "title": "Compare the original keys",
+            "body": "To find sun, inspect bucket three and compare each stored key. Skip cat and return the value beside sun.",
+            "example": "lookup sun → 7"
+          }
+        ],
+        "checkpoint": {
+          "question": "Where would “red” go using the same rule?",
+          "choices": [
+            "Bucket 3",
+            "Bucket 7",
+            "A new bucket 4"
+          ],
+          "correct": 0,
+          "explanation": "The key has three letters even though the bucket is occupied."
+        }
+      },
+      "question": "A toy table uses the last digit of a number as the bucket. Insert 12, 22, 15. Which keys must share a bucket?",
+      "answer": "12 and 22 both use bucket 2. Compare the full key to distinguish them."
+    },
+    "CO06": {
+      "chapter": "collections",
+      "title": "Circular queues",
+      "level": "extended",
+      "prerequisites": [
+        "CO02",
+        "SQ01"
+      ],
+      "goal": "Reuse array slots as the queue moves forward.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Place the front",
+            "body": "A circular queue treats the slot after the final index as zero. Start with two entries in four slots.",
+            "example": "[—, —, A, B]     front 2"
+          },
+          {
+            "title": "Wrap around",
+            "body": "Enqueue C after B. The next free slot is at the beginning of the array.",
+            "example": "[C, —, A, B]"
+          },
+          {
+            "title": "Track length separately",
+            "body": "Dequeue A and advance the front. The length distinguishes a full ring from an empty one.",
+            "example": "front 3     length 2     order B, C"
+          }
+        ],
+        "checkpoint": {
+          "question": "Where would D join next?",
+          "choices": [
+            "Index 2",
+            "Index 1",
+            "Index 3"
+          ],
+          "correct": 1,
+          "explanation": "The back item C occupies index zero. The next free position is one."
+        }
+      },
+      "question": "A four-slot ring has front index 3 and length 2. Which slots are occupied in queue order?",
+      "answer": "Slots 3 and 0. The index wraps back to the start after the last slot."
+    },
+    "CO07": {
+      "chapter": "collections",
+      "title": "Load and resizing",
+      "level": "extended",
+      "prerequisites": [
+        "CO05",
+        "SQ06"
+      ],
+      "goal": "Compute average entries per bucket and explain redistribution.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Measure crowding",
+            "body": "Load factor divides entries by bucket count. With lists, a bucket can contain more than one key.",
+            "example": "6 entries ÷ 3 buckets = 2"
+          },
+          {
+            "title": "Change the table size",
+            "body": "One indexing rule uses the remainder after division by the bucket count. Seven leaves one after division by three.",
+            "example": "7 = 2 × 3 + 1"
+          },
+          {
+            "title": "Redistribute entries",
+            "body": "After growing to six buckets, recalculate positions. Some move and others stay put.",
+            "example": "5 leaves 2 with 3 buckets, but 5 with 6"
+          }
+        ],
+        "checkpoint": {
+          "question": "Does an average load of one guarantee one entry in every bucket?",
+          "choices": [
+            "No, collisions can remain",
+            "Yes, by division",
+            "Only if keys are numbers"
+          ],
+          "correct": 0,
+          "explanation": "An average describes the whole table. Individual buckets can be uneven."
+        }
+      },
+      "question": "A table holds twelve keys in four buckets. What happens to average load after doubling the bucket count?",
+      "answer": "It falls from 12 ÷ 4 = 3 to 12 ÷ 8 = 1.5. Actual bucket lengths can differ."
+    },
+    "CX01": {
+      "chapter": "complexity",
+      "title": "Measuring work",
+      "level": "required",
+      "prerequisites": [
+        "SQ02"
+      ],
+      "goal": "Choose an input size and count a meaningful operation.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Define the input",
+            "body": "Use n for the number of items. Count comparisons to find the largest number in a nonempty list.",
+            "example": "[4, 9, 2, 7]     n = 4"
+          },
+          {
+            "title": "Choose a starting value",
+            "body": "Take the first number as the best so far. Compare only the remaining numbers against it.",
+            "example": "4 → 9 → 9 → 9"
+          },
+          {
+            "title": "Generalize the count",
+            "body": "Every item except the first requires one comparison. This counts a chosen operation separately from clock time.",
+            "example": "n − 1 comparisons"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many comparisons does this method need for one item?",
+          "choices": [
+            "0",
+            "1",
+            "2"
+          ],
+          "correct": 0,
+          "explanation": "The only element is already the initial best."
+        }
+      },
+      "question": "Compare every price in a list of 12 with a budget, then do the same for 24. How many comparisons each time?",
+      "answer": "Twelve and twenty-four. One comparison per price makes the count double."
+    },
+    "CX02": {
+      "chapter": "complexity",
+      "title": "Constant and linear time",
+      "level": "required",
+      "prerequisites": [
+        "CX01"
+      ],
+      "goal": "Read Big O as an upper bound on growth and distinguish direct access from scanning.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Hold the operation fixed",
+            "body": "Big O describes an upper bound on growth for large inputs, ignoring constant multipliers. We aim for a tight description. Reading one valid array slot costs constant time.",
+            "example": "One indexed read → O(1)"
+          },
+          {
+            "title": "Scale a scan",
+            "body": "Visiting every slot doubles the visits when the array doubles. This is linear growth.",
+            "example": "n visits → O(n)"
+          },
+          {
+            "title": "Keep the growth pattern",
+            "body": "Two full passes and three extra operations still grow linearly. Constant costs matter in practice even when the growth label is the same.",
+            "example": "2n + 3 → O(n)"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which task has constant cost in this model?",
+          "choices": [
+            "Count every zero",
+            "Copy all items",
+            "Read the third slot of a long array"
+          ],
+          "correct": 2,
+          "explanation": "The position is already known. The other tasks visit each element."
+        }
+      },
+      "question": "A routine reads the first and last entries of a nonempty array. Another prints each entry once. How do their operation counts grow?",
+      "answer": "Two indexed reads stay constant, O(1). Printing n fixed-size entries takes linear work, O(n)."
+    },
+    "CX03": {
+      "chapter": "complexity",
+      "title": "Quadratic work",
+      "level": "required",
+      "prerequisites": [
+        "CX02",
+        "PR04"
+      ],
+      "goal": "Count comparisons when every item meets every other item.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Draw a grid",
+            "body": "Compare each of three names with every name, including itself. One row stands for one complete scan.",
+            "example": "A → A B C\nB → A B C\nC → A B C"
+          },
+          {
+            "title": "Count the cells",
+            "body": "For each of n rows there are n comparisons. The product n × n is written n².",
+            "example": "3 × 3 = 9     O(n²)"
+          },
+          {
+            "title": "Compare with separate loops",
+            "body": "Two scans one after another add their costs. A complete scan inside every turn multiplies them.",
+            "example": "n + n versus n × n"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many cells are there for five names?",
+          "choices": [
+            "25",
+            "10",
+            "5"
+          ],
+          "correct": 0,
+          "explanation": "Five rows each contain five comparisons."
+        }
+      },
+      "question": "Two loops both run n times with one comparison inside the inner loop. How many comparisons at n = 6 and n = 12?",
+      "answer": "36 and 144. Doubling both dimensions quadruples the work."
+    },
+    "CX04": {
+      "chapter": "complexity",
+      "title": "Halving and logarithms",
+      "level": "required",
+      "prerequisites": [
+        "CX02",
+        "PR05"
+      ],
+      "goal": "Recognize logarithmic growth by repeatedly halving a search space.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Discard half",
+            "body": "Suppose one question always tells you which half contains a hidden card. Begin with sixteen possible cards.",
+            "example": "16 → 8 → 4 → 2 → 1"
+          },
+          {
+            "title": "Count the arrows",
+            "body": "Four halvings suffice. The base-two logarithm of sixteen is four because doubling one four times gives sixteen.",
+            "example": "log₂(16) = 4"
+          },
+          {
+            "title": "Double the input",
+            "body": "Starting with thirty-two adds only one more question. A constant amount of work per halving gives logarithmic time.",
+            "example": "32 → 16 → 8 → 4 → 2 → 1     O(log n)"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many extra halvings are needed if 32 cards become 128?",
+          "choices": [
+            "4",
+            "2",
+            "96"
+          ],
+          "correct": 1,
+          "explanation": "128 halves to 64 and then 32. The remaining steps are unchanged."
+        }
+      },
+      "question": "How many exact halvings take 64 possibilities to one? List the sizes.",
+      "answer": "Six. The sizes are 64, 32, 16, 8, 4, 2, 1."
+    },
+    "CX05": {
+      "chapter": "complexity",
+      "title": "Extra memory",
+      "level": "required",
+      "prerequisites": [
+        "CX02",
+        "SQ04"
+      ],
+      "goal": "Separate input storage from extra space used while solving a problem.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Decide what counts",
+            "body": "Auxiliary space measures extra working storage beyond the given input. Count fixed-size slots and look for the peak used at once."
+          },
+          {
+            "title": "Reuse a slot",
+            "body": "To find the largest element, keep just the current best and a position. Updating them does not allocate a history.",
+            "example": "2 slots for 10 or 10,000 items"
+          },
+          {
+            "title": "Keep a copy",
+            "body": "Saving the best after each position fills a new list with one value per input.",
+            "example": "[3, 1, 8] → [3, 3, 8]     O(n) extra space"
+          }
+        ],
+        "checkpoint": {
+          "question": "What is the extra space for three fixed counters?",
+          "choices": [
+            "O(n)",
+            "O(n²)",
+            "O(1)"
+          ],
+          "correct": 2,
+          "explanation": "The number of counters stays three as the input grows."
+        }
+      },
+      "question": "Compare summing numbers into one counter with copying the whole array before summing. What extra space does each need?",
+      "answer": "One fixed-size counter uses O(1) extra space. The copy uses O(n) extra space."
+    },
+    "CX06": {
+      "chapter": "complexity",
+      "title": "Amortized cost",
+      "level": "extended",
+      "prerequisites": [
+        "CX02",
+        "SQ06"
+      ],
+      "goal": "Spread occasional expensive resizes over a sequence of appends.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Count expensive turns",
+            "body": "Growing a full array requires copying the old entries. With doubling, the amounts copied are powers of two.",
+            "example": "Through 8 appends → 1 + 2 + 4 = 7 copies"
+          },
+          {
+            "title": "Count all work",
+            "body": "Add one write for each new item, even when no resizing happens.",
+            "example": "8 writes + 7 copies = 15 operations"
+          },
+          {
+            "title": "Spread the cost",
+            "body": "The sum of copies stays below twice the number of appends. This bounds the average cost per append over the whole sequence, called amortized cost.",
+            "example": "O(1) amortized, O(n) for a resize"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which append first needs capacity sixteen?",
+          "choices": [
+            "8th",
+            "16th",
+            "9th"
+          ],
+          "correct": 2,
+          "explanation": "The eighth item fills the array. The ninth needs more space."
+        }
+      },
+      "question": "Start empty with capacity one. How many old entries are copied by the first five appends with doubling?",
+      "answer": "Copy 1, 2 and 4 entries at appends 2, 3 and 5. Seven copies in total."
+    },
+    "CX07": {
+      "chapter": "complexity",
+      "title": "Exponential growth",
+      "level": "extended",
+      "prerequisites": [
+        "CX03",
+        "BT01"
+      ],
+      "goal": "Distinguish one new choice per item from one extra row of work.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Choose or skip",
+            "body": "With one topping a pizza has two options. Each new topping doubles every existing possibility.",
+            "example": "none, A → none, A, B, AB"
+          },
+          {
+            "title": "Count all combinations",
+            "body": "For n independent yes-or-no decisions there are n factors of two. Write this as 2ⁿ.",
+            "example": "3 decisions → 8     4 decisions → 16"
+          },
+          {
+            "title": "Compare growth",
+            "body": "At four items both n² and 2ⁿ equal sixteen. At ten items the difference is substantial.",
+            "example": "10² = 100     2¹⁰ = 1,024"
+          }
+        ],
+        "checkpoint": {
+          "question": "How does adding one more independent topping change the number of possibilities?",
+          "choices": [
+            "It adds one",
+            "It doubles",
+            "It squares"
+          ],
+          "correct": 1,
+          "explanation": "Each previous selection has two versions, with and without the new topping."
+        }
+      },
+      "question": "How many subsets of five distinct items are there, including the empty set?",
+      "answer": "32. Each of five items can independently be included or left out."
+    },
+    "SS01": {
+      "chapter": "search",
+      "title": "Linear search",
+      "level": "required",
+      "prerequisites": [
+        "CX02",
+        "FN01"
+      ],
+      "goal": "Find the first match or return a clear missing result.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Define the result",
+            "body": "Return the first matching index. Use none for a miss because zero is a valid index.",
+            "example": "values ← [7, 4, 4, 2]"
+          },
+          {
+            "title": "Scan from the left",
+            "body": "Length gives the number of elements. A range whose start exceeds its end makes zero turns.",
+            "example": "for i from 0 through length(values) − 1\n  if values[i] = target\n    return i\nreturn none"
+          },
+          {
+            "title": "Stop at a match",
+            "body": "Looking for four, skip seven and stop on the first four. A miss checks every item, giving linear worst-case time.",
+            "example": "Result → 1"
+          }
+        ],
+        "checkpoint": {
+          "question": "What does this algorithm return for target 7?",
+          "choices": [
+            "1",
+            "none",
+            "0"
+          ],
+          "correct": 2,
+          "explanation": "Seven is already in the first position, whose index is zero."
+        }
+      },
+      "question": "Search [6, 2, 6] for 2 and then 7. Give the result and comparison count each time.",
+      "answer": "Two is at index 1 after two comparisons. Seven takes all three comparisons and returns none."
+    },
+    "SS02": {
+      "chapter": "search",
+      "title": "Binary search",
+      "level": "required",
+      "prerequisites": [
+        "SS01",
+        "CX04"
+      ],
+      "goal": "Shrink an ordered interval without discarding a possible match.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Require sorted input",
+            "body": "Use an ascending array with both endpoints included. Find 11. Low starts at zero and high at six.",
+            "example": "[1, 3, 5, 7, 9, 11, 13]"
+          },
+          {
+            "title": "Inspect the middle",
+            "body": "Round (low + high) ÷ 2 down to a whole index. If the middle value is too small, discard it and everything left of it.",
+            "example": "mid = 3     value = 7     low ← 4"
+          },
+          {
+            "title": "Repeat or stop",
+            "body": "If too large, move high to mid − 1. If equal, return mid. When low exceeds high, return none. Here the second probe finds the target.",
+            "example": "mid = 5     value = 11     return 5"
+          }
+        ],
+        "checkpoint": {
+          "question": "Why can this fail on [9, 1, 4] for target 9?",
+          "choices": [
+            "The first comparison discards the part containing 9",
+            "The array is too short",
+            "Nine needs two digits"
+          ],
+          "correct": 0,
+          "explanation": "The middle is one. Going right would miss nine on the left because the data is unordered."
+        },
+        "trace": [
+          {
+            "cells": [
+              "1",
+              "3",
+              "5",
+              "7",
+              "9",
+              "11",
+              "13"
+            ],
+            "active": 3,
+            "caption": "Find 11. The middle value is 7 at index 3. Which side can you discard?"
+          },
+          {
+            "cells": [
+              "×",
+              "×",
+              "×",
+              "×",
+              "9",
+              "11",
+              "13"
+            ],
+            "active": 4,
+            "caption": "Everything through 7 is too small. Low is now 4 and high is still 6."
+          },
+          {
+            "cells": [
+              "×",
+              "×",
+              "×",
+              "×",
+              "9",
+              "11",
+              "13"
+            ],
+            "active": 5,
+            "caption": "The new midpoint is index 5. Its value is 11, so return 5."
+          }
+        ]
+      },
+      "question": "Search [2, 5, 9, 12, 16] for 12. Give the inspected indices, rounding the midpoint down.",
+      "answer": "Inspect index 2 with value 9, then index 3 with value 12. Return 3."
+    },
+    "SS03": {
+      "chapter": "search",
+      "title": "Selection sort",
+      "level": "required",
+      "prerequisites": [
+        "CX03",
+        "SQ01"
+      ],
+      "goal": "Grow a sorted prefix by selecting the smallest remaining value.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Find the smallest",
+            "body": "Split the array conceptually into a finished left portion called the prefix and an unfinished remainder. Begin with an empty prefix.",
+            "example": "[4, 2, 3, 1] → minimum 1"
+          },
+          {
+            "title": "Swap into place",
+            "body": "Exchange the minimum with the first unfinished item. Save one value temporarily so neither is lost.",
+            "example": "[1, 2, 3, 4]"
+          },
+          {
+            "title": "Finish every pass",
+            "body": "Scan the remaining three, then two, even though they happen to be sorted. The comparison count grows quadratically.",
+            "example": "3 + 2 + 1 = 6"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many comparisons find the minimum of the first four items?",
+          "choices": [
+            "3",
+            "4",
+            "6"
+          ],
+          "correct": 0,
+          "explanation": "Use the first as the initial minimum and compare the other three."
+        }
+      },
+      "question": "Apply the first selection pass to [5, 8, 1, 3]. What remains to sort?",
+      "answer": "Swap 1 with 5. The array becomes [1, 8, 5, 3]. Sort the final three slots next."
+    },
+    "SS04": {
+      "chapter": "search",
+      "title": "Insertion sort",
+      "level": "required",
+      "prerequisites": [
+        "SS03",
+        "PR05"
+      ],
+      "goal": "Insert each new value into an already sorted prefix.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Start small",
+            "body": "A single item is sorted. Save the next item in a temporary variable before moving larger items over it.",
+            "example": "[4, 2, 3]     saved 2"
+          },
+          {
+            "title": "Slide larger values",
+            "body": "Move four right, leaving a gap at the start. Fill the gap with two.",
+            "example": "[—, 4, 3] → [2, 4, 3]"
+          },
+          {
+            "title": "Extend the prefix",
+            "body": "Save three. Slide four right again. Stop at two and put three in the gap. On already sorted data no shifts are needed.",
+            "example": "[2, —, 4] → [2, 3, 4]"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many values shift when inserting 5 after [1, 2, 3]?",
+          "choices": [
+            "1",
+            "0",
+            "3"
+          ],
+          "correct": 1,
+          "explanation": "Every earlier item is already smaller."
+        },
+        "trace": [
+          {
+            "cells": [
+              "4",
+              "2",
+              "3"
+            ],
+            "active": 1,
+            "caption": "Save 2. It belongs before 4."
+          },
+          {
+            "cells": [
+              "—",
+              "4",
+              "3"
+            ],
+            "active": 0,
+            "caption": "Shift 4 right. The first slot is free."
+          },
+          {
+            "cells": [
+              "2",
+              "4",
+              "3"
+            ],
+            "active": 0,
+            "caption": "Insert 2. The first two entries are sorted."
+          },
+          {
+            "cells": [
+              "2",
+              "4",
+              "3"
+            ],
+            "active": 2,
+            "caption": "Save 3. Which values must move?"
+          },
+          {
+            "cells": [
+              "2",
+              "—",
+              "4"
+            ],
+            "active": 1,
+            "caption": "Only 4 shifts right. Stop at the smaller value 2."
+          },
+          {
+            "cells": [
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 1,
+            "caption": "Insert 3 in the gap. Every entry is now in order."
+          }
+        ]
+      },
+      "question": "Insert 3 into the sorted prefix [1, 4, 6]. Which values shift and where does 3 land?",
+      "answer": "Shift 6 and 4 one slot right. Place 3 at index 1, giving [1, 3, 4, 6]."
+    },
+    "SS05": {
+      "chapter": "search",
+      "title": "Keys and stable ordering",
+      "level": "required",
+      "prerequisites": [
+        "SS04"
+      ],
+      "goal": "Predict the order of equal keys and preserve it when needed.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Choose a key",
+            "body": "The key is the part used for comparison. Sort these tickets by priority number with smaller numbers first.",
+            "example": "A 2     B 1     C 2"
+          },
+          {
+            "title": "Keep ties in order",
+            "body": "A stable sort preserves the original order of entries with equal keys. A arrived before C.",
+            "example": "B 1     A 2     C 2"
+          },
+          {
+            "title": "Choose a comparison",
+            "body": "In insertion sort, shift only keys strictly greater than the incoming key. That leaves earlier equals in place.",
+            "example": "Shift when existing > incoming"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which output reverses a tie from the original tickets?",
+          "choices": [
+            "B, C, A",
+            "B, A, C",
+            "A, B, C"
+          ],
+          "correct": 0,
+          "explanation": "C has overtaken A even though both have priority two."
+        }
+      },
+      "question": "Sort Jo 2, Ada 1, Mia 2 by number in ascending order using a stable sort.",
+      "answer": "Ada 1, Jo 2, Mia 2. Jo stays before Mia because their keys match."
+    },
+    "SS06": {
+      "chapter": "search",
+      "title": "Two pointers",
+      "level": "extended",
+      "prerequisites": [
+        "SS01",
+        "PR05"
+      ],
+      "goal": "Search a sorted list for two distinct positions whose values add to a target.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Start at the ends",
+            "body": "A pointer here means an index. Start at the smallest and largest numbers in the sorted array and seek a sum of nine.",
+            "example": "[1, 2, 4, 7]     1 + 7 = 8"
+          },
+          {
+            "title": "Rule out an endpoint",
+            "body": "If even the largest partner is too small, discard the left number. If the sum is too large, discard the right number.",
+            "example": "Move left index to 1"
+          },
+          {
+            "title": "Stop correctly",
+            "body": "Return the pair on equality. Stop with no pair if the indices meet, so one position cannot be reused.",
+            "example": "2 + 7 = 9"
+          }
+        ],
+        "checkpoint": {
+          "question": "What happens to the right index when the sum is too high?",
+          "choices": [
+            "It increases",
+            "It becomes the left index immediately",
+            "It decreases"
+          ],
+          "correct": 2,
+          "explanation": "The largest remaining value cannot work even with the smallest partner."
+        }
+      },
+      "question": "Find a pair totaling 10 in [1, 3, 5, 7, 8] by moving inward.",
+      "answer": "1 + 8 is low. Then 3 + 8 is high. Finally 3 + 7 equals 10."
+    },
+    "SS07": {
+      "chapter": "search",
+      "title": "Finding the first match",
+      "level": "extended",
+      "prerequisites": [
+        "SS02"
+      ],
+      "goal": "Adapt binary search to locate the first value at least as large as a target.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Allow a gap at the end",
+            "body": "Lower bound finds the first qualifying index in a sorted array. Start low at zero and high at the length, excluding high from inspection.",
+            "example": "[2, 4, 4, 8]     target 4"
+          },
+          {
+            "title": "Keep equal values in play",
+            "body": "While low < high, round the midpoint down. If its value is at least the target, set high to mid. Otherwise set low to mid + 1.",
+            "example": "mid 2 → high 2\nmid 1 → high 1"
+          },
+          {
+            "title": "Return the boundary",
+            "body": "Two is too small at index zero. Low reaches high at one. Everything before it is smaller than four.",
+            "example": "mid 0 → low 1     return 1"
+          }
+        ],
+        "checkpoint": {
+          "question": "Why keep searching after seeing a four at index two?",
+          "choices": [
+            "Four must be absent",
+            "An earlier four may exist",
+            "The array is unsorted"
+          ],
+          "correct": 1,
+          "explanation": "An ordinary equality match need not be the first match."
+        }
+      },
+      "question": "Find the first index with value at least 5 in [1, 3, 3, 7]. What if the target is 8?",
+      "answer": "Index 3 holds seven. For eight, return the length 4 to indicate no qualifying item."
+    },
+    "RC01": {
+      "chapter": "recursion",
+      "title": "A smaller version of the problem",
+      "level": "required",
+      "prerequisites": [
+        "FN03"
+      ],
+      "goal": "Identify a base case and a recursive step.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Define the task",
+            "body": "Recursion means solving a problem using a smaller call to the same function. Sum all whole numbers from one to n for nonnegative n.",
+            "example": "sum(3) = 3 + sum(2)"
+          },
+          {
+            "title": "Handle the smallest input",
+            "body": "A base case returns directly. The sum of no numbers is zero.",
+            "example": "if n = 0\n  return 0"
+          },
+          {
+            "title": "Move closer",
+            "body": "For positive n, add n to the answer for n − 1. Each call reduces the remaining distance to the base case.",
+            "example": "function sum(n)\n  if n = 0\n    return 0\n  return n + sum(n − 1)"
+          }
+        ],
+        "checkpoint": {
+          "question": "What smaller call does sum(4) make directly?",
+          "choices": [
+            "sum(4)",
+            "sum(3)",
+            "sum(5)"
+          ],
+          "correct": 1,
+          "explanation": "Subtracting one from four moves closer to zero."
+        }
+      },
+      "question": "Describe a recursive countdown from a nonnegative integer n that stops after printing zero.",
+      "answer": "Print n. If n is zero, return. Otherwise call countdown(n − 1). The argument decreases toward zero."
+    },
+    "RC02": {
+      "chapter": "recursion",
+      "title": "The call stack",
+      "level": "required",
+      "prerequisites": [
+        "RC01",
+        "CO01"
+      ],
+      "goal": "Record which calls are waiting and what each remembers.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Keep a frame per call",
+            "body": "A frame records a call’s local values and where to continue when a nested call returns. Draw the newest frame on the right.",
+            "example": "[sum(2)]"
+          },
+          {
+            "title": "Pause the caller",
+            "body": "The first call needs the value of sum(1). Keep its frame while the new call runs.",
+            "example": "[sum(2), sum(1)]"
+          },
+          {
+            "title": "Reach the base",
+            "body": "The newest call now knows its answer. Older frames are still waiting for results.",
+            "example": "[sum(2), sum(1), sum(0)]"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which frame finishes first here?",
+          "choices": [
+            "sum(0)",
+            "sum(2)",
+            "sum(1)"
+          ],
+          "correct": 0,
+          "explanation": "The base case needs no further call, so it can return immediately."
+        },
+        "trace": [
+          {
+            "cells": [
+              "sum(2)"
+            ],
+            "active": 0,
+            "caption": "Start with n = 2. Pause the addition until sum(1) returns."
+          },
+          {
+            "cells": [
+              "sum(2)",
+              "sum(1)"
+            ],
+            "active": 1,
+            "caption": "The new frame holds n = 1. It needs sum(0)."
+          },
+          {
+            "cells": [
+              "sum(2)",
+              "sum(1)",
+              "sum(0)"
+            ],
+            "active": 2,
+            "caption": "The newest call reaches the base case and returns zero."
+          },
+          {
+            "cells": [
+              "sum(2)",
+              "sum(1)"
+            ],
+            "active": 1,
+            "caption": "Add 1 to the returned zero. Pass 1 back to the first call."
+          },
+          {
+            "cells": [
+              "sum(2)"
+            ],
+            "active": 0,
+            "caption": "Add 2 to 1. The first call returns 3 and the stack empties."
+          }
+        ]
+      },
+      "question": "While sum(3) is inside sum(0), how many sum calls are on the stack including the active one?",
+      "answer": "Four calls, with local n values 3, 2, 1 and 0."
+    },
+    "RC03": {
+      "chapter": "recursion",
+      "title": "Returning through the stack",
+      "level": "required",
+      "prerequisites": [
+        "RC02",
+        "CX05"
+      ],
+      "goal": "Reconstruct a result from waiting calls and count peak frames.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Return the base result",
+            "body": "Unwinding means finishing paused calls in reverse order. Begin at zero and remove its finished frame.",
+            "example": "sum(0) → 0"
+          },
+          {
+            "title": "Resume each addition",
+            "body": "Use the local n from the waiting call and the value just returned.",
+            "example": "sum(1) → 1 + 0 = 1\nsum(2) → 2 + 1 = 3"
+          },
+          {
+            "title": "Count simultaneous frames",
+            "body": "Our model retains one frame for each unfinished call. sum(n) reaches n + 1 frames, so the extra space grows linearly.",
+            "example": "sum(2) peaks at 3 frames"
+          }
+        ],
+        "checkpoint": {
+          "question": "What does the waiting sum(3) add to the result of sum(2)?",
+          "choices": [
+            "2",
+            "3",
+            "0"
+          ],
+          "correct": 1,
+          "explanation": "The waiting frame kept its own n of three."
+        }
+      },
+      "question": "A function returns 1 at zero and otherwise returns n × f(n − 1). Trace f(3).",
+      "answer": "f(0) gives 1. Then f(1) gives 1, f(2) gives 2 and f(3) gives 6."
+    },
+    "RC04": {
+      "chapter": "recursion",
+      "title": "Merging sorted runs",
+      "level": "required",
+      "prerequisites": [
+        "SS05",
+        "SQ02"
+      ],
+      "goal": "Combine two sorted sequences in a single forward pass.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Watch the fronts",
+            "body": "A run is a sorted sequence. Its smallest remaining item is at its front. Compare the two fronts and take the smaller, preferring the left on ties.",
+            "example": "[1, 4] and [2, 3] → take 1"
+          },
+          {
+            "title": "Advance one side",
+            "body": "Move only the position that supplied the item. Four now waits while two and three go first.",
+            "example": "output → [1, 2, 3]"
+          },
+          {
+            "title": "Copy the remainder",
+            "body": "When one side empties, the rest of the other run already has the correct order. Each item is written once.",
+            "example": "[1, 2, 3, 4]"
+          }
+        ],
+        "checkpoint": {
+          "question": "When both fronts are 5, which goes first to keep left-before-right ties?",
+          "choices": [
+            "Right 5",
+            "Left 5",
+            "Discard both"
+          ],
+          "correct": 1,
+          "explanation": "Picking the left item first preserves the original relative order."
+        }
+      },
+      "question": "Merge [2, 5] with [1, 3, 6]. Give the order of the outputs.",
+      "answer": "Take 1, 2, 3, 5 and finally the remaining 6."
+    },
+    "RC05": {
+      "chapter": "recursion",
+      "title": "Merge sort",
+      "level": "required",
+      "prerequisites": [
+        "RC03",
+        "RC04",
+        "CX04"
+      ],
+      "goal": "Split an array recursively, merge sorted halves and estimate the work.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Divide",
+            "body": "Split near the middle. A sequence with zero or one item is already sorted, so return it unchanged.",
+            "example": "[4, 1, 3, 2] → [4, 1] [3, 2]\n→ [4] [1] [3] [2]"
+          },
+          {
+            "title": "Solve and combine",
+            "body": "Sort each half with the same rule. Merge the returned halves into one result.",
+            "example": "[1, 4] [2, 3] → [1, 2, 3, 4]",
+            "figure": {
+              "file": "cs-merge",
+              "alt": "Split 4, 1, 3, 2 into singles. Merge into 1, 4 and 2, 3, then into 1, 2, 3, 4."
+            }
+          },
+          {
+            "title": "Estimate the work",
+            "body": "Each merging level processes n items in total. Halving gives about log₂ n levels. Multiplying gives O(n log n) time. A reusable merge buffer uses O(n) slots.",
+            "example": "8 items × 3 merge levels = 24 item writes into the merges"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many merging levels combine eight single items?",
+          "choices": [
+            "3",
+            "4",
+            "8"
+          ],
+          "correct": 0,
+          "explanation": "Eight runs become four, then two, then one."
+        },
+        "trace": [
+          {
+            "cells": [
+              "4 1 3 2"
+            ],
+            "active": 0,
+            "caption": "Begin with four values. Divide them into halves."
+          },
+          {
+            "cells": [
+              "4 1",
+              "3 2"
+            ],
+            "active": 0,
+            "caption": "Both halves still need sorting. Split each in two."
+          },
+          {
+            "cells": [
+              "4",
+              "1",
+              "3",
+              "2"
+            ],
+            "active": 0,
+            "caption": "Single items are sorted. Compare each pair."
+          },
+          {
+            "cells": [
+              "1 4",
+              "2 3"
+            ],
+            "active": 1,
+            "caption": "The two sorted halves are ready. Take the smaller front each time."
+          },
+          {
+            "cells": [
+              "1 2 3 4"
+            ],
+            "active": 0,
+            "caption": "The merged result contains all four items in order."
+          }
+        ]
+      },
+      "question": "Sort [6, 1, 4, 2] by showing the two sorted halves and the final merge.",
+      "answer": "[1, 6] and [2, 4] merge to [1, 2, 4, 6]."
+    },
+    "RC06": {
+      "chapter": "recursion",
+      "title": "Quicksort partitions",
+      "level": "extended",
+      "prerequisites": [
+        "RC01",
+        "CX03"
+      ],
+      "goal": "Partition around a pivot and recognize an uneven split.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Pick a pivot",
+            "body": "A pivot is a comparison value chosen from the input. Group items into smaller, equal and larger portions.",
+            "example": "[4, 1, 3, 2] with pivot 3 → [1, 2] [3] [4]"
+          },
+          {
+            "title": "Sort the two sides",
+            "body": "Recursively sort the smaller and larger portions, stopping at size one or zero. Join them around the equal group.",
+            "example": "[1, 2] + [3] + [4] → [1, 2, 3, 4]"
+          },
+          {
+            "title": "Watch for imbalance",
+            "body": "Always choosing the smallest distinct item leaves one side almost unchanged. Repeated scans of sizes n, n − 1 and so on give quadratic work.",
+            "example": "4 → 3 → 2 → 1"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which pivot leaves equal-size sides for [1, 2, 3, 4, 5]?",
+          "choices": [
+            "1",
+            "5",
+            "3"
+          ],
+          "correct": 2,
+          "explanation": "Two values lie below three and two above it."
+        }
+      },
+      "question": "Partition [3, 1, 3, 5, 2] around 3, keeping equal values together.",
+      "answer": "Smaller [1, 2], equal [3, 3], larger [5]. Recurse only on smaller and larger."
+    },
+    "RC07": {
+      "chapter": "recursion",
+      "title": "Counting recursive work",
+      "level": "extended",
+      "prerequisites": [
+        "RC05"
+      ],
+      "goal": "Read a recurrence by expanding a small recursion tree.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Name the cost",
+            "body": "A recurrence describes a cost using smaller costs. Count one write per merged item and no writes for a singleton.",
+            "example": "T(1) = 0"
+          },
+          {
+            "title": "Account for both halves",
+            "body": "For an even split the two subproblems cost the same. Add the cost of merging all n items.",
+            "example": "T(n) = 2 × T(n ÷ 2) + n"
+          },
+          {
+            "title": "Work upwards",
+            "body": "Compute the smaller answers before substituting them in the next level.",
+            "example": "T(2) = 2 × 0 + 2 = 2\nT(4) = 2 × 2 + 4 = 8"
+          }
+        ],
+        "checkpoint": {
+          "question": "What does the final + n count here?",
+          "choices": [
+            "Recursive calls only",
+            "Writing the merged items",
+            "Unused space"
+          ],
+          "correct": 1,
+          "explanation": "Every element is written into the combined result once at this level."
+        }
+      },
+      "question": "If T(1) = 0 and T(n) = 2T(n ÷ 2) + n for powers of two, find T(8).",
+      "answer": "T(2) = 2, T(4) = 8, T(8) = 24."
+    },
+    "TR01": {
+      "chapter": "trees",
+      "title": "Roots, children and leaves",
+      "level": "required",
+      "prerequisites": [
+        "SQ05"
+      ],
+      "goal": "Describe a tree and measure depth in edges.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Choose a root",
+            "body": "A rooted tree has one starting node. Every other node has one parent and a unique path from the root. The links are called edges.",
+            "example": "8 has children 3 and 10",
+            "figure": {
+              "file": "cs-tree",
+              "alt": "Eight has left child three and right child ten. Three has left child one and right child six."
+            }
+          },
+          {
+            "title": "Add a level",
+            "body": "A binary tree has at most two children per node, distinguished as left and right. A leaf has no children.",
+            "example": "3 has left child 1 and right child 6"
+          },
+          {
+            "title": "Measure depth",
+            "body": "Count edges from the root. The greatest depth is the tree’s height in our convention.",
+            "example": "8 → 3 → 6     depth 2"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which node is the parent of 6?",
+          "choices": [
+            "8",
+            "3",
+            "10"
+          ],
+          "correct": 1,
+          "explanation": "The single edge directly above six leads to three."
+        }
+      },
+      "question": "A root R has children A and B. A has child C. Which nodes are leaves and what is C’s depth?",
+      "answer": "B and C have no children. C is two edges below R, so its depth is two."
+    },
+    "TR02": {
+      "chapter": "trees",
+      "title": "Visiting a tree",
+      "level": "required",
+      "prerequisites": [
+        "TR01",
+        "RC02"
+      ],
+      "goal": "Trace preorder and inorder traversal of a binary tree.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Define a visit",
+            "body": "A traversal processes every node. For a missing node return immediately. Use the tree rooted at eight.",
+            "example": "8 → (3, 10)     3 → (1, 6)",
+            "figure": {
+              "file": "cs-tree",
+              "alt": "Eight has left child three and right child ten. Three has left child one and right child six."
+            }
+          },
+          {
+            "title": "Visit before the children",
+            "body": "Preorder records the parent first, then recursively visits the left subtree followed by the right subtree.",
+            "example": "8, 3, 1, 6, 10"
+          },
+          {
+            "title": "Visit between the children",
+            "body": "Inorder visits the left subtree first, then the parent and finally the right subtree.",
+            "example": "1, 3, 6, 8, 10"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which node is last in this tree’s preorder?",
+          "choices": [
+            "8",
+            "6",
+            "10"
+          ],
+          "correct": 2,
+          "explanation": "The right subtree of eight is visited after the entire left subtree."
+        }
+      },
+      "question": "A has left child B and right child C, both leaves. Give preorder and inorder.",
+      "answer": "Preorder visits A, B, C. Inorder visits B, A, C."
+    },
+    "TR03": {
+      "chapter": "trees",
+      "title": "Binary search trees",
+      "level": "required",
+      "prerequisites": [
+        "TR01",
+        "PR05"
+      ],
+      "goal": "Use a rule about entire subtrees to discard a branch.",
+      "guide": {
+        "steps": [
+          {
+            "title": "State the ordering rule",
+            "body": "For distinct keys every key in a node’s left subtree must be smaller, and every key in its right subtree must be larger.",
+            "example": "Root 8     left keys 1, 3, 6     right key 10",
+            "figure": {
+              "file": "cs-tree",
+              "alt": "Eight has left child three and right child ten. Three has left child one and right child six."
+            }
+          },
+          {
+            "title": "Search for six",
+            "body": "Compare at the root. Six is smaller than eight, so follow the left link.",
+            "example": "8 → 3"
+          },
+          {
+            "title": "Choose again",
+            "body": "Six exceeds three. Take the right link and stop when the key matches.",
+            "example": "3 → 6     found"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which value cannot appear anywhere under the left child of 8?",
+          "choices": [
+            "2",
+            "7",
+            "9"
+          ],
+          "correct": 2,
+          "explanation": "The whole left subtree must stay below eight."
+        }
+      },
+      "question": "In the tree with root 8, left child 3, right child 10 and 3’s children 1 and 6, trace a search for 5.",
+      "answer": "Five is smaller than 8, larger than 3 and smaller than 6. The empty left position of 6 confirms a miss."
+    },
+    "TR04": {
+      "chapter": "trees",
+      "title": "Inserting a search key",
+      "level": "required",
+      "prerequisites": [
+        "TR03",
+        "CX04"
+      ],
+      "goal": "Insert at a missing link and relate search time to height.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Follow a search",
+            "body": "Insert five into the tree rooted at eight. Ignore duplicate keys. Follow the ordering rule until the next link is empty.",
+            "example": "8 → 3 → 6 → empty left",
+            "figure": {
+              "file": "cs-tree",
+              "alt": "Eight has left child three and right child ten. Three has left child one and right child six."
+            }
+          },
+          {
+            "title": "Attach a leaf",
+            "body": "Five must be smaller than six, larger than three and smaller than eight. Placing it to the left of six satisfies every comparison.",
+            "example": "6.left ← new node 5"
+          },
+          {
+            "title": "Check the height",
+            "body": "A search follows one branch. Near-even splits give logarithmic height. Sorted insertions into an ordinary empty tree can make a chain with linear height.",
+            "example": "1 → 2 → 3 → 4"
+          }
+        ],
+        "checkpoint": {
+          "question": "Inserting 1, 2, 3 into an empty ordinary search tree gives which root?",
+          "choices": [
+            "2",
+            "1",
+            "3"
+          ],
+          "correct": 1,
+          "explanation": "The first key becomes the root. Later insertions only attach leaves."
+        }
+      },
+      "question": "Insert 9 into a tree with root 8 and right child 10. Where does it attach?",
+      "answer": "Go right from 8, then left from 10. Attach 9 there if that position is empty."
+    },
+    "TR05": {
+      "chapter": "trees",
+      "title": "Heaps and priority queues",
+      "level": "required",
+      "prerequisites": [
+        "TR01",
+        "CO02",
+        "SQ01"
+      ],
+      "goal": "Use a min-heap to serve the smallest priority first.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Define the service rule",
+            "body": "A priority queue serves the smallest priority number first here, even if it arrived later. A min-heap keeps each parent at most as large as either child.",
+            "example": "Root 2     children 5 and 4"
+          },
+          {
+            "title": "Maintain the shape",
+            "body": "Fill levels from top to bottom, left to right. Store nodes in that order in an array. Append three at the next position under five.",
+            "example": "[2, 5, 4, 3]"
+          },
+          {
+            "title": "Repair the ordering",
+            "body": "Swap the new value upward while it is smaller than its parent. Stop at the root or a parent no larger than it.",
+            "example": "[2, 3, 4, 5]"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which item is served first by this heap?",
+          "choices": [
+            "2",
+            "5",
+            "3"
+          ],
+          "correct": 0,
+          "explanation": "The root is no larger than any descendant."
+        },
+        "trace": [
+          {
+            "cells": [
+              "2",
+              "5",
+              "4"
+            ],
+            "active": 0,
+            "caption": "Read the root first, then the two children."
+          },
+          {
+            "cells": [
+              "2",
+              "5",
+              "4",
+              "3"
+            ],
+            "active": 3,
+            "caption": "Append 3 in the next free position under 5."
+          },
+          {
+            "cells": [
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "active": 1,
+            "caption": "Swap 3 and 5. The parent of 3 is now 2, so stop."
+          }
+        ]
+      },
+      "question": "Insert priority 1 into the min-heap [2, 5, 4] in level order. Show the final array.",
+      "answer": "Append 1 under 5. Swap with 5 and then 2. The array becomes [1, 2, 4, 5]."
+    },
+    "TR06": {
+      "chapter": "trees",
+      "title": "Restoring balance",
+      "level": "extended",
+      "prerequisites": [
+        "TR04"
+      ],
+      "goal": "Rotate a short chain while preserving the search order.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Spot the chain",
+            "body": "A rotation changes local links while keeping the search order. Begin with a three-node right chain.",
+            "example": "2 → 4 → 6"
+          },
+          {
+            "title": "Promote the middle",
+            "body": "Rotate left at two. Four becomes root and two becomes its left child. Six stays on the right.",
+            "example": "4 → (2, 6)"
+          },
+          {
+            "title": "Check the result",
+            "body": "Inorder is still 2, 4, 6. The greatest depth has dropped from two to one. Balancing methods use such moves to limit height."
+          }
+        ],
+        "checkpoint": {
+          "question": "Which property must survive a search-tree rotation?",
+          "choices": [
+            "The original root",
+            "Every original depth",
+            "Sorted inorder sequence"
+          ],
+          "correct": 2,
+          "explanation": "Keys keep their order even though parent links change."
+        }
+      },
+      "question": "A left chain has root 9, child 6 and grandchild 3. Rotate right once. What is the result?",
+      "answer": "Six becomes root with left child 3 and right child 9. Its height is one."
+    },
+    "TR07": {
+      "chapter": "trees",
+      "title": "Prefix trees",
+      "level": "extended",
+      "prerequisites": [
+        "TR01",
+        "SQ03"
+      ],
+      "goal": "Share letter paths between words while marking word endings.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Share the start",
+            "body": "A trie is a tree with labeled steps. Follow one letter at a time from an empty root.",
+            "example": "cat and car share c → a"
+          },
+          {
+            "title": "Branch at a difference",
+            "body": "From the shared a node, one branch uses t and the other r. Mark both endpoints as complete words.",
+            "example": "c → a → t     c → a → r"
+          },
+          {
+            "title": "Check for an ending",
+            "body": "Finding a path proves a prefix exists. Only an end marker confirms a stored word.",
+            "example": "“ca” is a prefix, with no end marker"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many new letter edges store “can” in this trie?",
+          "choices": [
+            "2",
+            "3",
+            "1"
+          ],
+          "correct": 2,
+          "explanation": "The path for c and a already exists. Add only the n edge."
+        }
+      },
+      "question": "Store “an” and “ant”. Which nodes need end markers?",
+      "answer": "Mark the node reached after n and the one reached after t. Both the prefix and the longer word are complete words."
+    },
+    "GR01": {
+      "chapter": "graphs",
+      "title": "Nodes, edges and neighbors",
+      "level": "required",
+      "prerequisites": [
+        "CO04",
+        "CT05"
+      ],
+      "goal": "Translate a small network into an adjacency list.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Model the connections",
+            "body": "A graph consists of nodes and edges between them. A directed edge has an arrow. An undirected edge can be followed either way.",
+            "example": "A → B     A → C     B → D     C → D",
+            "figure": {
+              "file": "cs-graph",
+              "alt": "A points to B and C. Both B and C point to D. D has no outgoing edges."
+            }
+          },
+          {
+            "title": "List outgoing neighbors",
+            "body": "An adjacency list maps each node to the nodes reachable in one step. Include nodes without outgoing links.",
+            "example": "A → [B, C]\nB → [D]\nC → [D]\nD → []"
+          },
+          {
+            "title": "Follow a path",
+            "body": "A path follows consecutive edges in the allowed direction. Count its length here by the number of edges.",
+            "example": "A → C → D     length 2"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which node can be reached from A in one step?",
+          "choices": [
+            "C",
+            "D",
+            "None"
+          ],
+          "correct": 0,
+          "explanation": "A has outgoing edges to B and C. D needs two steps."
+        }
+      },
+      "question": "Write the outgoing neighbors for A → B, B → C and A → C. Can C reach A?",
+      "answer": "A has B and C, B has C, and C has no outgoing neighbors. There is no path back from C to A."
+    },
+    "GR02": {
+      "chapter": "graphs",
+      "title": "Breadth-first search",
+      "level": "required",
+      "prerequisites": [
+        "GR01",
+        "CO02",
+        "CO03",
+        "PR05"
+      ],
+      "goal": "Use a queue to explore one distance at a time.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Begin at the source",
+            "body": "Breadth-first search, or BFS, visits nearby nodes before distant ones. Mark A seen and enqueue it.",
+            "example": "queue [A]     distance 0",
+            "figure": {
+              "file": "cs-graph",
+              "alt": "A points to B and C. Both B and C point to D. D has no outgoing edges."
+            }
+          },
+          {
+            "title": "Expand the front",
+            "body": "Remove A. Add its unseen neighbors in alphabetical order, marking each immediately. Each is one edge farther than A.",
+            "example": "queue [B, C]     distance 1 for B and C"
+          },
+          {
+            "title": "Keep the layers in order",
+            "body": "Remove B and enqueue D. Remove C and skip the already seen D. Finally remove D. When all edges count equally, first discovery gives the shortest edge count.",
+            "example": "visit A, B, C, D     distance to D = 2"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which queue follows removal of B and addition of D?",
+          "choices": [
+            "[D, C]",
+            "[D]",
+            "[C, D]"
+          ],
+          "correct": 2,
+          "explanation": "C was waiting before D arrived."
+        },
+        "trace": [
+          {
+            "cells": [
+              "A"
+            ],
+            "active": 0,
+            "caption": "The queue starts with A. Its distance is zero."
+          },
+          {
+            "cells": [
+              "B",
+              "C"
+            ],
+            "active": 0,
+            "caption": "Remove A. Its neighbors B and C enter the queue at distance one."
+          },
+          {
+            "cells": [
+              "C",
+              "D"
+            ],
+            "active": 1,
+            "caption": "Remove B. Enqueue its neighbor D at distance two, behind C."
+          },
+          {
+            "cells": [
+              "D"
+            ],
+            "active": 0,
+            "caption": "Remove C. Skip D because it was marked when it entered the queue."
+          },
+          {
+            "cells": [
+              "Empty"
+            ],
+            "active": 0,
+            "caption": "Remove D. The queue is empty after A, B, C, D."
+          }
+        ]
+      },
+      "question": "For A → B, A → C, B → D and C → D, how many times should D enter the queue? Why?",
+      "answer": "Once. Mark it seen when B first adds it. C then skips it, avoiding duplicate work."
+    },
+    "GR03": {
+      "chapter": "graphs",
+      "title": "Depth-first search",
+      "level": "required",
+      "prerequisites": [
+        "GR01",
+        "RC02",
+        "CO03"
+      ],
+      "goal": "Explore one branch fully before returning to the next neighbor.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Mark on entry",
+            "body": "Depth-first search, or DFS, follows one available branch as far as possible. Return immediately for an already seen node.",
+            "example": "visit(v)\n  if v is in seen\n    return\n  add v to seen"
+          },
+          {
+            "title": "Go deeper",
+            "body": "Record the node, then call visit on each outgoing neighbor in order. Follow A’s first neighbor B to D.",
+            "example": "A → B → D"
+          },
+          {
+            "title": "Return and resume",
+            "body": "D has no outgoing edges in this example. Finish B, return to A and take C. C’s neighbor D has already been seen.",
+            "example": "Discovery order A, B, D, C"
+          }
+        ],
+        "checkpoint": {
+          "question": "What happens without a seen check on A → B → A?",
+          "choices": [
+            "B becomes the root",
+            "Calls can repeat forever",
+            "The cycle automatically disappears"
+          ],
+          "correct": 1,
+          "explanation": "Each call would start another before any could finish."
+        }
+      },
+      "question": "Start at A with neighbors B then C. B leads to D and D leads to A. What is the depth-first discovery order?",
+      "answer": "A, B, D, C. Skip the return edge to A because A is already marked, then resume at A’s next neighbor."
+    },
+    "GR04": {
+      "chapter": "graphs",
+      "title": "Cycles and prerequisites",
+      "level": "required",
+      "prerequisites": [
+        "GR01",
+        "CO03"
+      ],
+      "goal": "Distinguish a circular dependency from a shared prerequisite.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Give arrows a meaning",
+            "body": "Draw each arrow from a prerequisite to a task that needs it. A directed cycle is a chain of arrows that leads back to its start.",
+            "example": "Read → Practice → Quiz"
+          },
+          {
+            "title": "Add a conflicting rule",
+            "body": "If the quiz must also happen before reading, each task now waits for another in the same chain.",
+            "example": "Read → Practice → Quiz → Read"
+          },
+          {
+            "title": "Separate sharing from cycles",
+            "body": "Two tasks can both depend on reading. That creates two outgoing arrows and no path back by itself.",
+            "example": "Read → Notes     Read → Practice"
+          }
+        ],
+        "checkpoint": {
+          "question": "What breaks the three-task cycle while preserving the original two rules?",
+          "choices": [
+            "Rename Read",
+            "Add another task after Quiz",
+            "Remove Quiz → Read"
+          ],
+          "correct": 2,
+          "explanation": "Removing the backward requirement makes Read available again."
+        }
+      },
+      "question": "A must come before B and C. B and C must both precede D. Is there a cycle? Give a valid order.",
+      "answer": "There is no route back to an earlier node. A, B, C, D works, as does A, C, B, D."
+    },
+    "GR05": {
+      "chapter": "graphs",
+      "title": "Topological ordering",
+      "level": "required",
+      "prerequisites": [
+        "GR04",
+        "GR02"
+      ],
+      "goal": "Build a valid order by counting unfinished prerequisites.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Count incoming edges",
+            "body": "A topological order places every prerequisite before the task that needs it. Each node’s incoming count is its indegree. Queue those with zero.",
+            "example": "A → B, A → C, B → D, C → D\ncounts A 0, B 1, C 1, D 2",
+            "figure": {
+              "file": "cs-graph",
+              "alt": "A points to B and C. Both B and C point to D. D has no outgoing edges."
+            }
+          },
+          {
+            "title": "Release eligible tasks",
+            "body": "Remove a ready node, append it to the order and subtract one from each outgoing neighbor’s count. Queue a neighbor exactly when its count reaches zero.",
+            "example": "After A → ready [B, C]\nAfter B → D still needs C"
+          },
+          {
+            "title": "Check for a complete order",
+            "body": "After C, D reaches zero. If the queue empties with nodes unprocessed, the remaining graph contains a directed cycle.",
+            "example": "Order A, B, C, D"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many prerequisites remain for D immediately after processing A alone?",
+          "choices": [
+            "2",
+            "1",
+            "0"
+          ],
+          "correct": 0,
+          "explanation": "A has no direct edge to D. Both B and C remain unfinished."
+        }
+      },
+      "question": "For A → C, B → C and C → D, list the first available tasks and one valid order.",
+      "answer": "A and B have no incoming edges. One valid order is B, A, C, D."
+    },
+    "GR06": {
+      "chapter": "graphs",
+      "title": "Weighted shortest paths",
+      "level": "extended",
+      "prerequisites": [
+        "GR02",
+        "TR05"
+      ],
+      "goal": "Trace Dijkstra’s algorithm with nonnegative edge costs.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Include travel costs",
+            "body": "A weight is a cost on an edge. Fewer hops can cost more. Start with zero at A and unknown costs treated as infinity elsewhere.",
+            "example": "A → B costs 8     A → C costs 3     C → B costs 2"
+          },
+          {
+            "title": "Take the smallest estimate",
+            "body": "Dijkstra’s algorithm repeatedly settles the unsettled node with least known cost, using a priority queue. After A, the estimates favor C.",
+            "example": "C at 3     B at 8"
+          },
+          {
+            "title": "Improve a neighbor",
+            "body": "Try the path through C. Replace B’s estimate because five is cheaper. Nonnegative costs mean a later extension cannot undo a settled minimum.",
+            "example": "3 + 2 = 5 < 8"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which node is settled directly after A in this example?",
+          "choices": [
+            "B",
+            "Both at once",
+            "C"
+          ],
+          "correct": 2,
+          "explanation": "Three is the smallest unsettled estimate."
+        }
+      },
+      "question": "A → B costs 7, A → C costs 2 and C → B costs 3. Find the cheapest cost to B.",
+      "answer": "The direct estimate 7 improves to 2 + 3 = 5 through C. Settle B at cost 5."
+    },
+    "GR07": {
+      "chapter": "graphs",
+      "title": "Disjoint sets",
+      "level": "extended",
+      "prerequisites": [
+        "GR01",
+        "TR01"
+      ],
+      "goal": "Track connected groups as undirected edges arrive.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Start with singletons",
+            "body": "A disjoint-set structure keeps nonoverlapping groups. Each group has a representative found by following parent links to a root.",
+            "example": "{A} {B} {C}"
+          },
+          {
+            "title": "Join two groups",
+            "body": "Union connects different roots by making one a child of the other. Join A and B, choosing A as representative.",
+            "example": "B → A     C alone"
+          },
+          {
+            "title": "Compare representatives",
+            "body": "Find each endpoint’s root. If the roots match, the endpoints already have an undirected path.",
+            "example": "find(A) = find(B)     find(C) differs"
+          }
+        ],
+        "checkpoint": {
+          "question": "What happens to the group count after joining A with B again?",
+          "choices": [
+            "It stays the same",
+            "It increases",
+            "It decreases"
+          ],
+          "correct": 0,
+          "explanation": "They already belong to one group."
+        }
+      },
+      "question": "Start with A, B, C and D separate. Join A with B, then B with C. Which nodes share a group with A?",
+      "answer": "A, B and C now share a representative. D remains separate."
+    },
+    "AD01": {
+      "chapter": "design",
+      "title": "Greedy choices",
+      "level": "required",
+      "prerequisites": [
+        "PR05",
+        "SQ01"
+      ],
+      "goal": "Find a counterexample to a tempting local rule.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Choose an immediate gain",
+            "body": "A greedy algorithm takes the locally best move without reconsidering it. Try making six with unlimited coins of one, three and four.",
+            "example": "Take 4     remainder 2"
+          },
+          {
+            "title": "Follow the rule",
+            "body": "Only ones now fit. The choice gives a valid answer using three coins.",
+            "example": "4 + 1 + 1 = 6"
+          },
+          {
+            "title": "Challenge the claim",
+            "body": "Two threes also make six. One counterexample disproves the claim that largest-first always minimizes the coin count.",
+            "example": "3 + 3 = 6"
+          }
+        ],
+        "checkpoint": {
+          "question": "What does this example prove?",
+          "choices": [
+            "Greedy methods never work",
+            "Largest-first can miss the minimum",
+            "Six cannot be made"
+          ],
+          "correct": 1,
+          "explanation": "A valid two-coin answer beats the greedy three-coin answer."
+        }
+      },
+      "question": "With coins 1, 4 and 5, give change for 8 using largest-first. Can you use fewer coins?",
+      "answer": "Greedy gives 5 + 1 + 1 + 1. Two fours use only two coins."
+    },
+    "AD02": {
+      "chapter": "design",
+      "title": "Exhaustive search",
+      "level": "required",
+      "prerequisites": [
+        "RC01",
+        "SQ02"
+      ],
+      "goal": "Generate every subset and keep the best feasible choice.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Branch on each item",
+            "body": "An exhaustive search tries all possibilities. For each task create two branches, take it or skip it. Stop after the last decision.",
+            "example": "A and B → {}, {A}, {B}, {A, B}"
+          },
+          {
+            "title": "Check the constraint",
+            "body": "A takes 20 minutes for 3 points. B takes 30 for 4 points. The budget is 35 minutes.",
+            "example": "Together they need 50 minutes"
+          },
+          {
+            "title": "Keep the best feasible result",
+            "body": "Compare only the choices that fit. Each extra task doubles the number of subsets to check.",
+            "example": "{} → 0     {A} → 3     {B} → 4"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many subsets exist for three distinct tasks?",
+          "choices": [
+            "6",
+            "8",
+            "3"
+          ],
+          "correct": 1,
+          "explanation": "Start with the empty choice and double for each task."
+        }
+      },
+      "question": "A one-hour slot fits either a 40-minute task worth 5 points or two 30-minute tasks worth 3 each. Which choice maximizes points?",
+      "answer": "The two shorter tasks total 60 minutes and 6 points. Adding either to the long task exceeds the limit."
+    },
+    "AD03": {
+      "chapter": "design",
+      "title": "Backtracking",
+      "level": "required",
+      "prerequisites": [
+        "AD02",
+        "RC02"
+      ],
+      "goal": "Abandon an impossible partial solution and restore the previous choice.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Build one candidate",
+            "body": "Backtracking explores choices one at a time. Pack items weighing 3, 4 and 2 under a limit of 5.",
+            "example": "Choose 3, then try 4"
+          },
+          {
+            "title": "Prune an impossible branch",
+            "body": "Pruning skips all extensions of a partial choice known to fail. Seven already exceeds five and every remaining weight is positive.",
+            "example": "3 + 4 = 7 → return"
+          },
+          {
+            "title": "Undo and try another",
+            "body": "Remove the last choice before exploring the other branch. Continue searching if all valid packs are required.",
+            "example": "[3, 4] → [3] → [3, 2]"
+          }
+        ],
+        "checkpoint": {
+          "question": "Why undo the four before trying two?",
+          "choices": [
+            "To increase the limit",
+            "To restore the earlier partial solution",
+            "To sort the choices"
+          ],
+          "correct": 1,
+          "explanation": "Otherwise the discarded four would still affect the next branch."
+        }
+      },
+      "question": "A branch already takes 45 minutes against a budget of 40. Remaining tasks take positive time. Should you extend this branch?",
+      "answer": "No. More tasks can only add time. Return and explore the alternative without the last choice."
+    },
+    "AD04": {
+      "chapter": "design",
+      "title": "Memoization",
+      "level": "required",
+      "prerequisites": [
+        "RC03",
+        "CO04"
+      ],
+      "goal": "Store the answer for each distinct subproblem and reuse it.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Identify repeated work",
+            "body": "Count ways to climb n stairs taking one or two at a time. The last move comes from n − 1 or n − 2. There is one empty climb and one way to climb a single stair.",
+            "example": "ways(0) = 1     ways(1) = 1"
+          },
+          {
+            "title": "Draw a repeated call",
+            "body": "Computing ways(4) needs ways(3) and ways(2). But ways(3) also needs ways(2).",
+            "example": "ways(2) = 1 + 1 = 2"
+          },
+          {
+            "title": "Remember the result",
+            "body": "Memoization saves the answer in a map the first time a subproblem is solved. Look there before recursing. The key must include every input affecting the answer.",
+            "example": "ways(3) = 2 + 1 = 3\nways(4) = 3 + 2 = 5"
+          }
+        ],
+        "checkpoint": {
+          "question": "What should a second request for ways(2) return from the cache?",
+          "choices": [
+            "3",
+            "4",
+            "2"
+          ],
+          "correct": 2,
+          "explanation": "Its two climbs are two single steps or one double step."
+        }
+      },
+      "question": "A deterministic function caches answers by n. It receives 4, 2, 4, 3, 2 with an empty cache. How many calls need fresh computation if each miss computes only its own key?",
+      "answer": "Three. Only the first visits to 4, 2 and 3 miss."
+    },
+    "AD05": {
+      "chapter": "design",
+      "title": "Dynamic programming tables",
+      "level": "required",
+      "prerequisites": [
+        "AD04",
+        "SQ01",
+        "CX02"
+      ],
+      "goal": "Build solutions from smaller entries in dependency order.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Start with known answers",
+            "body": "Dynamic programming stores solutions to overlapping subproblems. A bottom-up approach fills the smallest cases first.",
+            "example": "stairs  0  1  2  3  4  5\nways    1  1  —  —  —  —"
+          },
+          {
+            "title": "Use only finished cells",
+            "body": "For each higher stair, add the counts for the two possible previous stairs. The two groups have different final moves, so no path is counted twice.",
+            "example": "for i from 2 through 5\n  ways[i] ← ways[i − 1] + ways[i − 2]"
+          },
+          {
+            "title": "Read the requested cell",
+            "body": "Fill each entry once. With fixed-cost additions this takes linear time. If only the final count matters, retain the last two counts.",
+            "example": "ways → [1, 1, 2, 3, 5, 8]"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which two entries give ways[5]?",
+          "choices": [
+            "ways[5] and ways[4]",
+            "ways[1] and ways[0]",
+            "ways[4] and ways[3]"
+          ],
+          "correct": 2,
+          "explanation": "A final step of one or two reaches five only from four or three."
+        },
+        "trace": [
+          {
+            "cells": [
+              "1",
+              "1",
+              "—",
+              "—",
+              "—",
+              "—"
+            ],
+            "active": 1,
+            "caption": "Start at stair zero. The first two counts are given."
+          },
+          {
+            "cells": [
+              "1",
+              "1",
+              "2",
+              "—",
+              "—",
+              "—"
+            ],
+            "active": 2,
+            "caption": "Add 1 + 1 for stair two."
+          },
+          {
+            "cells": [
+              "1",
+              "1",
+              "2",
+              "3",
+              "—",
+              "—"
+            ],
+            "active": 3,
+            "caption": "Add 1 + 2 for stair three."
+          },
+          {
+            "cells": [
+              "1",
+              "1",
+              "2",
+              "3",
+              "5",
+              "—"
+            ],
+            "active": 4,
+            "caption": "Add 2 + 3 for stair four. Predict the next count."
+          },
+          {
+            "cells": [
+              "1",
+              "1",
+              "2",
+              "3",
+              "5",
+              "8"
+            ],
+            "active": 5,
+            "caption": "Add 3 + 5. There are eight climbs of five stairs."
+          }
+        ]
+      },
+      "question": "Count climbs of six stairs using steps of one or two. Show the table starting at zero.",
+      "answer": "The table is [1, 1, 2, 3, 5, 8, 13]. The final two earlier entries give 5 + 8 = 13."
+    },
+    "AD06": {
+      "chapter": "design",
+      "title": "A packing table",
+      "level": "extended",
+      "prerequisites": [
+        "AD02",
+        "AD05"
+      ],
+      "goal": "Choose each item at most once by reading the previous row.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Name the state",
+            "body": "In a 0/1 knapsack problem each item is available once. A row records the best score using the first few items at every capacity.",
+            "example": "Capacity 0  1  2  3  4\nNo items 0  0  0  0  0"
+          },
+          {
+            "title": "Consider the first item",
+            "body": "A weighs two and scores three. Even capacity four can use it only once.",
+            "example": "A only   0  0  3  3  3"
+          },
+          {
+            "title": "Compare take and skip",
+            "body": "B weighs three and scores four. At capacity four compare skipping B with taking B and adding the previous row’s result for the remaining one unit.",
+            "example": "max(3, 4 + 0) = 4"
+          }
+        ],
+        "checkpoint": {
+          "question": "Why read the previous row when taking B?",
+          "choices": [
+            "It sorts items by weight",
+            "It doubles the score",
+            "It excludes B from the remaining choices"
+          ],
+          "correct": 2,
+          "explanation": "The previous row describes choices made before B was introduced."
+        }
+      },
+      "question": "A weighs 2 for 3 points and B weighs 3 for 5 points. With capacity 5 and one of each, what is the best score?",
+      "answer": "Take both for 8 points. After taking B, capacity 2 remains for A."
+    },
+    "AD07": {
+      "chapter": "design",
+      "title": "Proving a greedy rule",
+      "level": "extended",
+      "prerequisites": [
+        "AD01",
+        "SS05"
+      ],
+      "goal": "Use an exchange argument to justify choosing the earliest finish.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Define the objective",
+            "body": "Attend as many nonoverlapping sessions as possible. All sessions count equally. Sort by finishing time and choose the earliest finish that fits.",
+            "example": "[1, 3], [2, 6], [3, 5] → choose [1, 3] first"
+          },
+          {
+            "title": "Exchange the first choice",
+            "body": "Imagine an optimal schedule. Replace its first session with the earliest-finishing one. Every later session still fits because the replacement ends no later."
+          },
+          {
+            "title": "Repeat for the remainder",
+            "body": "Apply the same argument to the sessions starting at or after the chosen finish. Each exchange preserves the number attended.",
+            "example": "[1, 3] then [3, 5]"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which change would require a different proof?",
+          "choices": [
+            "Maximizing differently priced rewards",
+            "Renaming sessions",
+            "Listing sessions in reverse before sorting"
+          ],
+          "correct": 0,
+          "explanation": "An exchange can preserve the count while losing reward."
+        }
+      },
+      "question": "Sessions run [1, 5], [1, 2], [2, 4], [4, 6]. Touching endpoints are allowed. Maximize the number attended.",
+      "answer": "Choose [1, 2], [2, 4] and [4, 6]. They fit together. The remaining session overlaps them."
+    },
+    "SY01": {
+      "chapter": "systems",
+      "title": "Files and directories",
+      "level": "required",
+      "prerequisites": [
+        "HW04",
+        "BT04"
+      ],
+      "goal": "Resolve a file path and distinguish stored bytes from their interpretation.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Organize bytes",
+            "body": "A file stores data under a name. A directory holds named entries, including files and other directories. The operating system manages access to these resources.",
+            "example": "/study/week1/notes.txt"
+          },
+          {
+            "title": "Follow a path",
+            "body": "In our example a leading slash starts at the root directory. A relative path starts in the current directory. Two dots go up one level.",
+            "example": "From /study use week1/notes.txt"
+          },
+          {
+            "title": "Read the contents",
+            "body": "A program asks the operating system to open and read the file. It still needs the right format to interpret those bytes.",
+            "example": "UTF-8 bytes → text → lines"
+          }
+        ],
+        "checkpoint": {
+          "question": "From /study/week1, which path opens the local notes file?",
+          "choices": [
+            "/notes.txt",
+            "../notes.txt",
+            "notes.txt"
+          ],
+          "correct": 2,
+          "explanation": "The first path stays in the current directory. The others start at the root or move up."
+        }
+      },
+      "question": "Starting in /study/week1, what does the relative path ../week2/notes.txt select in this model?",
+      "answer": "Go up to /study, then into week2. The full path is /study/week2/notes.txt."
+    },
+    "SY02": {
+      "chapter": "systems",
+      "title": "Programs, processes and threads",
+      "level": "required",
+      "prerequisites": [
+        "SY01",
+        "HW05"
+      ],
+      "goal": "Tell saved instructions apart from the activities of running them.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Start a program",
+            "body": "An executable file contains instructions. A process is a running instance with its own resources and address space.",
+            "example": "One editor program → two running processes"
+          },
+          {
+            "title": "Follow a thread",
+            "body": "A thread is a sequence of execution inside a process. Threads in the same process can share memory while each has its own current instruction and call stack.",
+            "example": "Editor → display thread and background worker"
+          },
+          {
+            "title": "Share processor time",
+            "body": "The operating system schedules runnable threads. Switching among them allows progress on several tasks even on a single processor core.",
+            "example": "A runs → B runs → A resumes"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which pair normally shares a process’s working memory?",
+          "choices": [
+            "Two unrelated files",
+            "Two separate computers",
+            "Two threads in that process"
+          ],
+          "correct": 2,
+          "explanation": "Threads in one process can read and change the same data."
+        }
+      },
+      "question": "Two separate processes open the same editor program. Must typing into one window change the unsaved text in the other?",
+      "answer": "No. Each process can hold its own document in memory. Sharing updates requires communication or a shared resource."
+    },
+    "SY03": {
+      "chapter": "systems",
+      "title": "Concurrent updates",
+      "level": "required",
+      "prerequisites": [
+        "SY02",
+        "PR01"
+      ],
+      "goal": "Trace an interleaving that loses an update and protect the entire operation.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Split a line into actions",
+            "body": "Concurrency means activities overlap in time. Incrementing a shared counter may require a read, a calculation and a write.",
+            "example": "read 0 → add 1 → write 1"
+          },
+          {
+            "title": "Interleave the actions",
+            "body": "Both workers can read the same old value. The result depends on timing, a race condition.",
+            "example": "A reads 0\nB reads 0\nA writes 1\nB writes 1"
+          },
+          {
+            "title": "Coordinate access",
+            "body": "A lock can let one cooperating worker at a time perform the whole read, change and write. The second then reads the updated value.",
+            "example": "A leaves 1 → B leaves 2"
+          }
+        ],
+        "checkpoint": {
+          "question": "Why is locking only the final write insufficient?",
+          "choices": [
+            "Writing becomes impossible",
+            "Both workers can still read the old value",
+            "The counter must start at one"
+          ],
+          "correct": 1,
+          "explanation": "The outdated calculation has already happened by the time each write begins."
+        },
+        "trace": [
+          {
+            "cells": [
+              "shared 0",
+              "A reads 0"
+            ],
+            "active": 1,
+            "caption": "A reads zero and prepares to store one."
+          },
+          {
+            "cells": [
+              "shared 0",
+              "B reads 0"
+            ],
+            "active": 1,
+            "caption": "B reads before A writes. It also prepares one."
+          },
+          {
+            "cells": [
+              "shared 1",
+              "A writes 1"
+            ],
+            "active": 0,
+            "caption": "A stores its result. What did B calculate earlier?"
+          },
+          {
+            "cells": [
+              "shared 1",
+              "B writes 1"
+            ],
+            "active": 0,
+            "caption": "B stores the same result. One increment is missing."
+          }
+        ]
+      },
+      "question": "Two threads each add one to 9. Both read 9 before either writes. What might be stored and what was intended?",
+      "answer": "Both can write 10. The intended result was 11. One increment disappears."
+    },
+    "SY04": {
+      "chapter": "systems",
+      "title": "Networks and requests",
+      "level": "required",
+      "prerequisites": [
+        "SY02",
+        "CT01"
+      ],
+      "goal": "Follow a request between a client and a server and identify a timeout.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Identify the participants",
+            "body": "A client asks for a resource. A server receives requests and can send responses. A domain name can be looked up through DNS to find a network address.",
+            "example": "Browser → request for lesson 4"
+          },
+          {
+            "title": "Follow the message",
+            "body": "A protocol is an agreed set of communication rules. HTTP describes web requests and responses. Network data travels in smaller units called packets.",
+            "example": "Client → network → server"
+          },
+          {
+            "title": "Interpret the response",
+            "body": "A response can include a status and content. A timeout alone cannot tell you whether a remote change happened.",
+            "example": "Server → status 200 and lesson text → browser"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which role sends the initial request in this exchange?",
+          "choices": [
+            "Lesson file",
+            "Response status",
+            "Client"
+          ],
+          "correct": 2,
+          "explanation": "The browser acts as the client asking the server for data."
+        }
+      },
+      "question": "A browser asks for a lesson and receives a “not found” response. How does that differ from a timeout?",
+      "answer": "A server replied that the requested resource was unavailable. A timeout means the client did not receive a reply within its waiting period."
+    },
+    "SY05": {
+      "chapter": "systems",
+      "title": "Tables, keys and queries",
+      "level": "required",
+      "prerequisites": [
+        "SY01",
+        "CO04"
+      ],
+      "goal": "Read rows, identify unique keys and filter data with a simple SQL query.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Arrange the rows",
+            "body": "A relational database organizes records in tables. A row is one record and a column names a field. A primary key uniquely identifies each row.",
+            "example": "Lessons\nid   title\nA    Bits\nB    Loops"
+          },
+          {
+            "title": "Connect related data",
+            "body": "Another table records completed lessons. A foreign key can require each lesson value to refer to an existing lesson ID.",
+            "example": "Progress\nlearner  lesson\nMia      A\nSam      B"
+          },
+          {
+            "title": "Ask for matching rows",
+            "body": "SQL is a language for querying tables. SELECT chooses the output column, FROM names the table and WHERE filters its rows.",
+            "example": "SELECT lesson\nFROM Progress\nWHERE learner = 'Mia'"
+          }
+        ],
+        "checkpoint": {
+          "question": "What value does the example query return?",
+          "choices": [
+            "A",
+            "B",
+            "Mia"
+          ],
+          "correct": 0,
+          "explanation": "Only Mia’s row matches and the requested column is lesson."
+        }
+      },
+      "question": "A progress table has rows (Lee, A), (Lee, B), (Jo, A). Which two columns together could uniquely identify a completion for each learner and lesson?",
+      "answer": "Use the pair learner and lesson. Each column repeats on its own, but each pair occurs only once."
+    },
+    "SY06": {
+      "chapter": "systems",
+      "title": "Scheduling turns",
+      "level": "extended",
+      "prerequisites": [
+        "SY02",
+        "CO02"
+      ],
+      "goal": "Simulate a round-robin scheduler with a fixed time slice.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Line up runnable work",
+            "body": "Round-robin scheduling takes a task from the front and allows it up to one time slice. Here a slice lasts two time units.",
+            "example": "A needs 5     B needs 2"
+          },
+          {
+            "title": "Return unfinished work",
+            "body": "After A uses two units, three remain. Move A to the back. B then uses two and finishes.",
+            "example": "[A, B] → [B, A] → [A]"
+          },
+          {
+            "title": "Finish the queue",
+            "body": "A uses two more units and then one. This example ignores the time needed to switch tasks.",
+            "example": "Run times A 2, B 2, A 2, A 1"
+          }
+        ],
+        "checkpoint": {
+          "question": "How many units does A still need immediately after its first turn?",
+          "choices": [
+            "2",
+            "3",
+            "5"
+          ],
+          "correct": 1,
+          "explanation": "The first turn consumes two of its five units."
+        }
+      },
+      "question": "A needs three time units and B needs two. They arrive together in that order. With one-unit turns, who runs each turn?",
+      "answer": "A, B, A, B, A. B finishes on turn four and A on turn five."
+    },
+    "SY07": {
+      "chapter": "systems",
+      "title": "Transactions and retries",
+      "level": "extended",
+      "prerequisites": [
+        "SY05",
+        "SY04",
+        "SY03"
+      ],
+      "goal": "Keep related changes together and handle a repeated request.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Group changes",
+            "body": "Saving a completion and awarding a point should either both happen or both fail. A database transaction can group them into one all-or-nothing change.",
+            "example": "Begin → record completion → add point → commit"
+          },
+          {
+            "title": "Handle a failure",
+            "body": "Commit makes the changes final. Rolling back an unfinished transaction cancels its changes, preventing a partial update.",
+            "example": "Failure before commit → roll back both"
+          },
+          {
+            "title": "Handle a missing reply",
+            "body": "The response may be lost after commit. Give the operation a unique key and process that key at most once. Repeating the request then has the same effect as sending it once, called idempotence.",
+            "example": "Request 42 twice → one award"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which identifier should the retry use?",
+          "choices": [
+            "A fresh operation ID",
+            "The same operation ID",
+            "The current time alone"
+          ],
+          "correct": 1,
+          "explanation": "A stable ID lets the receiver recognize a repeated operation."
+        }
+      },
+      "question": "A completion request times out after the server commits it. How can a retry avoid awarding the same point twice?",
+      "answer": "Reuse the original request ID. In a transaction, record the unique ID and apply the point only for a new request. A duplicate can return the previous result."
+    },
+    "PJ01": {
+      "chapter": "project",
+      "title": "Specify the planner",
+      "level": "required",
+      "prerequisites": [
+        "FN04",
+        "GR04"
+      ],
+      "goal": "Turn the question “What can I study next?” into rules with testable outcomes.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Choose a tiny course",
+            "body": "Write four cards in order. A is Bits, B is Numbers, C is Text and D is Quiz. B and C each need A. D needs both B and C.",
+            "example": "A → B → D\nA → C → D",
+            "figure": {
+              "file": "cs-plan",
+              "alt": "Bits comes before Numbers and Text. Both Numbers and Text must be finished before Quiz."
+            }
+          },
+          {
+            "title": "Define ready",
+            "body": "A completed lesson cannot be recommended again. Every prerequisite of an unfinished lesson must already be completed. Choose the first ready card in course order.",
+            "example": "Done {A} → ready B and C → recommend B"
+          },
+          {
+            "title": "Distinguish two endings",
+            "body": "If all cards are done, report “finished”. If some remain and none are ready, report “blocked”. Keep those messages separate from lesson IDs.",
+            "example": "Done {A, B, C, D} → finished"
+          }
+        ],
+        "checkpoint": {
+          "question": "If only A and C are done, what should the planner recommend?",
+          "choices": [
+            "D",
+            "A",
+            "B"
+          ],
+          "correct": 2,
+          "explanation": "B needs only A. D must still wait for B, and A is complete."
+        }
+      },
+      "question": "If both B and C are ready, what extra rule makes the answer predictable? What should happen if everything is done?",
+      "answer": "Use a fixed course order to break ties. Once every lesson is done, return “finished”."
+    },
+    "PJ02": {
+      "chapter": "project",
+      "title": "Represent the course",
+      "level": "required",
+      "prerequisites": [
+        "PJ01",
+        "CO04",
+        "CO03",
+        "SQ01"
+      ],
+      "goal": "Build an ordered list, a map of requirements and a set of completed IDs.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Preserve the tie rule",
+            "body": "Use an array of distinct identifiers to define recommendation order. We use bare letters as shorthand for text IDs.",
+            "example": "order ← [A, B, C, D]",
+            "figure": {
+              "file": "cs-plan",
+              "alt": "Bits comes before Numbers and Text. Both Numbers and Text must be finished before Quiz."
+            }
+          },
+          {
+            "title": "Look up requirements",
+            "body": "Map each ID to its list of direct prerequisites. Even the first lesson gets a list so the same code works for every card.",
+            "example": "needs[A] ← []\nneeds[B] ← [A]\nneeds[C] ← [A]\nneeds[D] ← [B, C]"
+          },
+          {
+            "title": "Record progress once",
+            "body": "Keep finished IDs in a set. Adding an existing ID again leaves the set unchanged. Keep progress separate from the course description.",
+            "example": "done ← {A, B}"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which data structure tells us what D requires?",
+          "choices": [
+            "needs",
+            "order",
+            "done"
+          ],
+          "correct": 0,
+          "explanation": "The map connects each lesson ID to the list that must be checked."
+        }
+      },
+      "question": "Add E after D. It requires C alone. Which data changes if E has never been completed?",
+      "answer": "Append E to the order and store needs[E] = [C]. Leave the done set unchanged."
+    },
+    "PJ03": {
+      "chapter": "project",
+      "title": "Write the readiness test",
+      "level": "required",
+      "prerequisites": [
+        "PJ02",
+        "FN01",
+        "SQ02"
+      ],
+      "goal": "Implement a Boolean function that rejects completed and blocked lessons.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Reject repeated work",
+            "body": "Start a function called ready. An early return ends the call immediately if the lesson is already complete.",
+            "example": "function ready(id, needs, done)\n  if id is in done\n    return false"
+          },
+          {
+            "title": "Look for one missing prerequisite",
+            "body": "A single missing item is enough to reject the candidate. Keep checking after a successful membership test.",
+            "example": "  for each p in needs[id]\n    if p is absent from done\n      return false"
+          },
+          {
+            "title": "Accept only after the loop",
+            "body": "Place the final return outside the loop. It runs only when every requirement passed. An empty requirement list passes automatically.",
+            "example": "  return true"
+          }
+        ],
+        "checkpoint": {
+          "question": "Why would returning true on the first completed prerequisite be wrong?",
+          "choices": [
+            "A later prerequisite might be missing",
+            "All lessons require exactly one item",
+            "The input set would be erased"
+          ],
+          "correct": 0,
+          "explanation": "D needs both B and C. Checking just B could unlock D too early."
+        }
+      },
+      "question": "Trace ready(C, needs, done) and ready(D, needs, done) with done = {A, B}.",
+      "answer": "C is unfinished and A is done, so C is ready. D still needs C, so it is false."
+    },
+    "PJ04": {
+      "chapter": "project",
+      "title": "Choose the next lesson",
+      "level": "required",
+      "prerequisites": [
+        "PJ03",
+        "SS01"
+      ],
+      "goal": "Combine readiness and ordered search into a complete recommendation function.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Scan in course order",
+            "body": "Use the ready function from the previous lesson. Track whether an unfinished lesson was seen so that extra IDs in done cannot confuse the ending.",
+            "example": "function next(order, needs, done)\n  pending ← false"
+          },
+          {
+            "title": "Stop on the first ready ID",
+            "body": "Append these lines inside next. Return immediately for a ready candidate. If the loop continues, remember unfinished work.",
+            "example": "  for each id in order\n    if ready(id, needs, done)\n      return id\n    if id is absent from done\n      pending ← true"
+          },
+          {
+            "title": "Handle both endings",
+            "body": "Append these lines after the loop. A pending lesson at this point had a missing requirement. With no pending lesson, the learner is finished.",
+            "example": "  if pending\n    return “blocked”\n  return “finished”"
+          }
+        ],
+        "checkpoint": {
+          "question": "For an empty course and an empty done set, what does next return?",
+          "choices": [
+            "blocked",
+            "finished",
+            "A"
+          ],
+          "correct": 1,
+          "explanation": "No loop turns run and pending stays false."
+        }
+      },
+      "question": "Use order [A, C, B, D] and done {A}. What does next return? Does changing the order change the requirements?",
+      "answer": "C comes first among ready lessons. B and C still require A, and D still requires both."
+    },
+    "PJ05": {
+      "chapter": "project",
+      "title": "Run and test the planner",
+      "level": "required",
+      "prerequisites": [
+        "PJ04",
+        "FN05"
+      ],
+      "goal": "Run the whole planner by hand, update its state and verify edge cases.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Assemble both functions",
+            "body": "Copy the order and needs map from the four cards. Start with an empty set. Compare your code with this complete version.",
+            "example": "function ready(id, needs, done)\n  if id is in done\n    return false\n  for each p in needs[id]\n    if p is absent from done\n      return false\n  return true\n\nfunction next(order, needs, done)\n  pending ← false\n  for each id in order\n    if ready(id, needs, done)\n      return id\n    if id is absent from done\n      pending ← true\n  if pending\n    return “blocked”\n  return “finished”",
+            "figure": {
+              "file": "cs-plan",
+              "alt": "Bits comes before Numbers and Text. Both Numbers and Text must be finished before Quiz."
+            }
+          },
+          {
+            "title": "Play the learner",
+            "body": "Call next. Record its answer before adding anything to done. Simulate completing that lesson, add its ID and call next again. Stop on a status message.",
+            "example": "{} → A\n{A} → B\n{A, B} → C\n{A, B, C} → D\n{A, B, C, D} → finished"
+          },
+          {
+            "title": "Try to break your solution",
+            "body": "Reset the cards between tests. Repeat a completion, change the order of B and C, then make A require D so every card is waiting. Write expected answers before tracing.",
+            "example": "Add A twice → B\nPut C before B after A → C\nMake A require D with nothing done → blocked"
+          }
+        ],
+        "checkpoint": {
+          "question": "What should two calls to next return with done fixed at {A, B}?",
+          "choices": [
+            "C both times",
+            "C then D",
+            "D both times"
+          ],
+          "correct": 0,
+          "explanation": "A recommendation leaves progress unchanged. Only a confirmed completion updates done."
+        },
+        "trace": [
+          {
+            "cells": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "active": 0,
+            "caption": "Nothing is complete. Only A is ready. Complete A to continue."
+          },
+          {
+            "cells": [
+              "✓ A",
+              "B",
+              "C",
+              "D"
+            ],
+            "active": 1,
+            "caption": "B and C are both ready. Course order puts B first."
+          },
+          {
+            "cells": [
+              "✓ A",
+              "✓ B",
+              "C",
+              "D"
+            ],
+            "active": 2,
+            "caption": "C is next. D still needs C even though B is done."
+          },
+          {
+            "cells": [
+              "✓ A",
+              "✓ B",
+              "✓ C",
+              "D"
+            ],
+            "active": 3,
+            "caption": "Both prerequisites are complete. D is now ready."
+          },
+          {
+            "cells": [
+              "✓ A",
+              "✓ B",
+              "✓ C",
+              "✓ D"
+            ],
+            "active": 3,
+            "caption": "All four lessons are complete. The planner returns “finished”."
+          }
+        ]
+      },
+      "question": "Extend the course with E requiring only A, placed after D. Starting with done {A, B}, record every recommendation through completion.",
+      "answer": "C comes first. Completing C makes D eligible before E in course order. Then E, then finished. Mark a lesson done only after the learner confirms it."
+    },
+    "PJ06": {
+      "chapter": "project",
+      "title": "Validate the whole plan",
+      "level": "extended",
+      "prerequisites": [
+        "PJ05",
+        "GR05"
+      ],
+      "goal": "Find missing references and cycles before anyone starts studying.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Check the identifiers",
+            "body": "Verify that order contains distinct IDs, each has a requirement list and every prerequisite appears in order. Report an unknown ID before checking for cycles.",
+            "example": "needs[D] = [B, X] → unknown X"
+          },
+          {
+            "title": "Orient the edges",
+            "body": "The needs map points backward. Reverse each requirement into a forward edge from prerequisite to dependent and count incoming edges.",
+            "example": "needs[D] = [B, C] → B → D and C → D"
+          },
+          {
+            "title": "Simulate all releases",
+            "body": "Run topological ordering from a fresh empty progress state. Compare the processed count to the course size. Leftover nodes may be in a cycle or waiting on one.",
+            "example": "Four released out of four → valid"
+          }
+        ],
+        "checkpoint": {
+          "question": "If a cycle blocks a later lesson, must that later lesson itself be in the cycle?",
+          "choices": [
+            "No",
+            "Yes",
+            "Only if it has two prerequisites"
+          ],
+          "correct": 0,
+          "explanation": "A downstream lesson can wait forever without any edge back to the cycle."
+        }
+      },
+      "question": "A requires B and B requires A. An unrelated C is ready. Why might checking only the first recommendation miss the problem?",
+      "answer": "The planner can recommend C even though A and B form a cycle. A full topological check leaves A and B unprocessed."
+    },
+    "PJ07": {
+      "chapter": "project",
+      "title": "Save and restore progress",
+      "level": "extended",
+      "prerequisites": [
+        "PJ05",
+        "SY05"
+      ],
+      "goal": "Store completed IDs per learner and course, then reconstruct the next recommendation.",
+      "guide": {
+        "steps": [
+          {
+            "title": "Choose a unique key",
+            "body": "Store one row per completed lesson for a learner in a particular course. Use all three identifiers as the combined primary key.",
+            "example": "Lee, CS, A\nLee, CS, B\nLee, Music, C"
+          },
+          {
+            "title": "Load the matching set",
+            "body": "Filter by both course and learner before putting lesson IDs into done. Ignore retired IDs outside the current order.",
+            "example": "SELECT lesson FROM Progress\nWHERE learner = 'Lee'\n  AND course = 'CS'"
+          },
+          {
+            "title": "Recompute the recommendation",
+            "body": "Use the current needs map and restored set. Recomputing avoids trusting an old recommendation after course edits.",
+            "example": "done = {A, B} → next is C"
+          }
+        ],
+        "checkpoint": {
+          "question": "Which error would make C appear complete in CS for Lee?",
+          "choices": [
+            "Omitting the course filter",
+            "Keeping both filters",
+            "Removing duplicate rows"
+          ],
+          "correct": 0,
+          "explanation": "The music row also belongs to Lee. Filtering only by learner mixes the courses."
+        }
+      },
+      "question": "Lee and Jo both complete A in the same course. Lee completes A in a second course too. How many distinct completion rows should be stored?",
+      "answer": "Three. Each learner, course and lesson combination is distinct. Repeating one combination should keep a single row."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+---
+import '../../style.css'
+import Assignment from '../../assignments/Assignment.jsx'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An engineering assignment from Northstar. Take the brief into your AI, work in your own tools and keep a record of the decisions you can defend."
+    />
+    <link rel="icon" href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/mark.svg'} />
+    <title>The Last Bus · Chalkmile</title>
+  </head>
+  <body>
+    <Assignment client:load />
+    <noscript>Enable JavaScript to take the brief into your preferred AI.</noscript>
+  </body>
+</html>

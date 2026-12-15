@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle" fill="#173e32" stroke-linejoin="round" stroke-linecap="round">
+
+  <path d="M55 35H305V185H55Z" fill="#fff" stroke="#155b47" stroke-width="2"/>
+  <path d="M55 185L305 35V185Z" fill="#d3eadb"/>
+  <path d="M105 35V185M155 35V185M205 35V185M255 35V185M55 85H305M55 135H305" stroke="#83aa98" fill="none"/>
+  <path d="M55 185L305 35" stroke="#bf501e" stroke-width="3"/>
+  <text x="180" y="208">5 m</text><text x="29" y="115">3 m</text>
+</svg>

@@ -1,0 +1,289 @@
+.case-dialog {
+  overscroll-behavior: contain;
+}
+.case-dialog .modal > .case-kicker {
+  padding-right: 26px;
+  font-size: 10.5px;
+}
+.case-dialog .modal > .case-kicker .northmark {
+  font-size: 20px;
+}
+.case-dialog .modal > h2 {
+  padding-right: 0;
+  letter-spacing: -0.045em;
+}
+.case-dialog .primary {
+  min-height: 46px;
+}
+.case-dialog .link {
+  justify-self: start;
+  text-align: left;
+}
+.case-dialog .link > svg {
+  width: 16px;
+  height: 16px;
+}
+.case-dialog .modal > label {
+  margin-bottom: -8px;
+  font-size: 14px;
+}
+.case-dialog [role='alert'] {
+  color: #903b19;
+  background: #fff0e5;
+  padding: 12px 14px;
+  border-radius: 9px;
+}
+.case-dialog .review-actions,
+.handoff-modes {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: 10px;
+}
+.handoff-modes {
+  border-radius: 12px;
+  background: #f0f3ef;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 3px;
+  padding: 4px;
+}
+.handoff-modes button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--soft);
+  padding: 11px 8px;
+  font-size: 14px;
+  white-space: normal;
+}
+.handoff-modes button[aria-pressed='true'] {
+  border-color: var(--rule);
+  color: var(--green);
+  background: white;
+  box-shadow: 0 2px 4px #112d1d0a;
+}
+.handoff-note,
+.focus-question {
+  background: var(--pale);
+  padding: 15px 19px;
+  border-radius: 11px;
+  font-size: 14px;
+}
+.handoff-note p,
+.focus-question p {
+  margin-top: 3px;
+  color: #36564b;
+  font-size: 14px;
+}
+.focus-question {
+  background: #fbf5e9;
+}
+.focus-question p {
+  font-size: 16px;
+  color: var(--ink);
+}
+.copy-status {
+  font-size: 14px;
+  color: var(--green);
+}
+.copy-status:empty {
+  display: none;
+}
+.review-prompt summary,
+.standards summary {
+  font-size: 14px;
+  font-weight: 580;
+  color: var(--soft);
+}
+.review-prompt summary {
+  font-size: 13px;
+}
+.review-prompt textarea {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.case-dialog .recap-link {
+  padding: 0;
+}
+.case-how {
+  display: grid;
+  gap: 21px;
+  margin: 5px 0;
+}
+.case-how > div {
+  display: grid;
+  grid-template-columns: 38px auto;
+  gap: 15px;
+}
+.case-how > div svg {
+  border-radius: 10px;
+  background: var(--pale);
+  color: var(--green);
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+}
+.case-how > div:nth-child(2) svg {
+  background: #fff0d6;
+  color: #965220;
+}
+.case-how p {
+  margin-top: 3px;
+}
+.file-chat,
+.file-sheet {
+  display: grid;
+  gap: 11px;
+}
+.file-sheet p {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  color: #334e44;
+}
+.file-chat p {
+  font-size: 14.5px;
+  background: #f0f5f8;
+  border-radius: 12px 12px 12px 2px;
+  padding: 12px 15px;
+  color: #375254;
+  max-width: 96%;
+}
+.file-chat strong {
+  color: #203c44;
+}
+.file-chat p:nth-child(even) {
+  background: var(--pale);
+  justify-self: end;
+  border-radius: 12px 12px 2px 12px;
+}
+.case-note {
+  border: 1px solid var(--line);
+  padding: 18px 20px;
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+}
+.case-note .case-kicker {
+  font-size: 10.5px;
+  letter-spacing: 1.25px;
+  margin-bottom: 9px;
+}
+.case-note h3,
+.case-note h4 {
+  font-size: 17px;
+  margin: 0;
+  letter-spacing: -0.015em;
+  font-weight: 660;
+  line-height: 1.36;
+}
+.case-note small {
+  margin-top: 3px;
+  font-size: 13px;
+}
+.case-note p {
+  margin-top: 7px;
+  font-size: 14.5px;
+  color: #314c3f;
+}
+.case-note .link {
+  margin-top: 9px;
+  padding: 3px 0;
+  justify-content: flex-start;
+}
+.observed:not(:first-child) {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.observed small {
+  display: inline-block;
+  color: var(--green);
+  background: var(--pale);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-top: 7px;
+}
+.standards {
+  border-radius: 12px;
+  background: var(--pale);
+  padding: 15px 18px;
+}
+.standards dl {
+  margin: 12px 0 0;
+}
+.standards dl > div {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.standards dt {
+  font-weight: 620;
+}
+.standards dd {
+  margin: 0;
+  color: #38544a;
+}
+.standards dl > div + div {
+  margin-top: 11px;
+}
+.reference-links a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 590;
+  font-size: 14px;
+  text-decoration: none;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.reference-links a:hover {
+  text-decoration: underline;
+}
+.reference-links a svg:last-child {
+  margin-left: auto;
+}
+@media (max-width: 460px) {
+  .case-dialog .modal > .case-kicker {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .handoff-modes button {
+    font-size: 13px;
+    padding-inline: 4px;
+    gap: 6px;
+  }
+  .handoff-modes button svg {
+    width: 15px;
+  }
+  .case-note,
+  .standards,
+  .handoff-note,
+  .focus-question {
+    padding: 15px;
+  }
+  .standards dl > div {
+    display: block;
+  }
+  .standards dt {
+    margin-bottom: 2px;
+  }
+  .case-dialog .stack {
+    gap: 13px;
+  }
+  .case-dialog p {
+    font-size: 14.5px;
+  }
+  .case-how > div {
+    gap: 10px;
+  }
+}
+@media (max-width: 375px) {
+  .handoff-modes button svg {
+    display: none;
+  }
+  .case-dialog .review-actions button {
+    padding-inline: 8px;
+  }
+}

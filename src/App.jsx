@@ -1,11 +1,12 @@
 import React, { useEffect, useState, useRef } from 'react'
 import {
   BookOpen,
+  Library,
+  Compass,
   ArrowRight,
   ArrowLeft,
-  ArrowUpRight,
   Map,
-  Flag,
+  List,
   Check,
   ChevronDown,
   ChevronRight,
@@ -21,9 +22,10 @@ import {
   CheckCircle2,
   Circle,
   Layers,
-  Route,
   NotebookPen,
 } from 'lucide-react'
+import { Levels, levelsFor } from './Levels'
+import Walkthrough from './Walkthrough'
 import Landscape from './Landscape'
 import { Logo, useUser, Account, Tutor } from './Account'
 import { signInReturn, base } from './client'
@@ -40,7 +42,19 @@ const outcomes = {
   incorrect: 'Needs practice',
   reopen: 'Reopened',
 }
-const first = Object.keys(courses)[0]
+const first = courses.mathematics?.id ?? Object.keys(courses)[0]
+function readSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('chalkmile:settings') || '{}')
+    if (saved.paths) return saved
+    return {
+      chosen: saved.chosen,
+      paths: { [saved.chosen]: { target: saved.target, extended: saved.extended } },
+    }
+  } catch {
+    return { paths: {} }
+  }
+}
 function Modal({ close, children }) {
   const ref = useRef(null)
   useEffect(() => {
@@ -69,10 +83,10 @@ function Practice({ lesson, id, save, progress, blocked }) {
     [answer, write] = useState(''),
     [note, annotate] = useState('')
   return (
-    <div className="practice">
+    <div className="practice" id="practice" tabIndex={-1}>
       <div className="eyebrow">
         <NotebookPen />
-        {lesson.level === 'challenge' ? 'Final challenge' : 'Quick check'}
+        Quick check
       </div>
       <p className="question">{lesson.question}</p>
       <textarea
@@ -138,11 +152,6 @@ function Lesson({ course, id, go, ids, records, connect }) {
     l = all[id],
     row = progress[id],
     i = ids.indexOf(id)
-  const uses = Object.values(all).flatMap((t) =>
-    (t.sections || [])
-      .filter((s) => s.required.includes(id) || s.extended.includes(id))
-      .map((s) => ({ ...s, name: t.title })),
-  )
   const [outcome, set] = useState('')
   const save = async (...args) => {
     await record(...args)
@@ -152,8 +161,9 @@ function Lesson({ course, id, go, ids, records, connect }) {
     <section className="box lesson">
       <div className="spread">
         <div className="eyebrow">
-          {l.level === 'challenge' ? <Flag /> : <BookOpen />}
-          {id} <span> / </span> {l.level}
+          <BookOpen />
+          {course.chapters[l.chapter].title} <span> / </span>{' '}
+          {l.level === 'extended' ? 'Extended' : 'Core'}
         </div>
         {row && (
           <span className="status">
@@ -169,11 +179,6 @@ function Lesson({ course, id, go, ids, records, connect }) {
       </div>
       <h2>{l.title}</h2>
       <p className="goal">{l.goal}</p>
-      {l.url && (
-        <a className="source" target="_blank" rel="noreferrer" href={l.url}>
-          Read the source note <ArrowUpRight />
-        </a>
-      )}
       {l.prerequisites.length > 0 && (
         <details>
           <summary>
@@ -201,6 +206,7 @@ function Lesson({ course, id, go, ids, records, connect }) {
           unaided successes
         </p>
       )}
+      {l.guide && <Walkthrough guide={l.guide} />}
       <Practice lesson={l} id={id} progress={row} blocked={saving || !ready} save={save} />
       {outcome && !records.error && (
         <p role="status" className="callout">
@@ -211,20 +217,6 @@ function Lesson({ course, id, go, ids, records, connect }) {
               ? 'Back on your study list.'
               : 'Practice this idea again with a fresh example.'}
         </p>
-      )}
-      {(l.sections || uses.length > 0) && (
-        <details>
-          <summary>
-            {l.sections ? 'Section guide' : 'Where this is used'} · {(l.sections || uses).length}
-          </summary>
-          {(l.sections || uses).map((s, index) => (
-            <a className="source" href={s.url} key={index} target="_blank" rel="noreferrer">
-              {s.name && s.name + ' · '}
-              {s.goal}
-              <ArrowUpRight />
-            </a>
-          ))}
-        </details>
       )}
       <div className="spread bottom">
         <button className="link" onClick={connect}>
@@ -255,8 +247,8 @@ function Lesson({ course, id, go, ids, records, connect }) {
 }
 function Outline({ course, ids, id, progress, go }) {
   const [query, set] = useState('')
-  const chapters = [...Object.keys(course.chapters), null]
-  const group = (k) => course.lessons[k].chapter || null
+  const chapters = [...new Set(ids.map((k) => course.lessons[k].chapter))]
+  const group = (k) => course.lessons[k].chapter
   const [open, expand] = useState(group(id))
   useEffect(() => {
     expand(group(id))
@@ -290,7 +282,7 @@ function Outline({ course, ids, id, progress, go }) {
         if (!items.length) return null
         const expanded = query.length > 0 || open === ch
         return (
-          <div className="chapter" key={ch ?? 'end'}>
+          <div className="chapter" key={ch}>
             <button
               aria-expanded={expanded}
               className="unit"
@@ -299,8 +291,8 @@ function Outline({ course, ids, id, progress, go }) {
                 set('')
               }}
             >
-              <span className="index">{ch ? String(n + 1).padStart(2, '0') : <Flag />}</span>
-              <span>{ch ? course.chapters[ch].title : 'Note challenges'}</span>
+              <span className="index">{String(n + 1).padStart(2, '0')}</span>
+              <span>{course.chapters[ch].title}</span>
               <small>
                 {items.filter((k) => finished(progress[k])).length}/{items.length}
               </small>
@@ -341,7 +333,9 @@ function Outline({ course, ids, id, progress, go }) {
 }
 function Activity({ course, records, go }) {
   const { progress: p, history } = records
-  const done = Object.values(p).filter(finished)
+  const done = Object.keys(course.lessons)
+    .map((k) => p[k])
+    .filter(finished)
   return (
     <section className="box lesson">
       <div className="eyebrow">
@@ -364,9 +358,13 @@ function Activity({ course, records, go }) {
       {history.map((e, i) => (
         <div className="event" key={i}>
           <div className="spread">
-            <button className="link" onClick={() => go(e.lesson_id)}>
-              {course.lessons[e.lesson_id]?.title || e.lesson_id}
-            </button>
+            {Object.hasOwn(course.lessons, e.lesson_id) ? (
+              <button className="link" onClick={() => go(e.lesson_id)}>
+                {course.lessons[e.lesson_id].title}
+              </button>
+            ) : (
+              <span>Archived lesson</span>
+            )}
             <small>{new Date(e.created_at).toLocaleString()}</small>
           </div>
           <p>
@@ -384,16 +382,31 @@ export default function App() {
     [target, route] = useState(''),
     [extended, depth] = useState(false),
     [focus, select] = useState(''),
-    [tab, view] = useState('study'),
+    [tab, setTab] = useState('study'),
     [modal, show] = useState(''),
     [browse, open] = useState(false)
+  const view = (page) => {
+    if (page === 'map' && location.hash !== '#map') {
+      history.pushState(null, '', '#map')
+    } else if (page !== 'map' && location.hash === '#map') {
+      history.replaceState(null, '', location.pathname + location.search)
+    }
+    setTab(page)
+  }
+  useEffect(() => {
+    const syncMap = () => setTab(location.hash === '#map' ? 'map' : 'study')
+    syncMap()
+    window.addEventListener('hashchange', syncMap)
+    return () => window.removeEventListener('hashchange', syncMap)
+  }, [])
   const course = courses[chosen],
     records = useRecords(course, user),
     { identity, progress, error, ready } = records
   const ids = pathFor(course, target, extended),
     state = context(course, progress, target, extended)
   const id = ids.includes(focus) ? focus : state.next || ids[0]
-  const challenges = Object.entries(course.lessons).filter(([, l]) => l.level === 'challenge')
+  const levels = levelsFor(course, ids, progress)
+  const current = levels.find((l) => l.items.includes(state.next))
   const percent = Math.round((state.completed * 100) / state.total)
   const work = useRef()
   const [loginFailed, setLoginFailed] = useState(false)
@@ -414,37 +427,66 @@ export default function App() {
       show(destination === 'tutor' ? 'tutor-login' : 'account')
     } else if (destination === 'tutor') show('tutor')
   }, [user])
+  const [initialized, initialize] = useState(false)
+  function switchCourse(key, paths = readSettings().paths) {
+    const saved = paths[key]
+    choose(key)
+    route(Object.hasOwn(courses[key].chapters, saved?.target) ? saved.target : '')
+    depth(saved?.extended === true)
+    select('')
+    open(false)
+  }
   useEffect(() => {
-    try {
-      const o = JSON.parse(localStorage.getItem('chalkmile:settings') || '{}')
-      if (Object.hasOwn(courses, o.chosen)) {
-        choose(o.chosen)
-        if (courses[o.chosen].lessons[o.target]?.level === 'challenge') route(o.target)
-        depth(o.extended === true)
-      }
-    } catch {}
+    const saved = readSettings()
+    const requested = new URLSearchParams(location.search).get('course')
+    const key = [requested, saved.chosen, first].find((k) => k && Object.hasOwn(courses, k))
+    switchCourse(key, saved.paths)
+    initialize(true)
   }, [])
   useEffect(() => {
+    const restoreCourse = () => {
+      const requested = new URLSearchParams(location.search).get('course')
+      const key = requested && Object.hasOwn(courses, requested) ? requested : first
+      if (key !== chosen) {
+        switchCourse(key)
+        setTab(location.hash === '#map' ? 'map' : 'study')
+      }
+    }
+    window.addEventListener('popstate', restoreCourse)
+    return () => window.removeEventListener('popstate', restoreCourse)
+  }, [chosen])
+  useEffect(() => {
+    if (!initialized) return
+    const url = new URL(location.href)
+    if (
+      url.searchParams.get('course') !== chosen &&
+      (chosen !== first || url.searchParams.has('course'))
+    ) {
+      url.searchParams.set('course', chosen)
+      history.replaceState(history.state, '', url)
+    }
     try {
-      localStorage.setItem('chalkmile:settings', JSON.stringify({ chosen, target, extended }))
+      const paths = { ...readSettings().paths, [chosen]: { target, extended } }
+      localStorage.setItem('chalkmile:settings', JSON.stringify({ chosen, paths }))
     } catch {}
-  }, [chosen, target, extended])
+  }, [initialized, chosen, target, extended])
   useEffect(() => {
     select('')
-  }, [identity, target, extended])
+  }, [identity])
   useEffect(() => {
-    if (ready && !focus) select(id)
+    if (ready && !ids.includes(focus)) select(id)
   }, [id, focus, ready])
   const go = (k) => {
     if (!ids.includes(k)) {
       route('')
-      depth(true)
+      if (course.lessons[k].level === 'extended') depth(true)
     }
     select(k)
     view('study')
     open(false)
     requestAnimationFrame(() => {
-      if (work.current.getBoundingClientRect().top < 0 || window.innerWidth < 780)
+      if (!work.current) return
+      if (tab === 'map' || work.current.getBoundingClientRect().top < 0 || window.innerWidth < 780)
         work.current.scrollIntoView({ block: 'start' })
     })
   }
@@ -457,9 +499,18 @@ export default function App() {
       <header inert={user === undefined}>
         <div className="wrap top">
           <Logo />
-          <nav>
+          <nav className="courseNav">
+            <a href={base + 'assignments/northstar/'}>
+              <Compass />
+              Assignments
+            </a>
+            <button onClick={() => show('courses')} aria-haspopup="dialog">
+              <Library />
+              Courses
+            </button>
             {[
               ['study', 'Learn', BookOpen],
+              ['map', 'Levels', List],
               ['activity', 'Activity', History],
             ].map(([value, name, Icon]) => (
               <button
@@ -487,17 +538,47 @@ export default function App() {
           </div>
         </div>
       </header>
-      <main className="wrap" inert={user === undefined}>
+      {tab === 'map' && (
+        <main inert={user === undefined}>
+          <Levels
+            key={chosen}
+            progress={progress}
+            course={course}
+            levels={levels}
+            current={current}
+            next={state.next}
+            count={state.completed}
+            total={state.total}
+            enter={go}
+            back={() => go(id)}
+            pathName={
+              target
+                ? course.chapters[target].title
+                : extended
+                  ? 'Full course with extensions'
+                  : 'Full course'
+            }
+          />
+        </main>
+      )}
+      <main hidden={tab === 'map'} className="wrap" inert={user === undefined}>
         <div className="hero">
-          <Landscape />
+          <Landscape position={current ? (current.number - 1) / levels.length : 1} />
           <div className="story">
-            <div className="eyebrow">
-              <Route /> Learning path
-            </div>
+            <button
+              className="mapButton"
+              onClick={() => {
+                view('map')
+                window.scrollTo(0, 0)
+              }}
+            >
+              <List /> {current ? 'Level ' + current.number : 'Path complete'} · View levels{' '}
+              <ChevronRight />
+            </button>
             <h1>{course.title}</h1>
             <p>
               {target
-                ? course.lessons[target].title + ' · ' + course.lessons[target].goal
+                ? course.chapters[target].title + ' · ' + course.chapters[target].goal
                 : course.description}
             </p>
             <div className="progress">
@@ -518,11 +599,18 @@ export default function App() {
         <div className="spread filters">
           <div className="row">
             <button onClick={() => show('path')}>
-              <SlidersHorizontal /> {target ? course.lessons[target].title : 'Full course'}{' '}
+              <SlidersHorizontal /> {target ? course.chapters[target].title : 'Full course'}{' '}
               <ChevronDown />
             </button>
             <label className="toggle">
-              <input type="checkbox" checked={extended} onChange={(e) => depth(e.target.checked)} />{' '}
+              <input
+                type="checkbox"
+                checked={extended}
+                onChange={(e) => {
+                  select('')
+                  depth(e.target.checked)
+                }}
+              />{' '}
               Include extended
             </label>
           </div>
@@ -581,7 +669,41 @@ export default function App() {
       </main>
       {modal && (
         <Modal close={close}>
-          {modal === 'tutor' ? (
+          {modal === 'courses' ? (
+            <>
+              <div className="eyebrow">
+                <Library />
+                Courses
+              </div>
+              <h2>Choose a course</h2>
+              {Object.values(courses).map((c) => {
+                const core = pathFor(c, '').length
+                return (
+                  <button
+                    key={c.id}
+                    className="courseChoice"
+                    aria-pressed={chosen === c.id}
+                    onClick={() => {
+                      if (c.id !== chosen) switchCourse(c.id)
+                      view('study')
+                      close()
+                      window.scrollTo(0, 0)
+                    }}
+                  >
+                    <span>
+                      <strong>{c.title}</strong>
+                      <small>
+                        {Object.keys(c.chapters).length} subjects · {core} core steps ·{' '}
+                        {Object.keys(c.lessons).length - core} extended
+                      </small>
+                      {c.description}
+                    </span>
+                    {chosen === c.id ? <CheckCircle2 /> : <ArrowRight />}
+                  </button>
+                )
+              })}
+            </>
+          ) : modal === 'tutor' ? (
             <Tutor
               user={user}
               course={course}
@@ -603,14 +725,13 @@ export default function App() {
                 <Map />
                 Learning path
               </div>
-              <h2>Choose a path</h2>
+              <h2>Choose a subject</h2>
               <label>
                 Course
                 <select
                   value={chosen}
                   onChange={(e) => {
-                    choose(e.target.value)
-                    route('')
+                    switchCourse(e.target.value)
                   }}
                 >
                   {Object.values(courses).map((c) => (
@@ -621,31 +742,34 @@ export default function App() {
                 </select>
               </label>
               <p>
-                Choose a note to study only its prerequisites and final challenge. Progress carries
-                across paths in this course.
+                Choose a subject to study it with its prerequisites. Your progress counts everywhere
+                the same lesson appears.
               </p>
               <div className="paths">
-                {[['', { title: 'Full course' }], ...challenges].map(([k, l]) => {
-                  const { completed, total } = context(course, progress, k, extended)
-                  return (
-                    <button
-                      key={k}
-                      aria-pressed={target === k}
-                      onClick={() => {
-                        route(k)
-                        close()
-                        view('study')
-                        open(false)
-                      }}
-                    >
-                      {target === k ? <CheckCircle2 /> : <Circle />}
-                      <span>{l.title}</span>
-                      <small>
-                        {completed} / {total}
-                      </small>
-                    </button>
-                  )
-                })}
+                {[['', { title: 'Full course' }], ...Object.entries(course.chapters)].map(
+                  ([k, l]) => {
+                    const { completed, total } = context(course, progress, k, extended)
+                    return (
+                      <button
+                        key={k}
+                        aria-pressed={target === k}
+                        onClick={() => {
+                          select('')
+                          route(k)
+                          close()
+                          view('study')
+                          open(false)
+                        }}
+                      >
+                        {target === k ? <CheckCircle2 /> : <Circle />}
+                        <span>{l.title}</span>
+                        <small>
+                          {completed} / {total}
+                        </small>
+                      </button>
+                    )
+                  },
+                )}
               </div>
             </>
           )}

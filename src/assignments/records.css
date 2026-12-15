@@ -1,0 +1,397 @@
+.record-page {
+  min-height: 68vh;
+  padding-bottom: 16px;
+}
+.record-page .record-back {
+  margin: -6px 0 24px;
+  gap: 5px;
+  color: var(--soft);
+}
+.record-intro {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+.record-intro h1 {
+  font-size: clamp(41px, 4.3vw, 58px);
+  margin: 14px 0 6px;
+  font-weight: 510;
+}
+.record-intro p {
+  max-width: 670px;
+  color: #456054;
+  font-size: 16px;
+}
+.record-intro > .row {
+  flex: none;
+}
+.record-page .standards {
+  background: #eaf1ea;
+  padding: 13px 20px;
+  margin-bottom: 18px;
+}
+.record-page .standards summary {
+  color: var(--green);
+  font-weight: 630;
+}
+.record-page .standards dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 18px 0 7px;
+}
+.record-page .standards dl > div {
+  display: block;
+  margin-top: 0;
+  padding: 0 20px;
+}
+.record-page .standards dl > div + div {
+  border-left: 1px solid #d5e2d6;
+}
+.record-page .standards dl > div:first-child {
+  padding-left: 0;
+}
+.record-page .standards dd {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.mastery-table,
+.record-empty,
+.record-side,
+.journal-entry,
+.record-stream > .case-note {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 10px #13271d03;
+}
+.mastery-table {
+  overflow: hidden;
+}
+.mastery-table table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.mastery-table thead {
+  font-size: 13px;
+  color: var(--soft);
+  background: #f2f4f0;
+}
+.mastery-table thead th {
+  padding: 14px 21px;
+  font-weight: 600;
+}
+.mastery-table th:first-child {
+  width: 29%;
+}
+.mastery-table th:nth-child(2) {
+  width: 20%;
+}
+.mastery-table tbody td,
+.mastery-table tbody th {
+  padding: 18px 21px;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+.mastery-table .skill-summary button {
+  border: none;
+  background: none;
+  font-size: 15px;
+  text-align: left;
+  gap: 10px;
+  padding: 2px 0;
+  justify-content: flex-start;
+  font-weight: 650;
+}
+.mastery-table .skill-summary button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mastery-table .skill-summary button svg {
+  color: var(--green);
+  width: 17px;
+  transition: transform 0.2s;
+}
+.mastery-table .skill-summary button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.mastery-table .skill-summary th small {
+  margin: 2px 0 0 27px;
+}
+.mastery-table .skill-summary td small {
+  margin-top: 4px;
+}
+.mastery-table .skill-summary td:last-child {
+  color: #354e44;
+}
+.mastery-table .skill-detail td {
+  background: #fafbf9;
+  padding: 8px 30px 16px 48px;
+}
+.evidence-thread {
+  max-width: 760px;
+}
+.evidence-thread article {
+  border-left: 2px solid #d0dfd4;
+  padding: 0 0 10px 18px;
+  margin-top: 15px;
+}
+.evidence-thread article .case-kicker {
+  font-size: 10.5px;
+}
+.evidence-thread p {
+  margin: 5px 0;
+  color: #254736;
+}
+.evidence-thread button.link {
+  padding: 0;
+  text-align: left;
+}
+.record-page .level-label {
+  display: inline-block;
+  border-radius: 7px;
+  font-size: 13px;
+  padding: 3px 9px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.level-label.use {
+  background: #f8ead3;
+  color: #874c18;
+}
+.level-label.understand {
+  background: #e4eff9;
+  color: #2b5571;
+}
+.level-label.diagnose {
+  background: #ede9fa;
+  color: #644a8d;
+}
+.level-label.design {
+  background: #dcece3;
+  color: #155a43;
+}
+.record-caption {
+  margin: 15px 1px;
+}
+.record-empty {
+  text-align: center;
+  padding: 34px 20px;
+}
+.record-empty > svg {
+  color: var(--green);
+  width: 28px;
+  height: 28px;
+  margin-bottom: 10px;
+}
+.record-empty h2 {
+  font-size: 31px;
+}
+.record-empty p {
+  max-width: 495px;
+  margin: 8px auto 18px;
+  color: var(--soft);
+}
+.record-split {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.record-stream {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.journal-entry,
+.record-stream > .case-note {
+  padding: 23px 28px;
+}
+.journal-entry .case-note {
+  border: none;
+  padding: 0;
+}
+.record-stream .case-note h3 {
+  font-size: 21px;
+  max-width: 590px;
+}
+.record-stream .case-note p {
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.record-stream .case-note .observed small {
+  display: inline-block;
+  color: var(--green);
+  font-weight: 570;
+}
+.record-stream .case-note .observed p {
+  font-size: 14.5px;
+  color: var(--soft);
+}
+.record-stream .link {
+  text-align: left;
+  margin-top: 13px;
+}
+.record-side {
+  background: #edf3ec;
+  padding: 22px 25px;
+}
+.record-side h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.record-side h3 svg {
+  color: var(--green);
+}
+.record-side p {
+  color: #425e4f;
+  font-size: 15px;
+  margin: 10px 0 15px;
+}
+.record-side button {
+  display: flex;
+}
+.record-side .link + .link {
+  margin-top: 2px;
+}
+.record-side .primary {
+  margin-bottom: 12px;
+}
+.record-side .reference-links a {
+  border-color: #d1dfd5;
+}
+@media (max-width: 960px) {
+  .mastery-table th:first-child {
+    width: 30%;
+  }
+  .mastery-table th:nth-child(2) {
+    width: 21%;
+  }
+  .mastery-table thead th,
+  .mastery-table tbody td,
+  .mastery-table tbody th {
+    padding: 15px;
+  }
+  .record-split {
+    grid-template-columns: 1.65fr 1fr;
+    gap: 16px;
+  }
+  .record-page .standards dl > div {
+    padding: 0 13px;
+  }
+  .record-side,
+  .journal-entry,
+  .record-stream > .case-note {
+    padding: 20px;
+  }
+}
+@media (max-width: 779px) {
+  .record-page .record-back {
+    margin: 0 0 13px;
+  }
+  .record-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .record-page .standards dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .record-page .standards dl > div + div {
+    border: 0;
+  }
+  .record-page .standards dl > div {
+    padding: 0;
+  }
+  .record-split {
+    grid-template-columns: 1fr;
+  }
+  .record-side:has(.primary) {
+    order: -1;
+  }
+  .mastery-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+  }
+  .mastery-table,
+  .mastery-table table,
+  .mastery-table tbody,
+  .mastery-table .skill-detail {
+    display: block;
+  }
+  .mastery-table .skill-summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 10px;
+    padding: 18px;
+    align-items: start;
+  }
+  .mastery-table tbody + tbody {
+    border-top: 1px solid var(--line);
+  }
+  .mastery-table .skill-summary th:first-child,
+  .mastery-table .skill-summary td {
+    padding: 0;
+    width: auto;
+    border: 0;
+  }
+  .mastery-table .skill-summary td:nth-child(2) {
+    text-align: right;
+  }
+  .mastery-table .skill-summary td:last-child {
+    grid-column: 1/-1;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .mastery-table .skill-detail td {
+    display: block;
+    padding: 5px 18px 15px;
+  }
+  .mastery-table .skill-summary th small {
+    font-size: 12px;
+    margin-left: 24px;
+  }
+  .mastery-table .skill-summary button {
+    font-size: 15px;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .mastery-table .skill-summary td small {
+    font-size: 12px;
+  }
+  .record-intro p {
+    font-size: 15px;
+  }
+  .record-stream .case-note h3 {
+    font-size: 19px;
+  }
+  .record-page .standards {
+    padding: 14px 17px;
+  }
+}
+@media (max-width: 460px) {
+  .record-page .standards dl {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .record-page .level-label {
+    font-size: 12px;
+    padding: 3px 7px;
+  }
+  .record-intro h1 {
+    font-size: 38px;
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle" fill="#173e32" stroke-linejoin="round" stroke-linecap="round">
+
+  <circle cx="180" cy="110" r="78" fill="#e3f3e9" stroke="#155b47" stroke-width="2"/>
+  <path d="M65 110H295M180 15V205" stroke="#8db5a3" stroke-width="1.5"/>
+  <path d="M245 110 A65 65 0 0 0 180 45M188 39L180 45 189 50" fill="none" stroke="#bf501e" stroke-width="2.5"/>
+  <g fill="#155b47"><circle cx="180" cy="32" r="4"/><circle cx="180" cy="188" r="4"/><circle cx="258" cy="110" r="4"/><circle cx="102" cy="110" r="4"/></g>
+  <text x="180" y="18">(0, 1)</text><text x="180" y="212">(0, −1)</text>
+  <text x="65" y="101">(−1, 0)</text><text x="293" y="101">(1, 0)</text>
+  <text x="210" y="87" fill="#aa461e">π/2</text>
+</svg>

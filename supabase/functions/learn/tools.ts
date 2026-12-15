@@ -3,6 +3,8 @@ import { z } from 'zod'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import catalog from './catalog.json' with { type: 'json' }
 import { context, guidance, finished } from './learning.mjs'
+import { registerAssignments, assignmentGuidance } from './assignments/tools.mjs'
+import { accountStore } from './assignments/store.mjs'
 
 type Lesson = {
   title: string
@@ -25,7 +27,9 @@ const courses: Record<string, Course> = catalog
 const id = z.string().min(1).max(96)
 const course = z.object({ course_id: id })
 const scope = course.extend({
-  target: id.optional().describe('Optional challenge ID for a shorter path'),
+  target: id
+    .optional()
+    .describe('Optional chapter ID from get_curriculum for a subject and its prerequisites'),
   extended: z.boolean().default(false),
 })
 const unit = course.extend({ lesson_id: id })
@@ -52,7 +56,7 @@ export function handler(db: SupabaseClient) {
   return createMcpHandler(() => {
     const server = new McpServer(
       { name: 'chalkmile', version: '0.1.0' },
-      { instructions: guidance },
+      { instructions: assignmentGuidance + ' For regular course lessons: ' + guidance },
     )
     function tool<S extends z.ZodObject>(
       name: string,
@@ -105,6 +109,7 @@ export function handler(db: SupabaseClient) {
         .from('study_events')
         .select('lesson_id,outcome,note,created_at,source')
         .eq('course_id', c.id)
+        .in('lesson_id', Object.keys(c.lessons))
         .order('created_at', { ascending: false })
         .limit(8)
       if (error) throw Error('Cannot read history')
@@ -127,6 +132,7 @@ export function handler(db: SupabaseClient) {
         )
       return clean(Array.isArray(data) ? data[0] : data)
     }
+    registerAssignments(tool, accountStore(db), catalog)
     tool('list_courses', 'List available courses and IDs.', z.object({}), () =>
       Object.values(courses).map(({ id, title, description, version, lessons }) => ({
         id,
@@ -138,7 +144,7 @@ export function handler(db: SupabaseClient) {
     )
     tool(
       'get_curriculum',
-      'List chapters, lessons, challenge IDs and direct prerequisites.',
+      'List subject IDs, lessons and direct prerequisites. The chapter keys are subject IDs.',
       course,
       (a) => {
         const c = lookup(a.course_id)
@@ -156,7 +162,7 @@ export function handler(db: SupabaseClient) {
     )
     tool(
       'get_learning_context',
-      'Resume a course or challenge path. Includes a suggested next lesson, recent attempts and coaching notes.',
+      'Resume a course or subject path. Includes a suggested next lesson, recent attempts and coaching notes.',
       scope,
       async (a) => {
         const c = lookup(a.course_id),
@@ -173,7 +179,7 @@ export function handler(db: SupabaseClient) {
     )
     tool(
       'get_progress',
-      'Show completion, self-checks, outstanding IDs and readiness for each challenge.',
+      'Show completion, self-checks, outstanding IDs and progress by subject.',
       scope,
       async (a) => {
         const c = lookup(a.course_id),
@@ -183,7 +189,7 @@ export function handler(db: SupabaseClient) {
     )
     tool(
       'get_lesson',
-      'Retrieve objective, prerequisites, source links, question and tutor reference answer. Keep the answer hidden until the learner tries.',
+      'Retrieve objective, prerequisites, worked example, question and tutor reference answer. Keep the answer hidden until the learner tries.',
       unit,
       async (a) => {
         const c = lookup(a.course_id, a.lesson_id),

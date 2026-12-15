@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" font-family="system-ui,sans-serif" text-anchor="middle">
+<title>Opening a document and saving an edit</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#45695a"/></marker></defs>
+<rect width="360" height="220" rx="16" fill="#f4f7f1"/>
+<text x="180" y="31" fill="#17372e" font-size="16" font-weight="600">One document, two copies</text>
+<rect x="14" y="77" width="121" height="94" rx="10" fill="#dbefe4"/>
+<rect x="225" y="77" width="121" height="94" rx="10" fill="#ffe2aa"/>
+<text x="75" y="106" fill="#17372e" font-size="17" font-weight="600">Storage</text>
+<text x="285" y="106" fill="#17372e" font-size="17" font-weight="600">RAM</text>
+<text x="75" y="143" fill="#17372e" font-size="21" font-weight="600">“cat”</text>
+<text x="285" y="143" fill="#17372e" font-size="21" font-weight="600">“cats”</text>
+<path d="M101 64 L259 64" stroke="#45695a" stroke-width="2.2" marker-end="url(#tip)"/>
+<text x="180" y="56" fill="#45695a" font-size="13" font-weight="600">Open</text>
+<path d="M259 184 L101 184" stroke="#45695a" stroke-width="2.2" marker-end="url(#tip)"/>
+<text x="180" y="204" fill="#45695a" font-size="13" font-weight="600">Save</text>
+</svg>

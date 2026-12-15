@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" font-family="system-ui,sans-serif" text-anchor="middle">
+<title>Two directed paths from A to D</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#45695a"/></marker></defs>
+<rect width="360" height="220" rx="16" fill="#f4f7f1"/>
+<path d="M69 97 L158 50" stroke="#45695a" stroke-width="2.2" marker-end="url(#tip)"/>
+<path d="M69 123 L158 170" stroke="#45695a" stroke-width="2.2" marker-end="url(#tip)"/>
+<path d="M201 50 L290 97" stroke="#45695a" stroke-width="2.2" marker-end="url(#tip)"/>
+<path d="M201 170 L290 123" stroke="#45695a" stroke-width="2.2" marker-end="url(#tip)"/>
+<circle cx="49" cy="110" r="20" fill="#155b47" stroke="#155b47" stroke-width="1.5"/>
+<text x="49" y="116" fill="#fff" font-size="18" font-weight="600">A</text>
+<circle cx="180" cy="39" r="20" fill="#dbefe4" stroke="#155b47" stroke-width="1.5"/>
+<text x="180" y="45" fill="#17372e" font-size="18" font-weight="600">B</text>
+<circle cx="180" cy="181" r="20" fill="#dbefe4" stroke="#155b47" stroke-width="1.5"/>
+<text x="180" y="187" fill="#17372e" font-size="18" font-weight="600">C</text>
+<circle cx="311" cy="110" r="20" fill="#ffe2aa" stroke="#155b47" stroke-width="1.5"/>
+<text x="311" y="116" fill="#17372e" font-size="18" font-weight="600">D</text>
+</svg>

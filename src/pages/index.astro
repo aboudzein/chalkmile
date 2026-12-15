@@ -1,6 +1,8 @@
 ---
-import App from '../App.jsx'
+import Home from '../Home.jsx'
+import Assignment from '../assignments/Assignment.jsx'
 import '../style.css'
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/'
 ---
 
 <!doctype html>
@@ -10,13 +12,22 @@ import '../style.css'
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Study at your own pace, bring your own AI tutor, and keep your progress across tools."
+      content="Take a company brief into your own AI, work through the hard decisions and keep a journal of what you learned."
     />
-    <link rel="icon" href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/mark.svg'} />
-    <title>Chalkmile · Your learning path</title>
+    <link rel="icon" href={base + 'mark.svg'} />
+    <title>Chalkmile · Engineering assignments</title>
   </head>
   <body>
-    <App client:load />
-    <noscript>Enable JavaScript to open the learning path and save progress.</noscript>
+    <noscript>
+      <p class="wrap">
+        Enable JavaScript to continue in your AI and save your journal.
+        <a href={base + 'privacy/'}>Privacy policy</a>
+      </p>
+    </noscript>
+    <Home client:only="react">
+      <div slot="fallback">
+        <Assignment />
+      </div>
+    </Home>
   </body>
 </html>

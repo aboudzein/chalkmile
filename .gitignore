@@ -9,6 +9,9 @@ supabase/functions/learn/catalog.json
 .DS_Store
 *.log
 .local/
+.wrangler/
+# Rendered video is delivered from R2. Keep editable source, posters and captions in Git.
+public/films/*.mp4
 
 test-results/
 playwright-report/
